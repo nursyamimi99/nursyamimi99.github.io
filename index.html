@@ -6,10 +6,10 @@
   <title>[YOUR NAME] | SCST1133 Data Engineering E-Portfolio</title>
   <meta name="description" content="SCST1133 Data Engineering Ecosystem E-Portfolio by [YOUR NAME]." />
 
-  <!-- Fonts: Fraunces (Catchy Display) + Plus Jakarta Sans (Ultra-Clear Body) + JetBrains Mono -->
+  <!-- Fonts: Fredoka (Bulat, Comel & Jelas) + Quicksand (Kemasan Formal & Mudah Baca) + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -21,29 +21,37 @@
       theme: {
         extend: {
           fontFamily: {
-            display: ['"Fraunces"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Fredoka"', 'sans-serif'],
+            sans: ['"Quicksand"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            cream: '#FAF8F5',
             ink: {
-              DEFAULT: '#1A202C',
-              muted: '#4A5568',
-              subtle: '#718096'
+              DEFAULT: '#242230',
+              muted: '#4E4A63',
+              subtle: '#787391'
             },
-            pastel: {
-              sageBg: '#E2EFE8',
-              sageText: '#215740',
-              lavenderBg: '#E6E9F8',
-              lavenderText: '#373F7D',
-              apricotBg: '#F8E7D8',
-              apricotText: '#7D481C',
-              roseBg: '#F7E4EA',
-              roseText: '#7A3548',
-              skyBg: '#E2EFF7',
-              skyText: '#245270',
-              border: '#E5DFD5'
+            rose: {
+              soft: '#FDE7EF',
+              petal: '#F7C9DA',
+              deep: '#9D3B63',
+              accent: '#E07AA5'
+            },
+            lilac: {
+              soft: '#ECE8FC',
+              deep: '#4D3F8C'
+            },
+            mint: {
+              soft: '#E2F5EC',
+              deep: '#24664B'
+            },
+            peach: {
+              soft: '#FDECE0',
+              deep: '#8C4A23'
+            },
+            sky: {
+              soft: '#E3F2FD',
+              deep: '#265B85'
             }
           }
         }
@@ -52,35 +60,75 @@
   </script>
 
   <style>
+    /* Latar belakang colourful pastel lembut yang tidak mengganggu bacaan */
     body {
-      background-color: #FAF8F5;
-      color: #1A202C;
+      color: #242230;
+      background-color: #FFF9FC;
+      background-image:
+        radial-gradient(at 8% 10%, rgba(252, 214, 229, 0.65) 0px, transparent 45%),
+        radial-gradient(at 92% 14%, rgba(224, 214, 252, 0.65) 0px, transparent 48%),
+        radial-gradient(at 82% 68%, rgba(214, 245, 231, 0.60) 0px, transparent 46%),
+        radial-gradient(at 18% 78%, rgba(254, 228, 208, 0.60) 0px, transparent 48%),
+        linear-gradient(180deg, #FFF9FC 0%, #FDF7FB 50%, #F8FAFF 100%);
+      background-attachment: fixed;
     }
 
-    .name-highlight {
-      background-image: linear-gradient(120deg, #E2EFE8 0%, #F8E7D8 52%, #E6E9F8 100%);
+    /* Highlight tajuk dengan sentuhan pink + lilac pastel */
+    .title-highlight {
+      background-image: linear-gradient(120deg, #F9C8DC 0%, #E3D8FD 55%, #D7F3E6 100%);
       background-repeat: no-repeat;
-      background-size: 100% 44%;
+      background-size: 100% 42%;
       background-position: 0 88%;
-      padding-right: 0.1em;
+      padding: 0 0.14em 0.04em 0.04em;
+      border-radius: 10px;
     }
 
-    .card {
-      background-color: #FFFFFF;
-      border: 1px solid #E5DFD5;
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    /* Kad & butang interaktif: timbul + tukar warna bila hover & ditekan */
+    .wow-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid #F3DCE6;
+      box-shadow: 0 8px 24px -10px rgba(157, 59, 99, 0.10);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.25s ease,
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: #C7BEB0;
-      box-shadow: 0 16px 32px -14px rgba(26, 32, 44, 0.1);
+    .wow-card:hover {
+      transform: translateY(-7px) scale(1.01);
+      background: #FFF2F7;
+      border-color: #E598B8;
+      box-shadow: 0 20px 36px -12px rgba(196, 88, 134, 0.24);
+    }
+
+    .wow-card:active {
+      transform: translateY(-2px) scale(0.99);
+      background: #FDE3EE;
+      border-color: #D4729D;
+    }
+
+    .wow-btn {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.2s ease,
+                  color 0.2s ease,
+                  border-color 0.2s ease,
+                  box-shadow 0.2s ease;
+    }
+
+    .wow-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px -8px rgba(157, 59, 99, 0.28);
+    }
+
+    .wow-btn:active {
+      transform: translateY(1px) scale(0.97);
     }
 
     .reveal {
       opacity: 0;
       transform: translateY(18px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
     .reveal.visible {
@@ -89,39 +137,41 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-pastel-sageBg selection:text-pastel-sageText">
+<body class="antialiased selection:bg-rose-petal selection:text-rose-deep">
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 border-b border-pastel-border bg-cream/90 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-rose-petal/80 bg-white/80 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
-      <a href="#profile" class="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight text-ink">
+      <a href="#profile" class="wow-btn flex items-center gap-2 font-display text-xl font-bold tracking-tight text-ink">
         <span>[YOUR NAME]</span>
-        <span class="rounded bg-pastel-sageBg px-2 py-0.5 font-mono text-[11px] font-semibold text-pastel-sageText">SCST1133</span>
+        <span class="rounded-full bg-rose-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-rose-deep border border-rose-petal">
+          SCST1133
+        </span>
       </a>
 
-      <nav class="hidden items-center gap-5 text-xs font-semibold text-ink-muted lg:flex">
-        <a href="#profile" class="hover:text-ink transition">A. Profile</a>
-        <a href="#journey" class="hover:text-ink transition">B. Learning Journey</a>
-        <a href="#artifacts" class="hover:text-ink transition">C. Work &amp; Evidence</a>
-        <a href="#reflection" class="hover:text-ink transition">D. Artifact Reflection</a>
-        <a href="#summary" class="hover:text-ink transition">E. Course Summary</a>
-        <a href="#sources" class="hover:text-ink transition">F. Sources</a>
+      <nav class="hidden items-center gap-2 text-xs font-bold text-ink-muted lg:flex">
+        <a href="#profile" class="wow-btn rounded-full px-3 py-1.5 hover:bg-rose-soft hover:text-rose-deep">A. Profile</a>
+        <a href="#journey" class="wow-btn rounded-full px-3 py-1.5 hover:bg-lilac-soft hover:text-lilac-deep">B. Journey</a>
+        <a href="#artifacts" class="wow-btn rounded-full px-3 py-1.5 hover:bg-mint-soft hover:text-mint-deep">C. Work &amp; Evidence</a>
+        <a href="#reflection" class="wow-btn rounded-full px-3 py-1.5 hover:bg-peach-soft hover:text-peach-deep">D. Reflection</a>
+        <a href="#summary" class="wow-btn rounded-full px-3 py-1.5 hover:bg-sky-soft hover:text-sky-deep">E. Summary</a>
+        <a href="#sources" class="wow-btn rounded-full bg-rose-soft px-3.5 py-1.5 text-rose-deep hover:bg-rose-petal">F. Sources</a>
       </nav>
 
-      <button id="menuBtn" class="rounded-lg border border-pastel-border bg-white p-2 text-ink lg:hidden" aria-label="Toggle Menu">
-        <i data-lucide="menu" class="h-4 w-4"></i>
+      <button id="menuBtn" class="wow-btn rounded-xl border border-rose-petal bg-rose-soft p-2 text-rose-deep hover:bg-rose-petal lg:hidden" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="h-5 w-5"></i>
       </button>
     </div>
 
     <!-- Mobile Navigation -->
-    <div id="mobileNav" class="hidden border-t border-pastel-border bg-white px-6 py-4 lg:hidden">
-      <div class="flex flex-col gap-3 text-sm font-semibold text-ink-muted">
-        <a href="#profile" class="nav-item py-1 hover:text-ink">A. Home &amp; Professional Profile</a>
-        <a href="#journey" class="nav-item py-1 hover:text-ink">B. Learning Journey</a>
-        <a href="#artifacts" class="nav-item py-1 hover:text-ink">C. Selected Work &amp; Evidence</a>
-        <a href="#reflection" class="nav-item py-1 hover:text-ink">D. Reflection on Artifacts</a>
-        <a href="#summary" class="nav-item py-1 hover:text-ink">E. Course Learning Summary</a>
-        <a href="#sources" class="nav-item py-1 hover:text-ink">F. Sources &amp; Acknowledgements</a>
+    <div id="mobileNav" class="hidden border-t border-rose-petal bg-white/95 px-6 py-4 lg:hidden">
+      <div class="flex flex-col gap-2 text-sm font-bold text-ink-muted">
+        <a href="#profile" class="nav-item rounded-xl px-3 py-2 hover:bg-rose-soft hover:text-rose-deep">A. Home &amp; Professional Profile</a>
+        <a href="#journey" class="nav-item rounded-xl px-3 py-2 hover:bg-lilac-soft hover:text-lilac-deep">B. Learning Journey</a>
+        <a href="#artifacts" class="nav-item rounded-xl px-3 py-2 hover:bg-mint-soft hover:text-mint-deep">C. Selected Work &amp; Evidence</a>
+        <a href="#reflection" class="nav-item rounded-xl px-3 py-2 hover:bg-peach-soft hover:text-peach-deep">D. Reflection on Artifacts</a>
+        <a href="#summary" class="nav-item rounded-xl px-3 py-2 hover:bg-sky-soft hover:text-sky-deep">E. Course Learning Summary</a>
+        <a href="#sources" class="nav-item rounded-xl px-3 py-2 hover:bg-rose-soft hover:text-rose-deep">F. Sources &amp; Acknowledgements</a>
       </div>
     </div>
   </header>
@@ -131,53 +181,53 @@
     <!-- SECTION A: HOME AND PROFESSIONAL PROFILE                  -->
     <!-- ========================================================= -->
     <section id="profile" class="mx-auto max-w-6xl px-6 pb-16 pt-12 md:pt-16">
-      <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-pastel-border bg-white px-3.5 py-1 font-mono text-xs font-semibold text-pastel-sageText">
+      <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-rose-petal bg-white/90 px-4 py-1.5 font-mono text-xs font-semibold text-rose-deep shadow-xs">
         <span>SECTION A</span>
-        <span class="text-ink-subtle">·</span>
+        <span>·</span>
         <span>HOME &amp; PROFESSIONAL PROFILE</span>
       </div>
 
       <div class="grid items-center gap-10 lg:grid-cols-12">
         <div class="lg:col-span-8">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="rounded-full bg-pastel-sageBg px-3 py-1 font-mono text-xs font-semibold text-pastel-sageText">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="rounded-full bg-rose-soft px-3.5 py-1 text-xs font-bold text-rose-deep border border-rose-petal">
               [YOUR PROGRAMME, e.g. B.Sc. Computer Science (Data Engineering)]
             </span>
-            <span class="rounded-full bg-pastel-lavenderBg px-3 py-1 font-mono text-xs font-semibold text-pastel-lavenderText">
+            <span class="rounded-full bg-lilac-soft px-3.5 py-1 text-xs font-bold text-lilac-deep">
               SCST1133 · Data Engineering Ecosystem
             </span>
           </div>
 
-          <h1 class="mt-5 font-display text-4xl font-extrabold tracking-tight text-ink sm:text-6xl sm:leading-[1.06]">
-            <span class="name-highlight">[YOUR NAME]</span>
+          <h1 class="mt-5 font-display text-4xl font-bold tracking-tight text-ink sm:text-6xl sm:leading-[1.1]">
+            <span class="title-highlight">[YOUR NAME]</span>
           </h1>
 
-          <p class="mt-2 font-mono text-xs font-medium uppercase tracking-wider text-ink-subtle sm:text-sm">
-            [YOUR PROFESSIONAL HEADLINE, e.g. First-Year Data Engineering Undergraduate · Faculty of Computing, UTM]
+          <p class="mt-3 font-mono text-xs font-semibold uppercase tracking-wider text-rose-deep sm:text-sm">
+            [YOUR PROFESSIONAL HEADLINE · FACULTY OF COMPUTING, UTM]
           </p>
 
-          <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-            [Write a concise 2–3 sentence introduction as a computing student interested in data engineering, your learning goals, and technical interests. Note: Do not publish private phone numbers or home addresses.]
+          <p class="mt-4 max-w-2xl text-base font-medium leading-relaxed text-ink-muted sm:text-lg">
+            [Write a clear, formal yet warm 2–3 sentence introduction about yourself as a computing student interested in data engineering, your key skills, and learning goals. Do not publish phone numbers or home addresses.]
           </p>
 
-          <!-- Official UTM Faculty of Computing Logo Slot (Keep original proportions & colours) -->
-          <div class="mt-6 flex flex-wrap items-center gap-4">
-            <div class="flex items-center gap-3 rounded-xl border border-pastel-border bg-white px-4 py-2.5">
+          <!-- Official UTM Faculty of Computing Logo Slot + Links -->
+          <div class="mt-6 flex flex-wrap items-center gap-3.5">
+            <div class="flex items-center gap-3 rounded-2xl border border-rose-petal bg-white/90 px-4 py-2.5 shadow-xs">
               <img
-                src="[PATH_TO_OFFICIAL_UTM_FC_LOGO.png]"
+                src="images/utm-fc-logo.png"
                 alt="Official UTM Faculty of Computing Logo"
                 class="h-10 w-auto object-contain"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
               />
-              <span class="hidden font-mono text-xs font-medium text-ink-subtle">[OFFICIAL UTM FACULTY OF COMPUTING LOGO]</span>
+              <span class="hidden font-mono text-xs font-semibold text-ink-subtle">[OFFICIAL UTM FC LOGO]</span>
             </div>
 
-            <a href="https://github.com/YOUR-GITHUB-USERNAME" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-3 text-xs font-semibold text-white hover:bg-ink/90 transition">
+            <a href="https://github.com/YOUR-GITHUB-USERNAME" target="_blank" rel="noopener noreferrer" class="wow-btn inline-flex items-center gap-2 rounded-2xl bg-rose-deep px-5 py-3 text-sm font-bold text-white hover:bg-[#822E50] active:bg-[#69223E]">
               <i data-lucide="github" class="h-4 w-4"></i>
               <span>GitHub Profile</span>
             </a>
 
-            <a href="https://linkedin.com/in/YOUR-LINKEDIN-USERNAME" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-pastel-border bg-white px-4 py-3 text-xs font-semibold text-ink hover:bg-pastel-lavenderBg/50 transition">
+            <a href="https://linkedin.com/in/YOUR-LINKEDIN-USERNAME" target="_blank" rel="noopener noreferrer" class="wow-btn inline-flex items-center gap-2 rounded-2xl border border-rose-petal bg-white/90 px-5 py-3 text-sm font-bold text-ink hover:bg-lilac-soft hover:text-lilac-deep active:bg-rose-soft">
               <i data-lucide="linkedin" class="h-4 w-4"></i>
               <span>LinkedIn (Optional)</span>
             </a>
@@ -186,55 +236,55 @@
 
         <!-- Profile Photo Slot -->
         <div class="lg:col-span-4">
-          <div class="card overflow-hidden rounded-2xl p-3.5">
-            <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl bg-pastel-sageBg/50">
+          <div class="wow-card overflow-hidden rounded-3xl p-4">
+            <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl bg-rose-soft/70">
               <img
                 src="images/profile-photo.jpg"
                 alt="[YOUR NAME] profile photo"
                 class="h-full w-full object-cover"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               />
-              <div class="hidden h-full w-full flex-col items-center justify-center p-4 text-center font-mono text-xs text-pastel-sageText">
-                <i data-lucide="user" class="mb-2 h-7 w-7"></i>
+              <div class="hidden h-full w-full flex-col items-center justify-center p-4 text-center font-mono text-xs font-semibold text-rose-deep">
+                <i data-lucide="sparkles" class="mb-2 h-7 w-7"></i>
                 <span>[YOUR PROFILE PHOTO]</span>
-                <span class="mt-1 text-[11px] text-ink-muted">Save as images/profile-photo.jpg</span>
+                <span class="mt-1 text-[11px] font-normal text-ink-muted">images/profile-photo.jpg</span>
               </div>
             </div>
-            <p class="mt-3 text-center font-mono text-xs font-medium text-ink-subtle">
-              [YOUR YEAR / COHORT · UTM JOHOR BAHRU]
+            <p class="mt-3 text-center font-mono text-xs font-semibold text-ink-muted">
+              [YOUR YEAR / COHORT · UTM]
             </p>
           </div>
         </div>
       </div>
 
-      <!-- Core Information, Skills & Additional Highlights -->
+      <!-- Core Info Cards -->
       <div class="mt-10 grid gap-5 md:grid-cols-3">
-        <div class="card rounded-xl p-5">
-          <span class="inline-block rounded bg-pastel-sageBg px-2.5 py-1 font-mono text-xs font-semibold text-pastel-sageText">
-            Education &amp; Programme
+        <div class="wow-card rounded-2xl p-6">
+          <span class="inline-block rounded-full bg-rose-soft px-3 py-1 font-mono text-xs font-semibold text-rose-deep">
+            Programme &amp; Education
           </span>
-          <p class="mt-3 text-sm font-bold text-ink">[YOUR DEGREE PROGRAMME]</p>
-          <p class="mt-1 text-xs text-ink-muted">[YOUR FACULTY &amp; UNIVERSITY]</p>
-          <p class="mt-2 text-xs text-ink-muted">[PREVIOUS QUALIFICATION / CGPA]</p>
+          <p class="mt-3 font-display text-lg font-bold text-ink">[YOUR DEGREE PROGRAMME]</p>
+          <p class="mt-1 text-sm font-semibold text-ink-muted">[YOUR FACULTY &amp; UNIVERSITY]</p>
+          <p class="mt-2 text-xs font-medium text-ink-subtle">[PREVIOUS QUALIFICATION / CGPA]</p>
         </div>
 
-        <div class="card rounded-xl p-5">
-          <span class="inline-block rounded bg-pastel-lavenderBg px-2.5 py-1 font-mono text-xs font-semibold text-pastel-lavenderText">
-            Technical Skills &amp; Interests
+        <div class="wow-card rounded-2xl p-6">
+          <span class="inline-block rounded-full bg-lilac-soft px-3 py-1 font-mono text-xs font-semibold text-lilac-deep">
+            Skills &amp; Interests
           </span>
-          <p class="mt-3 text-sm font-bold text-ink">[YOUR CORE TOOLS &amp; LANGUAGES]</p>
-          <p class="mt-1 text-xs leading-relaxed text-ink-muted">
-            [List relevant skills: e.g., C++, Java, HTML/CSS, Figma, Data Lifecycle, Cloud Basics, Git/GitHub.]
+          <p class="mt-3 font-display text-lg font-bold text-ink">[YOUR CORE SKILLS]</p>
+          <p class="mt-1 text-sm font-medium leading-relaxed text-ink-muted">
+            [List data engineering interests, programming/tools, Figma, GitHub, and analytical skills.]
           </p>
         </div>
 
-        <div class="card rounded-xl p-5">
-          <span class="inline-block rounded bg-pastel-apricotBg px-2.5 py-1 font-mono text-xs font-semibold text-pastel-apricotText">
-            Workshops, Awards &amp; Roles
+        <div class="wow-card rounded-2xl p-6">
+          <span class="inline-block rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">
+            Honours, Workshops &amp; Roles
           </span>
-          <p class="mt-3 text-sm font-bold text-ink">[YOUR HONOURS / WORKSHOPS / ROLES]</p>
-          <p class="mt-1 text-xs leading-relaxed text-ink-muted">
-            [List relevant certificates, workshops, volunteering, or leadership experience.]
+          <p class="mt-3 font-display text-lg font-bold text-ink">[YOUR HIGHLIGHTS]</p>
+          <p class="mt-1 text-sm font-medium leading-relaxed text-ink-muted">
+            [List certificates, workshops, leadership roles, or co-curricular achievements.]
           </p>
         </div>
       </div>
@@ -243,66 +293,66 @@
     <!-- ========================================================= -->
     <!-- SECTION B: LEARNING JOURNEY                               -->
     <!-- ========================================================= -->
-    <section id="journey" class="border-t border-pastel-border py-16">
+    <section id="journey" class="border-t border-rose-petal/70 py-16">
       <div class="mx-auto max-w-6xl px-6">
         <div class="reveal">
-          <span class="rounded-full bg-pastel-lavenderBg px-3 py-1 font-mono text-xs font-semibold text-pastel-lavenderText">
+          <span class="inline-block rounded-full bg-lilac-soft px-3.5 py-1 font-mono text-xs font-semibold text-lilac-deep">
             SECTION B · LEARNING JOURNEY
           </span>
           <h2 class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">
-            SCST1133 Course Themes &amp; Connections
+            SCST1133 Topics &amp; Conceptual Connections
           </h2>
-          <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted sm:text-base">
-            Organising my progression across SCST1133 topics — connecting foundations, tools, the data landscape, industry practice, lifecycle stages, acquisition, governance, ethics, and emerging areas.
+          <p class="mt-2 max-w-3xl text-sm font-medium leading-relaxed text-ink-muted sm:text-base">
+            Connecting course foundations, tools, the data landscape, industry practice, data engineering lifecycle, acquisition, governance, ethics, and emerging areas.
           </p>
         </div>
 
         <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <div class="card reveal rounded-xl p-6">
-            <span class="rounded bg-pastel-sageBg px-2.5 py-0.5 font-mono text-xs font-semibold text-pastel-sageText">THEME 01</span>
-            <h3 class="mt-3 font-display text-lg font-bold text-ink">Foundations &amp; Data Landscape</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-              [Explain what you explored about data engineering fundamentals, roles in the data ecosystem, and core tools.]
+          <div class="wow-card rounded-2xl p-6">
+            <span class="rounded-full bg-rose-soft px-3 py-1 font-mono text-xs font-semibold text-rose-deep">01 · FOUNDATIONS</span>
+            <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Landscape &amp; Tools</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+              [Explain how data engineering roles, ecosystems, and foundational tools fit together.]
             </p>
           </div>
 
-          <div class="card reveal rounded-xl p-6">
-            <span class="rounded bg-pastel-lavenderBg px-2.5 py-0.5 font-mono text-xs font-semibold text-pastel-lavenderText">THEME 02</span>
-            <h3 class="mt-3 font-display text-lg font-bold text-ink">Data Engineering Lifecycle</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-              [Explain how data generation, ingestion, storage, transformation, and serving connect end-to-end.]
+          <div class="wow-card rounded-2xl p-6">
+            <span class="rounded-full bg-lilac-soft px-3 py-1 font-mono text-xs font-semibold text-lilac-deep">02 · LIFECYCLE</span>
+            <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Engineering Lifecycle</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+              [Connect generation, ingestion, storage, transformation, and serving across the pipeline.]
             </p>
           </div>
 
-          <div class="card reveal rounded-xl p-6">
-            <span class="rounded bg-pastel-apricotBg px-2.5 py-0.5 font-mono text-xs font-semibold text-pastel-apricotText">THEME 03</span>
-            <h3 class="mt-3 font-display text-lg font-bold text-ink">Data Acquisition &amp; Quality</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-              [Summarize dataset selection, collection methods, validation checks, and quality considerations.]
+          <div class="wow-card rounded-2xl p-6">
+            <span class="rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">03 · ACQUISITION</span>
+            <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Acquisition &amp; Quality</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+              [Summarize dataset sourcing, collection methods, validation, and quality checks.]
             </p>
           </div>
 
-          <div class="card reveal rounded-xl p-6">
-            <span class="rounded bg-pastel-skyBg px-2.5 py-0.5 font-mono text-xs font-semibold text-pastel-skyText">THEME 04</span>
-            <h3 class="mt-3 font-display text-lg font-bold text-ink">Industry Practice &amp; Real Systems</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-              [Connect insights from the Industry Talk and Industry Visit to classroom concepts.]
+          <div class="wow-card rounded-2xl p-6">
+            <span class="rounded-full bg-peach-soft px-3 py-1 font-mono text-xs font-semibold text-peach-deep">04 · INDUSTRY</span>
+            <h3 class="mt-3 font-display text-xl font-bold text-ink">Industry Talks &amp; Visit</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+              [Relate real-world industry practices and workflows to classroom theory.]
             </p>
           </div>
 
-          <div class="card reveal rounded-xl p-6">
-            <span class="rounded bg-pastel-roseBg px-2.5 py-0.5 font-mono text-xs font-semibold text-pastel-roseText">THEME 05</span>
-            <h3 class="mt-3 font-display text-lg font-bold text-ink">Governance, Security &amp; Ethics</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-              [Describe privacy, responsible data handling, compliance, and ethical considerations in data systems.]
+          <div class="wow-card rounded-2xl p-6">
+            <span class="rounded-full bg-sky-soft px-3 py-1 font-mono text-xs font-semibold text-sky-deep">05 · GOVERNANCE &amp; ETHICS</span>
+            <h3 class="mt-3 font-display text-xl font-bold text-ink">Governance, Privacy &amp; Ethics</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+              [Explain data responsibility, security, compliance, and ethical decision-making.]
             </p>
           </div>
 
-          <div class="card reveal rounded-xl p-6">
-            <span class="rounded bg-pastel-sageBg px-2.5 py-0.5 font-mono text-xs font-semibold text-pastel-sageText">THEME 06</span>
-            <h3 class="mt-3 font-display text-lg font-bold text-ink">Design Thinking &amp; Emerging Areas</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-              [Explain how user-centered prototyping (Figma) and modern data tools shape future solutions.]
+          <div class="wow-card rounded-2xl p-6">
+            <span class="rounded-full bg-rose-soft px-3 py-1 font-mono text-xs font-semibold text-rose-deep">06 · DESIGN &amp; EMERGING</span>
+            <h3 class="mt-3 font-display text-xl font-bold text-ink">Design Thinking &amp; Emerging Trends</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+              [Connect Figma prototyping, modern cloud/data trends, and future engineering directions.]
             </p>
           </div>
         </div>
@@ -310,167 +360,194 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECTION C: SELECTED WORK AND EVIDENCE (CLICKABLE CARDS)   -->
+    <!-- SECTION C: SELECTED WORK AND EVIDENCE (ALL ASSESSMENT ITEMS)-->
     <!-- ========================================================= -->
-    <section id="artifacts" class="border-t border-pastel-border py-16">
+    <section id="artifacts" class="border-t border-rose-petal/70 py-16">
       <div class="mx-auto max-w-6xl px-6">
         <div class="reveal flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <span class="rounded-full bg-pastel-apricotBg px-3 py-1 font-mono text-xs font-semibold text-pastel-apricotText">
+            <span class="inline-block rounded-full bg-mint-soft px-3.5 py-1 font-mono text-xs font-semibold text-mint-deep">
               SECTION C · SELECTED WORK &amp; EVIDENCE
             </span>
             <h2 class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">
               Course Artifacts &amp; Deliverables
             </h2>
-            <p class="mt-1.5 text-sm text-ink-muted">
-              Click any artifact card below to inspect its <strong>PDF report/slides</strong>, <strong>video</strong>, <strong>prototype links</strong>, and <strong>structured reflection</strong>.
+            <p class="mt-1.5 text-sm font-semibold text-ink-muted">
+              Click any card to open its <span class="text-rose-deep underline decoration-rose-petal decoration-2">PDF report/poster/slides, video, links &amp; reflection</span>.
             </p>
           </div>
 
           <!-- Filter Buttons -->
           <div class="flex flex-wrap gap-2" id="filters">
-            <button data-filter="all" class="filter-btn rounded-lg bg-ink px-3 py-1.5 font-mono text-xs font-medium text-white">All (5)</button>
-            <button data-filter="figma" class="filter-btn rounded-lg border border-pastel-border bg-white px-3 py-1.5 font-mono text-xs font-medium text-ink-muted hover:text-ink">Design &amp; Figma</button>
-            <button data-filter="industry" class="filter-btn rounded-lg border border-pastel-border bg-white px-3 py-1.5 font-mono text-xs font-medium text-ink-muted hover:text-ink">Industry</button>
-            <button data-filter="lifecycle" class="filter-btn rounded-lg border border-pastel-border bg-white px-3 py-1.5 font-mono text-xs font-medium text-ink-muted hover:text-ink">Lifecycle Video</button>
-            <button data-filter="acquisition" class="filter-btn rounded-lg border border-pastel-border bg-white px-3 py-1.5 font-mono text-xs font-medium text-ink-muted hover:text-ink">Data Acquisition</button>
+            <button data-filter="all" class="filter-btn wow-btn rounded-full bg-rose-deep px-4 py-2 font-mono text-xs font-semibold text-white">All</button>
+            <button data-filter="project" class="filter-btn wow-btn rounded-full border border-rose-petal bg-white/90 px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-rose-soft hover:text-rose-deep">Design &amp; Figma</button>
+            <button data-filter="talks" class="filter-btn wow-btn rounded-full border border-rose-petal bg-white/90 px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-lilac-soft hover:text-lilac-deep">Industry Talks ×3</button>
+            <button data-filter="visit" class="filter-btn wow-btn rounded-full border border-rose-petal bg-white/90 px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-peach-soft hover:text-peach-deep">Industry Visit</button>
+            <button data-filter="lifecycle" class="filter-btn wow-btn rounded-full border border-rose-petal bg-white/90 px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-mint-soft hover:text-mint-deep">Lifecycle Video</button>
+            <button data-filter="data" class="filter-btn wow-btn rounded-full border border-rose-petal bg-white/90 px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-sky-soft hover:text-sky-deep">Data &amp; Coursework</button>
           </div>
         </div>
 
-        <!-- 5 Required Artifact Categories Grid -->
         <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <!-- Artifact 1: Design Thinking & Figma Project -->
-          <article role="button" tabindex="0" data-artifact-id="art1" data-cat="figma" class="card art-item reveal cursor-pointer flex flex-col justify-between overflow-hidden rounded-2xl">
+          <!-- 1. Project: Design Thinking & Figma, Peer Assessment & Presentation -->
+          <article role="button" tabindex="0" data-artifact-id="figma_proj" data-cat="project" class="wow-card art-item reveal cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
             <div>
-              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-pastel-border bg-pastel-sageBg/40">
-                <img src="images/figma-screenshot.png" alt="Design Thinking and Figma Prototype" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="hidden flex-col items-center justify-center font-mono text-xs text-pastel-sageText">
-                  <i data-lucide="figma" class="mb-1.5 h-6 w-6"></i>
-                  <span>[FIGMA SCREENSHOT]</span>
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-rose-soft/60">
+                <img src="images/figma-screenshot.png" alt="Design Thinking and Figma Project" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-rose-deep">
+                  <i data-lucide="layout" class="mb-1.5 h-6 w-6"></i>
+                  <span>[FIGMA / DESIGN THINKING IMAGE]</span>
                 </div>
               </div>
               <div class="p-6 pb-0">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="rounded bg-pastel-sageBg px-2.5 py-0.5 font-mono text-xs font-semibold text-pastel-sageText">ARTIFACT 01</span>
-                  <span class="font-mono text-[11px] font-medium text-ink-subtle">PDF · FIGMA · VIDEO</span>
+                  <span class="rounded-full bg-rose-soft px-3 py-0.5 font-mono text-xs font-semibold text-rose-deep">DESIGN &amp; FIGMA</span>
+                  <span class="font-mono text-[11px] font-semibold text-ink-subtle">PDF · FIGMA · VIDEO</span>
                 </div>
-                <h3 class="mt-3 font-display text-lg font-bold text-ink">Design Thinking &amp; Figma Project</h3>
-                <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-                  [Brief summary of the problem statement, proposed solution, Figma prototype, and your specific contribution.]
+                <h3 class="mt-3 font-display text-xl font-bold text-ink">Design Thinking &amp; Figma Project</h3>
+                <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+                  [Problem, solution, Figma prototype link/screenshots, presentation materials, and your role.]
                 </p>
               </div>
             </div>
-            <div class="mx-6 mt-5 flex items-center justify-between border-t border-pastel-border py-3.5 font-mono text-xs">
-              <span class="text-ink-subtle">[CLO / CONCEPT]</span>
-              <span class="font-semibold text-ink">Open Evidence →</span>
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
+              <span class="text-ink-subtle">[CLO / SKILLS]</span>
+              <span class="text-rose-deep">Open PDF &amp; Media →</span>
             </div>
           </article>
 
-          <!-- Artifact 2: Industry Talk -->
-          <article role="button" tabindex="0" data-artifact-id="art2" data-cat="industry" class="card art-item reveal cursor-pointer flex flex-col justify-between overflow-hidden rounded-2xl">
+          <!-- 2. Assignment 1: Industry Talks x3 (Report, Poster & News) -->
+          <article role="button" tabindex="0" data-artifact-id="industry_talks" data-cat="talks" class="wow-card art-item reveal cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
             <div>
-              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-pastel-border bg-pastel-lavenderBg/40">
-                <img src="images/industry-talk.jpg" alt="Industry Talk Poster or Notes" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="hidden flex-col items-center justify-center font-mono text-xs text-pastel-lavenderText">
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-lilac-soft/60">
+                <img src="images/industry-talk.jpg" alt="Industry Talks x3 Poster and Report" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-lilac-deep">
                   <i data-lucide="mic" class="mb-1.5 h-6 w-6"></i>
-                  <span>[INDUSTRY TALK IMAGE]</span>
+                  <span>[INDUSTRY TALKS ×3 IMAGE]</span>
                 </div>
               </div>
               <div class="p-6 pb-0">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="rounded bg-pastel-lavenderBg px-2.5 py-0.5 font-mono text-xs font-semibold text-pastel-lavenderText">ARTIFACT 02</span>
-                  <span class="font-mono text-[11px] font-medium text-ink-subtle">POSTER · PDF REPORT</span>
+                  <span class="rounded-full bg-lilac-soft px-3 py-0.5 font-mono text-xs font-semibold text-lilac-deep">INDUSTRY TALKS ×3</span>
+                  <span class="font-mono text-[11px] font-semibold text-ink-subtle">REPORT · POSTER · NEWS</span>
                 </div>
-                <h3 class="mt-3 font-display text-lg font-bold text-ink">Industry Talk</h3>
-                <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-                  [Brief summary of the speaker/session, poster or report produced, and key takeaways connected to data engineering practice.]
+                <h3 class="mt-3 font-display text-xl font-bold text-ink">Industry Talks × 3</h3>
+                <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+                  [Summary of all 3 industry talks, reports, posters, news write-ups, and key industry lessons.]
                 </p>
               </div>
             </div>
-            <div class="mx-6 mt-5 flex items-center justify-between border-t border-pastel-border py-3.5 font-mono text-xs">
-              <span class="text-ink-subtle">[CLO / CONCEPT]</span>
-              <span class="font-semibold text-ink">Open Evidence →</span>
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
+              <span class="text-ink-subtle">[CLO / SKILLS]</span>
+              <span class="text-lilac-deep">Open PDF &amp; Media →</span>
             </div>
           </article>
 
-          <!-- Artifact 3: Industry Visit -->
-          <article role="button" tabindex="0" data-artifact-id="art3" data-cat="industry" class="card art-item reveal cursor-pointer flex flex-col justify-between overflow-hidden rounded-2xl">
+          <!-- 3. Assignment 2: Industry Visit x1 (News & Evidence) -->
+          <article role="button" tabindex="0" data-artifact-id="industry_visit" data-cat="visit" class="wow-card art-item reveal cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
             <div>
-              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-pastel-border bg-pastel-apricotBg/40">
-                <img src="images/industry-visit.jpg" alt="Industry Visit Evidence" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="hidden flex-col items-center justify-center font-mono text-xs text-pastel-apricotText">
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-peach-soft/60">
+                <img src="images/industry-visit.jpg" alt="Industry Visit News and Photos" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-peach-deep">
                   <i data-lucide="building-2" class="mb-1.5 h-6 w-6"></i>
-                  <span>[INDUSTRY VISIT PHOTO]</span>
+                  <span>[INDUSTRY VISIT IMAGE]</span>
                 </div>
               </div>
               <div class="p-6 pb-0">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="rounded bg-pastel-apricotBg px-2.5 py-0.5 font-mono text-xs font-semibold text-pastel-apricotText">ARTIFACT 03</span>
-                  <span class="font-mono text-[11px] font-medium text-ink-subtle">PHOTOS · PDF REPORT</span>
+                  <span class="rounded-full bg-peach-soft px-3 py-0.5 font-mono text-xs font-semibold text-peach-deep">INDUSTRY VISIT ×1</span>
+                  <span class="font-mono text-[11px] font-semibold text-ink-subtle">NEWS · PHOTOS · PDF</span>
                 </div>
-                <h3 class="mt-3 font-display text-lg font-bold text-ink">Industry Visit</h3>
-                <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-                  [Brief summary of approved visit photographs/evidence, workplace observations, and professional lessons learned.]
+                <h3 class="mt-3 font-display text-xl font-bold text-ink">Industry Visit (News &amp; Evidence)</h3>
+                <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+                  [Approved visit photographs, news report, observations, and professional insights.]
                 </p>
               </div>
             </div>
-            <div class="mx-6 mt-5 flex items-center justify-between border-t border-pastel-border py-3.5 font-mono text-xs">
-              <span class="text-ink-subtle">[CLO / CONCEPT]</span>
-              <span class="font-semibold text-ink">Open Evidence →</span>
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
+              <span class="text-ink-subtle">[CLO / SKILLS]</span>
+              <span class="text-peach-deep">Open PDF &amp; Media →</span>
             </div>
           </article>
 
-          <!-- Artifact 4: Data Engineering Lifecycle Video -->
-          <article role="button" tabindex="0" data-artifact-id="art4" data-cat="lifecycle" class="card art-item reveal cursor-pointer flex flex-col justify-between overflow-hidden rounded-2xl">
+          <!-- 4. Video: Data Engineering Lifecycle -->
+          <article role="button" tabindex="0" data-artifact-id="lifecycle_video" data-cat="lifecycle" class="wow-card art-item reveal cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
             <div>
-              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-pastel-border bg-pastel-roseBg/40">
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-mint-soft/60">
                 <img src="images/lifecycle-video.png" alt="Data Engineering Lifecycle Video" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="hidden flex-col items-center justify-center font-mono text-xs text-pastel-roseText">
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-mint-deep">
                   <i data-lucide="video" class="mb-1.5 h-6 w-6"></i>
                   <span>[LIFECYCLE VIDEO THUMBNAIL]</span>
                 </div>
               </div>
               <div class="p-6 pb-0">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="rounded bg-pastel-roseBg px-2.5 py-0.5 font-mono text-xs font-semibold text-pastel-roseText">ARTIFACT 04</span>
-                  <span class="font-mono text-[11px] font-medium text-ink-subtle">VIDEO · STORYBOARD · SLIDES</span>
+                  <span class="rounded-full bg-mint-soft px-3 py-0.5 font-mono text-xs font-semibold text-mint-deep">LIFECYCLE VIDEO</span>
+                  <span class="font-mono text-[11px] font-semibold text-ink-subtle">VIDEO · STORYBOARD · PDF</span>
                 </div>
-                <h3 class="mt-3 font-display text-lg font-bold text-ink">Data Engineering Lifecycle Video</h3>
-                <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-                  [Brief summary of your lifecycle video, storyboard/slides, and explanation of lifecycle decisions across stages.]
+                <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Engineering Lifecycle Video</h3>
+                <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+                  [Lifecycle video, storyboard/slides, and explanation of data engineering lifecycle decisions.]
                 </p>
               </div>
             </div>
-            <div class="mx-6 mt-5 flex items-center justify-between border-t border-pastel-border py-3.5 font-mono text-xs">
-              <span class="text-ink-subtle">[CLO / CONCEPT]</span>
-              <span class="font-semibold text-ink">Watch &amp; Read →</span>
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
+              <span class="text-ink-subtle">[CLO2 / LIFECYCLE]</span>
+              <span class="text-mint-deep">Watch &amp; Read →</span>
             </div>
           </article>
 
-          <!-- Artifact 5: Data Acquisition Work & Other Selected Evidence -->
-          <article role="button" tabindex="0" data-artifact-id="art5" data-cat="acquisition" class="card art-item reveal cursor-pointer flex flex-col justify-between overflow-hidden rounded-2xl">
+          <!-- 5. Data Acquisition Work & Other Selected Coursework -->
+          <article role="button" tabindex="0" data-artifact-id="data_acq" data-cat="data" class="wow-card art-item reveal cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
             <div>
-              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-pastel-border bg-pastel-skyBg/40">
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-sky-soft/60">
                 <img src="images/data-acquisition.png" alt="Data Acquisition Work" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="hidden flex-col items-center justify-center font-mono text-xs text-pastel-skyText">
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-sky-deep">
                   <i data-lucide="database" class="mb-1.5 h-6 w-6"></i>
-                  <span>[DATA ACQUISITION PREVIEW]</span>
+                  <span>[DATA ACQUISITION IMAGE]</span>
                 </div>
               </div>
               <div class="p-6 pb-0">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="rounded bg-pastel-skyBg px-2.5 py-0.5 font-mono text-xs font-semibold text-pastel-skyText">ARTIFACT 05</span>
-                  <span class="font-mono text-[11px] font-medium text-ink-subtle">DATASET · SLIDES · PDF</span>
+                  <span class="rounded-full bg-sky-soft px-3 py-0.5 font-mono text-xs font-semibold text-sky-deep">DATA ACQUISITION</span>
+                  <span class="font-mono text-[11px] font-semibold text-ink-subtle">DATASET · SLIDES · PDF</span>
                 </div>
-                <h3 class="mt-3 font-display text-lg font-bold text-ink">Data Acquisition &amp; Presentation</h3>
-                <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-                  [Brief summary of your dataset, collection method, tools, data quality checks, and presentation slides.]
+                <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Acquisition &amp; Presentation</h3>
+                <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+                  [Dataset source, collection method, tools, data quality checks, and presentation slides.]
                 </p>
               </div>
             </div>
-            <div class="mx-6 mt-5 flex items-center justify-between border-t border-pastel-border py-3.5 font-mono text-xs">
-              <span class="text-ink-subtle">[CLO / CONCEPT]</span>
-              <span class="font-semibold text-ink">Open Evidence →</span>
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
+              <span class="text-ink-subtle">[CLO / DATA QUALITY]</span>
+              <span class="text-sky-deep">Open PDF &amp; Media →</span>
+            </div>
+          </article>
+
+          <!-- 6. Quiz & Continuous Assessment Milestones -->
+          <article role="button" tabindex="0" data-artifact-id="course_milestones" data-cat="data" class="wow-card art-item reveal cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
+            <div>
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-rose-soft/45">
+                <img src="images/course-notes.png" alt="SCST1133 Quiz and Notes" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-rose-deep">
+                  <i data-lucide="award" class="mb-1.5 h-6 w-6"></i>
+                  <span>[QUIZ / STUDY NOTES IMAGE]</span>
+                </div>
+              </div>
+              <div class="p-6 pb-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-rose-soft px-3 py-0.5 font-mono text-xs font-semibold text-rose-deep">QUIZ &amp; NOTES</span>
+                  <span class="font-mono text-[11px] font-semibold text-ink-subtle">SUMMARY · PDF</span>
+                </div>
+                <h3 class="mt-3 font-display text-xl font-bold text-ink">Quiz &amp; Concept Checkpoints</h3>
+                <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+                  [Key concepts reinforced through quizzes, peer review notes, and weekly study checkpoints.]
+                </p>
+              </div>
+            </div>
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
+              <span class="text-ink-subtle">[COURSE CONCEPTS]</span>
+              <span class="text-rose-deep">Open Summary →</span>
             </div>
           </article>
         </div>
@@ -478,64 +555,60 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECTION D: REFLECTION ON ARTIFACTS (5-POINT GUIDE)        -->
+    <!-- SECTION D: REFLECTION ON ARTIFACTS                        -->
     <!-- ========================================================= -->
-    <section id="reflection" class="border-t border-pastel-border py-16">
+    <section id="reflection" class="border-t border-rose-petal/70 py-16">
       <div class="mx-auto max-w-6xl px-6">
         <div class="reveal">
-          <span class="rounded-full bg-pastel-roseBg px-3 py-1 font-mono text-xs font-semibold text-pastel-roseText">
+          <span class="inline-block rounded-full bg-peach-soft px-3.5 py-1 font-mono text-xs font-semibold text-peach-deep">
             SECTION D · REFLECTION ON ARTIFACTS
           </span>
           <h2 class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">
-            Structured Artifact Reflections
+            Artifact Reflections (CLO &amp; Growth)
           </h2>
-          <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted sm:text-base">
-            Each major artifact is reflected upon across five analytical dimensions: <strong>Contribution &amp; Purpose</strong>, <strong>Learning &amp; Application</strong>, <strong>Challenge &amp; Decision</strong>, <strong>CLO Evidence</strong>, and <strong>Next Improvement</strong>.
+          <p class="mt-2 max-w-3xl text-sm font-medium leading-relaxed text-ink-muted sm:text-base">
+            For every major artifact: what I contributed &amp; learned, data engineering concepts/tools applied, challenges or decisions, CLO connection, and what I would improve next.
           </p>
         </div>
 
-        <div class="mt-8 space-y-5">
-          <!-- Reflection Entry 1 -->
-          <div class="card reveal rounded-2xl p-6 sm:p-7">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-pastel-border pb-3">
-              <h3 class="font-display text-xl font-bold text-ink">1. Design Thinking &amp; Figma Project</h3>
-              <span class="rounded bg-pastel-sageBg px-2.5 py-1 font-mono text-xs font-semibold text-pastel-sageText">[LINKED CLO, e.g. CLO1 / CLO3]</span>
+        <div class="mt-8 grid gap-5 md:grid-cols-2">
+          <div class="wow-card rounded-3xl p-6">
+            <div class="flex items-center justify-between gap-2 border-b border-rose-petal/70 pb-3">
+              <h3 class="font-display text-lg font-bold text-ink">Design Thinking &amp; Figma Project</h3>
+              <span class="rounded-full bg-rose-soft px-3 py-0.5 font-mono text-xs font-semibold text-rose-deep">[CLO]</span>
             </div>
-            <p class="mt-4 text-sm leading-relaxed text-ink-muted">
-              [Write a connected reflection paragraph (not just a list of steps): explain what you created and its purpose, the data engineering concept/tool applied, one meaningful challenge or design decision you faced, how it demonstrates the relevant SCST1133 CLO, and what specific improvement you would make next.]
+            <p class="mt-3 text-sm font-medium leading-relaxed text-ink-muted">
+              [Write your connected reflection: contribution &amp; purpose, concepts/tools used, design challenge or decision, CLO evidence, and next improvement.]
             </p>
           </div>
 
-          <!-- Reflection Entry 2 -->
-          <div class="card reveal rounded-2xl p-6 sm:p-7">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-pastel-border pb-3">
-              <h3 class="font-display text-xl font-bold text-ink">2. Industry Talk &amp; Industry Visit</h3>
-              <span class="rounded bg-pastel-lavenderBg px-2.5 py-1 font-mono text-xs font-semibold text-pastel-lavenderText">[LINKED CLO]</span>
+          <div class="wow-card rounded-3xl p-6">
+            <div class="flex items-center justify-between gap-2 border-b border-rose-petal/70 pb-3">
+              <h3 class="font-display text-lg font-bold text-ink">Industry Talks × 3 &amp; Industry Visit</h3>
+              <span class="rounded-full bg-lilac-soft px-3 py-0.5 font-mono text-xs font-semibold text-lilac-deep">[CLO]</span>
             </div>
-            <p class="mt-4 text-sm leading-relaxed text-ink-muted">
-              [Write your connected reflection covering your key insights from industry speakers/professionals, how real-world data practices connect to course concepts, a challenge or perspective shift you experienced, the CLO demonstrated, and how you plan to apply these lessons.]
+            <p class="mt-3 text-sm font-medium leading-relaxed text-ink-muted">
+              [Write your connected reflection: key insights from the 3 talks &amp; visit news/report, link to real-world data practices, challenge/decision, CLO connection, and improvement.]
             </p>
           </div>
 
-          <!-- Reflection Entry 3 -->
-          <div class="card reveal rounded-2xl p-6 sm:p-7">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-pastel-border pb-3">
-              <h3 class="font-display text-xl font-bold text-ink">3. Data Engineering Lifecycle Video</h3>
-              <span class="rounded bg-pastel-roseBg px-2.5 py-1 font-mono text-xs font-semibold text-pastel-roseText">[LINKED CLO, e.g. CLO2]</span>
+          <div class="wow-card rounded-3xl p-6">
+            <div class="flex items-center justify-between gap-2 border-b border-rose-petal/70 pb-3">
+              <h3 class="font-display text-lg font-bold text-ink">Data Engineering Lifecycle Video</h3>
+              <span class="rounded-full bg-mint-soft px-3 py-0.5 font-mono text-xs font-semibold text-mint-deep">[CLO2]</span>
             </div>
-            <p class="mt-4 text-sm leading-relaxed text-ink-muted">
-              [Write your connected reflection: explain what you contributed to the lifecycle video, how stages like acquisition, storage, transformation, and serving connect, a specific challenge or decision in explaining the flow, the CLO demonstrated, and one concrete improvement for a future revision.]
+            <p class="mt-3 text-sm font-medium leading-relaxed text-ink-muted">
+              [Write your connected reflection: role in the lifecycle video, how stages connect, decision/challenge in explaining validation/flow, CLO2 link, and next improvement.]
             </p>
           </div>
 
-          <!-- Reflection Entry 4 -->
-          <div class="card reveal rounded-2xl p-6 sm:p-7">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-pastel-border pb-3">
-              <h3 class="font-display text-xl font-bold text-ink">4. Data Acquisition Work &amp; Presentation</h3>
-              <span class="rounded bg-pastel-skyBg px-2.5 py-1 font-mono text-xs font-semibold text-pastel-skyText">[LINKED CLO]</span>
+          <div class="wow-card rounded-3xl p-6">
+            <div class="flex items-center justify-between gap-2 border-b border-rose-petal/70 pb-3">
+              <h3 class="font-display text-lg font-bold text-ink">Data Acquisition &amp; Coursework</h3>
+              <span class="rounded-full bg-sky-soft px-3 py-0.5 font-mono text-xs font-semibold text-sky-deep">[CLO]</span>
             </div>
-            <p class="mt-4 text-sm leading-relaxed text-ink-muted">
-              [Write your connected reflection: describe your dataset and collection tools, data quality decisions or limitations encountered, how the work evidences the SCST1133 CLO, and what next step you would take to improve data quality or pipeline automation.]
+            <p class="mt-3 text-sm font-medium leading-relaxed text-ink-muted">
+              [Write your connected reflection: dataset &amp; collection tools, data quality or quiz challenges, CLO link, and how you would improve next.]
             </p>
           </div>
         </div>
@@ -545,35 +618,35 @@
     <!-- ========================================================= -->
     <!-- SECTION E: COURSE LEARNING SUMMARY                        -->
     <!-- ========================================================= -->
-    <section id="summary" class="border-t border-pastel-border py-16">
+    <section id="summary" class="border-t border-rose-petal/70 py-16">
       <div class="mx-auto max-w-6xl px-6">
-        <div class="card reveal rounded-2xl p-8 sm:p-10">
-          <span class="rounded-full bg-pastel-sageBg px-3 py-1 font-mono text-xs font-semibold text-pastel-sageText">
+        <div class="wow-card rounded-3xl p-8 sm:p-10">
+          <span class="inline-block rounded-full bg-sky-soft px-3.5 py-1 font-mono text-xs font-semibold text-sky-deep">
             SECTION E · COURSE LEARNING SUMMARY
           </span>
           <h2 class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">
-            Overall Synthesis &amp; Future Direction
+            What SCST1133 Changed &amp; Where I Go Next
           </h2>
 
-          <div class="mt-6 grid gap-6 md:grid-cols-3">
-            <div class="rounded-xl border border-pastel-border bg-cream p-5">
-              <p class="font-mono text-xs font-semibold text-pastel-sageText">01 // KNOWLEDGE &amp; SKILLS GAINED</p>
-              <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-                [Summarize the core technical, analytical, and collaborative skills you acquired throughout SCST1133.]
+          <div class="mt-6 grid gap-5 md:grid-cols-3">
+            <div class="rounded-2xl border border-rose-petal bg-rose-soft/45 p-5">
+              <p class="font-mono text-xs font-semibold text-rose-deep">KNOWLEDGE &amp; SKILLS GAINED</p>
+              <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+                [Summarize the knowledge and practical skills gained across SCST1133.]
               </p>
             </div>
 
-            <div class="rounded-xl border border-pastel-border bg-cream p-5">
-              <p class="font-mono text-xs font-semibold text-pastel-lavenderText">02 // SHIFT IN UNDERSTANDING</p>
-              <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-                [Explain how this course changed your perspective on what Data Engineering entails beyond just coding or databases.]
+            <div class="rounded-2xl border border-lilac-deep/20 bg-lilac-soft/55 p-5">
+              <p class="font-mono text-xs font-semibold text-lilac-deep">SHIFT IN UNDERSTANDING</p>
+              <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+                [Explain how the course shaped your understanding of Data Engineering.]
               </p>
             </div>
 
-            <div class="rounded-xl border border-pastel-border bg-cream p-5">
-              <p class="font-mono text-xs font-semibold text-pastel-apricotText">03 // AREAS TO DEVELOP FURTHER</p>
-              <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-                [Identify specific technical areas—such as ETL pipelines, SQL/NoSQL, cloud data warehouses, or data governance—you want to deepen next.]
+            <div class="rounded-2xl border border-mint-deep/20 bg-mint-soft/55 p-5">
+              <p class="font-mono text-xs font-semibold text-mint-deep">AREAS TO DEVELOP FURTHER</p>
+              <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+                [Highlight specific skills, tools, or topics you want to develop next.]
               </p>
             </div>
           </div>
@@ -584,91 +657,89 @@
     <!-- ========================================================= -->
     <!-- SECTION F: SOURCES AND ACKNOWLEDGEMENTS                   -->
     <!-- ========================================================= -->
-    <footer id="sources" class="border-t border-pastel-border bg-white py-16">
+    <footer id="sources" class="border-t border-rose-petal/80 bg-white/85 backdrop-blur-md py-16">
       <div class="mx-auto max-w-6xl px-6">
-        <span class="rounded-full bg-pastel-lavenderBg px-3 py-1 font-mono text-xs font-semibold text-pastel-lavenderText">
+        <span class="inline-block rounded-full bg-rose-soft px-3.5 py-1 font-mono text-xs font-semibold text-rose-deep">
           SECTION F · SOURCES &amp; ACKNOWLEDGEMENTS
         </span>
         <h2 class="mt-3 font-display text-2xl font-bold text-ink sm:text-3xl">
-          Credits, Tools &amp; AI Assistance Declaration
+          Sources, Credits &amp; AI Tool Usage
         </h2>
 
         <div class="mt-6 grid gap-5 md:grid-cols-2">
-          <div class="rounded-xl border border-pastel-border bg-cream p-5">
-            <h3 class="font-display text-base font-bold text-ink">Data, Media &amp; Reference Credits</h3>
-            <ul class="mt-3 space-y-2 text-sm text-ink-muted">
-              <li>• [Credit datasets used in Data Acquisition work, e.g., Kaggle / data.gov.my / API source]</li>
-              <li>• [Credit external images, icons (Lucide Icons), fonts (Google Fonts), or templates]</li>
-              <li>• [Acknowledge lecturers, industry speakers, visit hosts, and group teammates]</li>
+          <div class="wow-card rounded-2xl p-6">
+            <h3 class="font-display text-lg font-bold text-ink">Data, Images, Code &amp; Materials</h3>
+            <ul class="mt-3 space-y-2 text-sm font-medium text-ink-muted">
+              <li>• [Credit datasets, images, icons (Lucide Icons), fonts (Google Fonts), or templates used]</li>
+              <li>• [Acknowledge lecturers, industry speakers, visit hosts, and teammates]</li>
             </ul>
           </div>
 
-          <div class="rounded-xl border border-pastel-border bg-cream p-5">
-            <h3 class="font-display text-base font-bold text-ink">Digital &amp; Generative AI Tool Usage</h3>
-            <p class="mt-3 text-sm leading-relaxed text-ink-muted">
-              [State transparently when and how digital or AI tools supported your work—for example: Tailwind CSS and Generative AI were used to structure the responsive HTML layout and refine language clarity, while all project artifacts, reflections, and analyses are original student work.]
+          <div class="wow-card rounded-2xl p-6">
+            <h3 class="font-display text-lg font-bold text-ink">Digital &amp; AI Assistance Declaration</h3>
+            <p class="mt-3 text-sm font-medium leading-relaxed text-ink-muted">
+              [State when and how digital or AI tools supported your work, while confirming original authorship of your artifacts and reflections.]
             </p>
           </div>
         </div>
 
-        <div class="mt-10 flex flex-col justify-between gap-2 border-t border-pastel-border pt-6 text-xs text-ink-subtle sm:flex-row">
-          <span class="font-display font-bold text-ink-muted">[YOUR NAME] · SCST1133 E-Portfolio</span>
-          <span class="font-mono">Hosted on GitHub Pages · Faculty of Computing, UTM</span>
+        <div class="mt-10 flex flex-col justify-between gap-2 border-t border-rose-petal/70 pt-6 text-xs font-semibold text-ink-subtle sm:flex-row">
+          <span class="font-display text-sm text-ink-muted">[YOUR NAME] · SCST1133 E-Portfolio</span>
+          <span class="font-mono">GitHub Pages · Faculty of Computing, UTM</span>
         </div>
       </div>
     </footer>
   </main>
 
   <!-- ========================================================= -->
-  <!-- ARTIFACT DETAIL MODAL (PDF + VIDEO + LINKS + REFLECTION)  -->
+  <!-- ARTIFACT MODAL (PDF + VIDEO + LINKS + REFLECTION)         -->
   <!-- ========================================================= -->
-  <div id="artifactModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 p-4 backdrop-blur-xs">
-    <div class="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-pastel-border bg-cream p-6 shadow-2xl sm:p-8">
-      <div class="flex items-start justify-between gap-4 border-b border-pastel-border pb-4">
+  <div id="artifactModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 p-4 backdrop-blur-xs">
+    <div class="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl border-2 border-rose-petal bg-[#FFF9FC] p-6 shadow-2xl sm:p-8">
+      <div class="flex items-start justify-between gap-4 border-b border-rose-petal pb-4">
         <div>
-          <span id="modalBadge" class="rounded bg-pastel-sageBg px-2.5 py-0.5 font-mono text-xs font-semibold text-pastel-sageText">ARTIFACT</span>
-          <h3 id="modalTitle" class="mt-2 font-display text-2xl font-bold text-ink">[ARTIFACT TITLE]</h3>
+          <span id="modalBadge" class="rounded-full bg-rose-soft px-3 py-1 font-mono text-xs font-semibold text-rose-deep">ARTIFACT</span>
+          <h3 id="modalTitle" class="mt-2 font-display text-2xl font-bold text-ink">[TITLE]</h3>
         </div>
-        <button id="closeModalBtn" class="rounded-lg border border-pastel-border bg-white p-2 text-ink hover:bg-pastel-apricotBg/50" aria-label="Close modal">
-          <i data-lucide="x" class="h-4 w-4"></i>
+        <button id="closeModalBtn" class="wow-btn rounded-xl border border-rose-petal bg-white p-2 text-rose-deep hover:bg-rose-soft" aria-label="Close modal">
+          <i data-lucide="x" class="h-5 w-5"></i>
         </button>
       </div>
 
-      <p id="modalDesc" class="mt-4 text-sm leading-relaxed text-ink-muted"></p>
+      <p id="modalDesc" class="mt-4 text-sm font-medium leading-relaxed text-ink-muted"></p>
 
-      <!-- Reflection Summary inside Modal -->
-      <div class="mt-4 rounded-xl border border-pastel-border bg-white p-4">
-        <p class="font-mono text-xs font-semibold text-pastel-roseText">ARTIFACT REFLECTION &amp; CLO CONNECTION</p>
-        <p id="modalReflection" class="mt-1.5 text-sm leading-relaxed text-ink-muted"></p>
+      <div class="mt-4 rounded-2xl border border-rose-petal bg-white p-4">
+        <p class="font-mono text-xs font-semibold text-rose-deep">REFLECTION &amp; CLO CONNECTION</p>
+        <p id="modalReflection" class="mt-1.5 text-sm font-medium leading-relaxed text-ink-muted"></p>
       </div>
 
-      <!-- Video Viewer -->
-      <div class="mt-5 rounded-xl border border-pastel-border bg-white p-4">
+      <!-- Video Section -->
+      <div class="mt-5 rounded-2xl border border-rose-petal bg-white p-4">
         <div class="mb-3 flex items-center justify-between">
-          <span class="font-mono text-xs font-semibold text-ink">VIDEO PRESENTATION / DEMO</span>
-          <a id="modalVideoLink" href="#" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-medium text-pastel-lavenderText hover:underline">
-            Open Video Externally ↗
+          <span class="font-mono text-xs font-semibold text-ink">VIDEO</span>
+          <a id="modalVideoLink" href="#" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-semibold text-lilac-deep hover:underline">
+            Open Video ↗
           </a>
         </div>
-        <div id="modalVideoContainer" class="overflow-hidden rounded-lg bg-cream"></div>
+        <div id="modalVideoContainer" class="overflow-hidden rounded-xl bg-rose-soft/30"></div>
       </div>
 
-      <!-- PDF Viewer -->
-      <div class="mt-5 rounded-xl border border-pastel-border bg-white p-4">
+      <!-- PDF Section -->
+      <div class="mt-5 rounded-2xl border border-rose-petal bg-white p-4">
         <div class="mb-3 flex items-center justify-between">
-          <span class="font-mono text-xs font-semibold text-ink">PDF REPORT / SLIDES / POSTER</span>
-          <a id="modalPdfLink" href="#" target="_blank" rel="noopener noreferrer" class="rounded-md bg-pastel-apricotBg px-3 py-1 font-mono text-xs font-semibold text-pastel-apricotText hover:opacity-90">
+          <span class="font-mono text-xs font-semibold text-ink">PDF REPORT / POSTER / SLIDES</span>
+          <a id="modalPdfLink" href="#" target="_blank" rel="noopener noreferrer" class="wow-btn rounded-full bg-rose-soft px-3.5 py-1 font-mono text-xs font-semibold text-rose-deep hover:bg-rose-petal">
             Open / Download PDF ↗
           </a>
         </div>
-        <div id="modalPdfContainer" class="overflow-hidden rounded-lg bg-cream"></div>
+        <div id="modalPdfContainer" class="overflow-hidden rounded-xl bg-rose-soft/30"></div>
       </div>
 
-      <!-- External Prototype / Repo Button -->
-      <div class="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-pastel-border pt-4">
-        <a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-xs font-semibold text-white hover:bg-ink/90">
+      <!-- External Link -->
+      <div class="mt-6 flex justify-end border-t border-rose-petal pt-4">
+        <a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="wow-btn inline-flex items-center gap-2 rounded-2xl bg-rose-deep px-5 py-2.5 text-xs font-bold text-white hover:bg-[#822E50]">
           <i data-lucide="external-link" class="h-4 w-4"></i>
-          <span id="modalExternalLabel">Open Prototype / Repository</span>
+          <span id="modalExternalLabel">Open Link</span>
         </a>
       </div>
     </div>
@@ -677,59 +748,66 @@
   <script>
     lucide.createIcons();
 
-    // ===============================================================
-    // ISI FAIL PDF, VIDEO, PAUTAN & REFLEKSI SETIAP ARTIFAK DI SINI
-    // ===============================================================
     const ARTIFACTS_DATA = {
-      art1: {
-        badge: 'ARTIFACT 01 · DESIGN THINKING & FIGMA',
+      figma_proj: {
+        badge: 'DESIGN THINKING & FIGMA PROJECT',
         title: 'Design Thinking & Figma Project',
-        desc: '[Describe the user problem, ideation process, Figma prototype features, and your specific contribution.]',
-        reflection: '[Summarize what you learned, design challenge/decision made, CLO demonstrated, and next improvement.]',
-        video: '[URL_OR_PATH_TO_FIGMA_DEMO_VIDEO]', // contoh: artifacts/figma-demo.mp4 atau pautan YouTube embed
-        pdf: 'artifacts/design-thinking-report.pdf', // letak fail PDF dalam folder artifacts/
-        externalUrl: 'https://www.figma.com/file/YOUR-FIGMA-LINK',
+        desc: '[Problem, idea, Figma prototype link/screenshots, presentation materials, and your role.]',
+        reflection: '[What you learned, design challenge/decision, CLO connection, and next improvement.]',
+        video: '[VIDEO_URL_OR_PATH]',
+        pdf: 'artifacts/design-thinking.pdf',
+        externalUrl: 'https://www.figma.com/',
         externalLabel: 'Open Figma Prototype'
       },
-      art2: {
-        badge: 'ARTIFACT 02 · INDUSTRY TALK',
-        title: 'Industry Talk: Poster, Notes & Key Lessons',
-        desc: '[Summarize the industry talk topic, speaker background, and how the talk connects to data engineering practice.]',
-        reflection: '[Explain your key takeaway, how it connects to course concepts/CLO, and what you want to explore further.]',
-        video: '[URL_OR_PATH_TO_TALK_VIDEO_IF_ANY]',
-        pdf: 'artifacts/industry-talk.pdf',
+      industry_talks: {
+        badge: 'INDUSTRY TALKS × 3',
+        title: 'Industry Talks × 3 — Report, Poster & News',
+        desc: '[Key takeaways from all 3 industry talks, report, poster, and news write-up.]',
+        reflection: '[Connection to data engineering practice, challenge/insight, CLO link, and improvement.]',
+        video: '[VIDEO_URL_OR_PATH]',
+        pdf: 'artifacts/industry-talks.pdf',
         externalUrl: 'https://github.com/YOUR-GITHUB-USERNAME',
-        externalLabel: 'View GitHub Repository'
+        externalLabel: 'View Repository'
       },
-      art3: {
-        badge: 'ARTIFACT 03 · INDUSTRY VISIT',
-        title: 'Industry Visit: Observations & Professional Lessons',
-        desc: '[Summarize approved visit photographs/evidence, organizational workflow observations, and professional lessons.]',
-        reflection: '[Reflect on how real-world operations compare with theory, CLO connection, and personal growth.]',
-        video: '[URL_OR_PATH_TO_VISIT_RECAP_VIDEO_IF_ANY]',
-        pdf: 'artifacts/industry-visit-report.pdf',
+      industry_visit: {
+        badge: 'INDUSTRY VISIT × 1',
+        title: 'Industry Visit — News & Evidence',
+        desc: '[Approved visit photos, news report, observations, and professional lessons.]',
+        reflection: '[Comparison with classroom theory, workplace insights, CLO link, and improvement.]',
+        video: '[VIDEO_URL_OR_PATH]',
+        pdf: 'artifacts/industry-visit-news.pdf',
         externalUrl: 'https://github.com/YOUR-GITHUB-USERNAME',
-        externalLabel: 'View GitHub Repository'
+        externalLabel: 'View Repository'
       },
-      art4: {
-        badge: 'ARTIFACT 04 · DATA ENGINEERING LIFECYCLE VIDEO',
-        title: 'Data Engineering Lifecycle Video & Storyboard',
-        desc: '[Explain your lifecycle video covering generation, ingestion, storage, transformation, and serving decisions.]',
-        reflection: '[Reflect on challenges in explaining lifecycle stages, validation decisions, CLO2 evidence, and future improvements.]',
-        video: '[URL_OR_PATH_TO_LIFECYCLE_VIDEO]', // contoh: artifacts/lifecycle-video.mp4 atau https://www.youtube.com/embed/VIDEO_ID
-        pdf: 'artifacts/lifecycle-slides.pdf',
+      lifecycle_video: {
+        badge: 'DATA ENGINEERING LIFECYCLE VIDEO',
+        title: 'Data Engineering Lifecycle Video',
+        desc: '[Lifecycle video, storyboard/slides, and explanation of lifecycle decisions.]',
+        reflection: '[Lifecycle flow decisions, quality/validation challenge, CLO2 link, and next improvement.]',
+        video: '[LIFECYCLE_VIDEO_URL_OR_MP4]',
+        pdf: 'artifacts/lifecycle-storyboard.pdf',
         externalUrl: 'https://github.com/YOUR-GITHUB-USERNAME',
         externalLabel: 'View Storyboard & Files'
       },
-      art5: {
-        badge: 'ARTIFACT 05 · DATA ACQUISITION & PRESENTATION',
-        title: 'Data Acquisition Work & Selected Evidence',
-        desc: '[Describe the dataset source, collection method, tools used, data quality checks, and final output.]',
-        reflection: '[Reflect on data quality challenges, ethical/governance considerations, CLO evidence, and next improvements.]',
-        video: '[URL_OR_PATH_TO_PRESENTATION_VIDEO]',
-        pdf: 'artifacts/data-acquisition-slides.pdf',
+      data_acq: {
+        badge: 'DATA ACQUISITION & PRESENTATION',
+        title: 'Data Acquisition & Presentation',
+        desc: '[Dataset, collection method, tools, data quality checks, and presentation slides.]',
+        reflection: '[Data sourcing/quality challenge, ethical/governance check, CLO link, and improvement.]',
+        video: '[VIDEO_URL_OR_PATH]',
+        pdf: 'artifacts/data-acquisition.pdf',
         externalUrl: 'https://github.com/YOUR-GITHUB-USERNAME',
-        externalLabel: 'View Dataset & Code'
+        externalLabel: 'View Dataset & Files'
+      },
+      course_milestones: {
+        badge: 'QUIZ & COURSEWORK CHECKPOINTS',
+        title: 'Quiz & Concept Checkpoints',
+        desc: '[Summary of quiz learnings, peer assessment feedback, and key course concepts.]',
+        reflection: '[Concept gaps identified, study adjustment made, CLO link, and next step.]',
+        video: '[VIDEO_URL_OR_PATH]',
+        pdf: 'artifacts/quiz-summary.pdf',
+        externalUrl: 'https://github.com/YOUR-GITHUB-USERNAME',
+        externalLabel: 'View Notes'
       }
     };
 
@@ -748,45 +826,41 @@
 
     function renderVideo(url) {
       if (!url || url.startsWith('[')) {
-        modalVideoContainer.innerHTML = `<div class="p-5 text-center font-mono text-xs text-ink-subtle">No video linked yet — add your .mp4 path or embed URL in ARTIFACTS_DATA.</div>`;
+        modalVideoContainer.innerHTML = `<div class="p-5 text-center font-mono text-xs text-ink-subtle">No video linked yet — add .mp4 path or embed URL in ARTIFACTS_DATA.</div>`;
         modalVideoLink.classList.add('hidden');
         return;
       }
       modalVideoLink.href = url;
       modalVideoLink.classList.remove('hidden');
-
       if (url.toLowerCase().endsWith('.mp4') || url.toLowerCase().endsWith('.webm')) {
-        modalVideoContainer.innerHTML = `<video src="${url}" controls class="max-h-80 w-full rounded-lg bg-black"></video>`;
+        modalVideoContainer.innerHTML = `<video src="${url}" controls class="max-h-80 w-full rounded-xl bg-black"></video>`;
       } else {
-        modalVideoContainer.innerHTML = `<iframe src="${url}" class="h-72 w-full rounded-lg border-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        modalVideoContainer.innerHTML = `<iframe src="${url}" class="h-72 w-full rounded-xl border-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
       }
     }
 
     function renderPdf(url) {
       if (!url || url.startsWith('[')) {
-        modalPdfContainer.innerHTML = `<div class="p-5 text-center font-mono text-xs text-ink-subtle">No PDF linked yet — place your PDF in artifacts/ folder and update ARTIFACTS_DATA.</div>`;
+        modalPdfContainer.innerHTML = `<div class="p-5 text-center font-mono text-xs text-ink-subtle">No PDF linked yet — add PDF path in ARTIFACTS_DATA.</div>`;
         modalPdfLink.classList.add('hidden');
         return;
       }
       modalPdfLink.href = url;
       modalPdfLink.classList.remove('hidden');
-      modalPdfContainer.innerHTML = `<iframe src="${url}" class="h-80 w-full rounded-lg border border-pastel-border"></iframe>`;
+      modalPdfContainer.innerHTML = `<iframe src="${url}" class="h-80 w-full rounded-xl border border-rose-petal"></iframe>`;
     }
 
     function openArtifactModal(id) {
       const data = ARTIFACTS_DATA[id];
       if (!data) return;
-
       modalBadge.textContent = data.badge;
       modalTitle.textContent = data.title;
       modalDesc.textContent = data.desc;
       modalReflection.textContent = data.reflection;
       modalExternalLink.href = data.externalUrl;
       modalExternalLabel.textContent = data.externalLabel;
-
       renderVideo(data.video);
       renderPdf(data.pdf);
-
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
@@ -811,46 +885,32 @@
     });
 
     closeModalBtn.addEventListener('click', closeArtifactModal);
-    modal.addEventListener('click', e => {
-      if (e.target === modal) closeArtifactModal();
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeArtifactModal();
-    });
+    modal.addEventListener('click', e => { if (e.target === modal) closeArtifactModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeArtifactModal(); });
 
-    // Mobile Menu
     const menuBtn = document.getElementById('menuBtn');
     const mobileNav = document.getElementById('mobileNav');
     menuBtn.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
-    document.querySelectorAll('.nav-item').forEach(el => {
-      el.addEventListener('click', () => mobileNav.classList.add('hidden'));
-    });
+    document.querySelectorAll('.nav-item').forEach(el => el.addEventListener('click', () => mobileNav.classList.add('hidden')));
 
-    // Artifact Filters
     const filterBtns = document.querySelectorAll('.filter-btn');
     const artItems = document.querySelectorAll('.art-item');
-
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         const filter = btn.dataset.filter;
         filterBtns.forEach(b => {
-          b.className = 'filter-btn rounded-lg border border-pastel-border bg-white px-3 py-1.5 font-mono text-xs font-medium text-ink-muted hover:text-ink';
+          b.className = 'filter-btn wow-btn rounded-full border border-rose-petal bg-white/90 px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-rose-soft hover:text-rose-deep';
         });
-        btn.className = 'filter-btn rounded-lg bg-ink px-3 py-1.5 font-mono text-xs font-medium text-white';
-
+        btn.className = 'filter-btn wow-btn rounded-full bg-rose-deep px-4 py-2 font-mono text-xs font-semibold text-white';
         artItems.forEach(item => {
           item.style.display = (filter === 'all' || item.dataset.cat === filter) ? 'flex' : 'none';
         });
       });
     });
 
-    // Scroll Reveal
     const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
     }, { threshold: 0.1 });
-
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 </body>
