@@ -106,15 +106,7 @@
       border-color: #D4729D;
     }
 
-    /* Kad statik (contoh: Skills) - tiada efek timbul/tekan */
-    .static-card {
-      background: rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(8px);
-      border: 1.5px solid #ECE8FC;
-      box-shadow: 0 8px 20px -12px rgba(77, 63, 140, 0.10);
-    }
-
-    /* Butang & elemen kecil timbul-timbul */
+    /* Butang timbul-timbul (tanpa sengetkan teks) */
     .wow-btn {
       transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
                   background-color 0.2s ease,
@@ -124,12 +116,12 @@
     }
 
     .wow-btn:hover {
-      transform: translateY(-4px) scale(1.02);
+      transform: translateY(-4px);
       box-shadow: 0 12px 22px -8px rgba(157, 59, 99, 0.28);
     }
 
     .wow-btn:active {
-      transform: translateY(1px) scale(0.97);
+      transform: translateY(1px) scale(0.98);
     }
 
     .wow-pop {
@@ -146,7 +138,6 @@
       transform: translateY(0px) scale(0.97);
     }
 
-    /* Pastikan kad terus kelihatan jelas */
     .reveal {
       opacity: 1;
       transform: translateY(0);
@@ -222,7 +213,7 @@
 
           <!-- Official UTM Logo Slot + Links -->
           <div class="mt-6 flex flex-wrap items-center gap-3.5">
-            <div class="wow-pop inline-flex items-center justify-center gap-2 rounded-full border border-rose-petal bg-white/95 px-4 py-2.5 text-center shadow-sm" title="Universiti Teknologi Malaysia">
+            <div class="wow-pop inline-flex h-11 items-center justify-center gap-2 rounded-full border border-rose-petal bg-white/95 px-4 text-center shadow-sm" title="Universiti Teknologi Malaysia">
               <img
                 src="UTM-LOGO.png"
                 alt="UTM Logo"
@@ -230,27 +221,27 @@
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
               />
               <span class="hidden font-mono text-xs font-semibold text-ink-subtle">[UTM]</span>
-              <span class="font-mono text-xs font-semibold text-ink">UTM</span>
+              <span class="font-mono text-xs font-semibold leading-none text-ink">UTM</span>
             </div>
 
             <a
               href="https://github.com/nursyamimi99"
               target="_blank"
               rel="noopener noreferrer"
-              class="wow-btn inline-flex min-w-[130px] items-center justify-center gap-2 rounded-2xl border border-rose-petal bg-rose-soft px-5 py-3 text-center text-sm font-bold text-rose-deep hover:bg-rose-petal/80 active:bg-rose-deep active:text-white"
+              class="wow-btn inline-flex h-11 min-w-[140px] items-center justify-center gap-2 rounded-2xl border border-rose-petal bg-rose-soft px-5 text-center text-sm font-bold leading-none text-rose-deep hover:bg-rose-petal/80 active:bg-rose-deep active:text-white"
             >
               <i data-lucide="github" class="h-4 w-4 shrink-0"></i>
-              <span>GitHub</span>
+              <span class="leading-none">GitHub</span>
             </a>
 
             <a
               href="https://linkedin.com/in/YOUR-LINKEDIN-USERNAME"
               target="_blank"
               rel="noopener noreferrer"
-              class="wow-btn inline-flex min-w-[130px] items-center justify-center gap-2 rounded-2xl border border-lilac-deep/25 bg-lilac-soft px-5 py-3 text-center text-sm font-bold text-lilac-deep hover:bg-lilac-soft/80 active:bg-lilac-deep active:text-white"
+              class="wow-btn inline-flex h-11 min-w-[140px] items-center justify-center gap-2 rounded-2xl border border-lilac-deep/25 bg-lilac-soft px-5 text-center text-sm font-bold leading-none text-lilac-deep hover:bg-lilac-soft/80 active:bg-lilac-deep active:text-white"
             >
               <i data-lucide="linkedin" class="h-4 w-4 shrink-0"></i>
-              <span>LinkedIn</span>
+              <span class="leading-none">LinkedIn</span>
             </a>
           </div>
         </div>
@@ -278,7 +269,7 @@
         </div>
       </div>
 
-      <!-- Core Info Cards: Education (Clickable) & Skills (Static) -->
+      <!-- Core Info Cards: Education (Clickable) & Skills (Timbul-timbul) -->
       <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
         <!-- Card 1: Education (Boleh ditekan) -->
         <div
@@ -363,9 +354,9 @@
           </div>
         </div>
 
-        <!-- Card 2: Skills (Tidak boleh ditekan / statik) -->
-        <div class="static-card rounded-2xl p-6">
-          <span class="inline-block rounded-full bg-lilac-soft px-3.5 py-1 font-mono text-xs font-semibold text-lilac-deep">
+        <!-- Card 2: Skills (Timbul-timbul) -->
+        <div class="wow-card rounded-2xl p-6">
+          <span class="wow-pop inline-block rounded-full bg-lilac-soft px-3.5 py-1 font-mono text-xs font-semibold text-lilac-deep">
             Skills
           </span>
           <p class="mt-4 font-display text-base font-bold text-ink">[YOUR CORE SKILLS]</p>
@@ -502,7 +493,7 @@
             </div>
           </article>
 
-          <!-- 2. Industry Talks (Buka 3 tab berasingan: Talk 1, Talk 2, Talk 3) -->
+          <!-- 2. Industry Talks -->
           <article role="button" tabindex="0" data-artifact-id="industry_talks" data-cat="talks" class="wow-card art-item cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
             <div>
               <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-lilac-soft/60">
@@ -519,13 +510,13 @@
                 </div>
                 <h3 class="mt-3 font-display text-xl font-bold text-ink">Industry Talks</h3>
                 <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
-                  Click to view Industry Talk 1, Industry Talk 2, and Industry Talk 3 separately with their own PDF, media &amp; video.
+                  Click to open Industry Talk 1, Industry Talk 2, and Industry Talk 3 with each talk's poster, PDF, and media.
                 </p>
               </div>
             </div>
             <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
-              <span class="text-ink-subtle">[SEPARATE SESSIONS]</span>
-              <span class="text-lilac-deep">Select Talk 1 / 2 / 3 →</span>
+              <span class="text-ink-subtle">[TALK 1 · 2 · 3]</span>
+              <span class="text-lilac-deep">Open Talks →</span>
             </div>
           </article>
 
@@ -830,20 +821,41 @@
     </div>
   </div>
 
-  <!-- Artifact Modal (Menyokong 3 tab berasingan untuk Industry Talks) -->
+  <!-- Artifact Modal (Setiap Industry Talk ada tab, gambar poster, penerangan & link sendiri) -->
   <div id="artModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 p-4 backdrop-blur-xs">
-    <div class="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-rose-petal bg-white p-6 shadow-2xl sm:p-8">
+    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-rose-petal bg-white p-6 shadow-2xl sm:p-8">
       <button id="closeModal" class="wow-btn absolute right-5 top-5 rounded-full border border-rose-petal bg-rose-soft p-2 text-rose-deep hover:bg-rose-petal" aria-label="Close modal">
         <i data-lucide="x" class="h-4 w-4"></i>
       </button>
+
       <span id="modalBadge" class="inline-block rounded-full bg-rose-soft px-3 py-1 font-mono text-xs font-semibold text-rose-deep">ARTIFACT</span>
       <h3 id="modalTitle" class="mt-3 font-display text-2xl font-bold text-ink">Artifact Title</h3>
 
-      <!-- Sub-tabs khas bila buka Industry Talks (tidak bercampur) -->
+      <!-- Tab berasingan untuk Talk 1, Talk 2, Talk 3 -->
       <div id="talkTabs" class="mt-4 hidden flex-wrap gap-2">
         <button type="button" data-talk="talk1" class="talk-tab-btn wow-btn rounded-full bg-lilac-deep px-4 py-1.5 font-mono text-xs font-semibold text-white">Industry Talk 1</button>
         <button type="button" data-talk="talk2" class="talk-tab-btn wow-btn rounded-full border border-lilac-deep/30 bg-lilac-soft px-4 py-1.5 font-mono text-xs font-semibold text-lilac-deep">Industry Talk 2</button>
         <button type="button" data-talk="talk3" class="talk-tab-btn wow-btn rounded-full border border-lilac-deep/30 bg-lilac-soft px-4 py-1.5 font-mono text-xs font-semibold text-lilac-deep">Industry Talk 3</button>
+      </div>
+
+      <!-- Ruang Gambar Poster untuk Talk yang sedang dipilih -->
+      <div id="talkPosterWrap" class="mt-4 hidden overflow-hidden rounded-2xl border border-lilac-deep/25 bg-lilac-soft/30 p-3">
+        <button type="button" id="talkPosterBtn" class="wow-btn block w-full overflow-hidden rounded-xl bg-white">
+          <img
+            id="talkPosterImg"
+            src=""
+            alt="Industry Talk Poster"
+            class="max-h-64 w-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden h-40 w-full flex-col items-center justify-center p-4 text-center font-mono text-xs font-semibold text-lilac-deep">
+            <i data-lucide="image" class="mb-1.5 h-6 w-6"></i>
+            <span id="talkPosterFallback">[POSTER IMAGE]</span>
+          </div>
+        </button>
+        <p class="mt-2 text-center font-mono text-[11px] font-semibold text-ink-muted">
+          Click poster to zoom
+        </p>
       </div>
 
       <p id="modalDesc" class="mt-4 text-sm font-medium leading-relaxed text-ink-muted">Artifact details go here.</p>
@@ -949,11 +961,13 @@
       });
     }
 
-    // Artifact Modal Data & Controls
+    // Data poster, penerangan & link berasingan bagi setiap Industry Talk
     const talksBySession = {
       talk1: {
         title: 'Industry Talk 1',
-        desc: '[Add Industry Talk 1 speaker, topic, summary, and key takeaways separately here.]',
+        poster: 'images/talk1-poster.jpg',
+        posterAlt: 'Industry Talk 1 Poster',
+        desc: '[Isi ringkasan penceramah, tajuk, dan isi penting Industry Talk 1 di sini.]',
         links: [
           { label: 'Talk 1 PDF', url: '#' },
           { label: 'Talk 1 Video / Media', url: '#' }
@@ -961,7 +975,9 @@
       },
       talk2: {
         title: 'Industry Talk 2',
-        desc: '[Add Industry Talk 2 speaker, topic, summary, and key takeaways separately here.]',
+        poster: 'images/talk2-poster.jpg',
+        posterAlt: 'Industry Talk 2 Poster',
+        desc: '[Isi ringkasan penceramah, tajuk, dan isi penting Industry Talk 2 di sini.]',
         links: [
           { label: 'Talk 2 PDF', url: '#' },
           { label: 'Talk 2 Video / Media', url: '#' }
@@ -969,7 +985,9 @@
       },
       talk3: {
         title: 'Industry Talk 3',
-        desc: '[Add Industry Talk 3 speaker, topic, summary, and key takeaways separately here.]',
+        poster: 'images/talk3-poster.jpg',
+        posterAlt: 'Industry Talk 3 Poster',
+        desc: '[Isi ringkasan penceramah, tajuk, dan isi penting Industry Talk 3 di sini.]',
         links: [
           { label: 'Talk 3 PDF', url: '#' },
           { label: 'Talk 3 Video / Media', url: '#' }
@@ -1024,6 +1042,10 @@
     const modalLinks = document.getElementById('modalLinks');
     const talkTabs = document.getElementById('talkTabs');
     const talkTabBtns = document.querySelectorAll('.talk-tab-btn');
+    const talkPosterWrap = document.getElementById('talkPosterWrap');
+    const talkPosterBtn = document.getElementById('talkPosterBtn');
+    const talkPosterImg = document.getElementById('talkPosterImg');
+    const talkPosterFallback = document.getElementById('talkPosterFallback');
 
     function renderModalLinks(links) {
       modalLinks.innerHTML = links.map(l =>
@@ -1034,9 +1056,21 @@
     function selectTalkSession(sessionKey) {
       const session = talksBySession[sessionKey];
       if (!session) return;
+
       modalTitle.textContent = session.title;
       modalDesc.textContent = session.desc;
       renderModalLinks(session.links);
+
+      if (talkPosterImg && talkPosterFallback && talkPosterBtn) {
+        const fallbackBox = talkPosterImg.nextElementSibling;
+        talkPosterImg.style.display = 'block';
+        if (fallbackBox) fallbackBox.style.display = 'none';
+        talkPosterImg.src = session.poster;
+        talkPosterImg.alt = session.posterAlt;
+        talkPosterFallback.textContent = session.poster;
+        talkPosterBtn.dataset.imgSrc = session.poster;
+        talkPosterBtn.dataset.imgTitle = session.title + ' Poster';
+      }
 
       talkTabBtns.forEach(b => {
         if (b.dataset.talk === sessionKey) {
@@ -1046,6 +1080,18 @@
           b.classList.remove('bg-lilac-deep', 'text-white');
           b.classList.add('border', 'border-lilac-deep/30', 'bg-lilac-soft', 'text-lilac-deep');
         }
+      });
+    }
+
+    if (talkPosterBtn && imgZoomModal) {
+      talkPosterBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const src = talkPosterBtn.dataset.imgSrc;
+        if (!src) return;
+        zoomTitle.textContent = talkPosterBtn.dataset.imgTitle || 'Industry Talk Poster';
+        zoomImg.src = src;
+        imgZoomModal.classList.remove('hidden');
+        imgZoomModal.classList.add('flex');
       });
     }
 
@@ -1063,10 +1109,12 @@
         if (id === 'industry_talks') {
           talkTabs.classList.remove('hidden');
           talkTabs.classList.add('flex');
+          if (talkPosterWrap) talkPosterWrap.classList.remove('hidden');
           selectTalkSession('talk1');
         } else {
           talkTabs.classList.add('hidden');
           talkTabs.classList.remove('flex');
+          if (talkPosterWrap) talkPosterWrap.classList.add('hidden');
           modalTitle.textContent = info.title;
           modalDesc.textContent = info.desc;
           renderModalLinks(info.links);
