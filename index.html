@@ -127,6 +127,7 @@
       transform: translateY(18px);
       transition: opacity 0.6s ease, transform 0.6s ease;
     }
+
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
@@ -187,6 +188,7 @@
               SCST1133 · Data Engineering Ecosystem
             </span>
           </div>
+
           <h1 class="mt-5 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl sm:leading-[1.12]">
             <span class="title-highlight">NUR SYAMIMI BATRISYA BINTI SUPRIYAN</span>
           </h1>
@@ -254,6 +256,7 @@
           <span class="inline-block rounded-full bg-rose-soft px-3 py-1 font-mono text-xs font-semibold text-rose-deep">
             Programme &amp; Education
           </span>
+
           <div class="mt-3 space-y-2.5">
             <!-- Degree -->
             <div class="flex items-start gap-2.5">
@@ -403,7 +406,460 @@
         </div>
       </div>
     </section>
+
     <!-- ========================================================= -->
     <!-- SECTION C: SELECTED WORK AND EVIDENCE (ALL ASSESSMENT ITEMS)-->
     <!-- ========================================================= -->
     <section id="artifacts" class="border-t border-rose-petal/70 py-16">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <span class="inline-block rounded-full bg-mint-soft px-3.5 py-1 font-mono text-xs font-semibold text-mint-deep">
+              SECTION C · SELECTED WORK &amp; EVIDENCE
+            </span>
+            <h2 class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">
+              Course Artifacts &amp; Deliverables
+            </h2>
+            <p class="mt-1.5 text-sm font-semibold text-ink-muted">
+              Click any card to open its <span class="text-rose-deep underline decoration-rose-petal decoration-2">PDF report/poster/slides, video, links &amp; reflection</span>.
+            </p>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex flex-wrap gap-2" id="filters">
+            <button data-filter="all" class="filter-btn wow-btn rounded-full bg-rose-deep px-4 py-2 font-mono text-xs font-semibold text-white">All</button>
+            <button data-filter="project" class="filter-btn wow-btn rounded-full border border-rose-petal bg-white/90 px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-rose-soft hover:text-rose-deep">Design &amp; Figma</button>
+            <button data-filter="talks" class="filter-btn wow-btn rounded-full border border-rose-petal bg-white/90 px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-lilac-soft hover:text-lilac-deep">Industry Talks ×3</button>
+            <button data-filter="visit" class="filter-btn wow-btn rounded-full border border-rose-petal bg-white/90 px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-peach-soft hover:text-peach-deep">Industry Visit</button>
+            <button data-filter="lifecycle" class="filter-btn wow-btn rounded-full border border-rose-petal bg-white/90 px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-mint-soft hover:text-mint-deep">Lifecycle Video</button>
+            <button data-filter="data" class="filter-btn wow-btn rounded-full border border-rose-petal bg-white/90 px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-sky-soft hover:text-sky-deep">Data &amp; Coursework</button>
+          </div>
+        </div>
+
+        <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <!-- 1. Project: Design Thinking & Figma -->
+          <article role="button" tabindex="0" data-artifact-id="figma_proj" data-cat="project" class="wow-card art-item reveal cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
+            <div>
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-rose-soft/60">
+                <img src="images/figma-screenshot.png" alt="Design Thinking and Figma Project" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-rose-deep">
+                  <i data-lucide="layout" class="mb-1.5 h-6 w-6"></i>
+                  <span>[FIGMA / DESIGN THINKING IMAGE]</span>
+                </div>
+              </div>
+              <div class="p-6 pb-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-rose-soft px-3 py-0.5 font-mono text-xs font-semibold text-rose-deep">DESIGN &amp; FIGMA</span>
+                  <span class="font-mono text-[11px] font-semibold text-ink-subtle">PDF · FIGMA · VIDEO</span>
+                </div>
+                <h3 class="mt-3 font-display text-xl font-bold text-ink">Design Thinking &amp; Figma Project</h3>
+                <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+                  [Problem, solution, Figma prototype link/screenshots, presentation materials, and your role.]
+                </p>
+              </div>
+            </div>
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
+              <span class="text-ink-subtle">[CLO / SKILLS]</span>
+              <span class="text-rose-deep">Open PDF &amp; Media →</span>
+            </div>
+          </article>
+
+          <!-- 2. Assignment 1: Industry Talks x3 -->
+          <article role="button" tabindex="0" data-artifact-id="industry_talks" data-cat="talks" class="wow-card art-item reveal cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
+            <div>
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-lilac-soft/60">
+                <img src="images/industry-talk.jpg" alt="Industry Talks x3 Poster and Report" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-lilac-deep">
+                  <i data-lucide="mic" class="mb-1.5 h-6 w-6"></i>
+                  <span>[INDUSTRY TALKS ×3 IMAGE]</span>
+                </div>
+              </div>
+              <div class="p-6 pb-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-lilac-soft px-3 py-0.5 font-mono text-xs font-semibold text-lilac-deep">INDUSTRY TALKS ×3</span>
+                  <span class="font-mono text-[11px] font-semibold text-ink-subtle">REPORT · POSTER · NEWS</span>
+                </div>
+                <h3 class="mt-3 font-display text-xl font-bold text-ink">Industry Talks × 3</h3>
+                <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+                  [Summary of all 3 industry talks, reports, posters, news write-ups, and key industry lessons.]
+                </p>
+              </div>
+            </div>
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
+              <span class="text-ink-subtle">[CLO / SKILLS]</span>
+              <span class="text-lilac-deep">Open PDF &amp; Media →</span>
+            </div>
+          </article>
+
+          <!-- 3. Assignment 2: Industry Visit x1 -->
+          <article role="button" tabindex="0" data-artifact-id="industry_visit" data-cat="visit" class="wow-card art-item reveal cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
+            <div>
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-peach-soft/60">
+                <img src="images/industry-visit.jpg" alt="Industry Visit News and Photos" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-peach-deep">
+                  <i data-lucide="building-2" class="mb-1.5 h-6 w-6"></i>
+                  <span>[INDUSTRY VISIT IMAGE]</span>
+                </div>
+              </div>
+              <div class="p-6 pb-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-peach-soft px-3 py-0.5 font-mono text-xs font-semibold text-peach-deep">INDUSTRY VISIT ×1</span>
+                  <span class="font-mono text-[11px] font-semibold text-ink-subtle">NEWS · PHOTOS · PDF</span>
+                </div>
+                <h3 class="mt-3 font-display text-xl font-bold text-ink">Industry Visit (News &amp; Evidence)</h3>
+                <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+                  [Approved visit photographs, news report, observations, and professional insights.]
+                </p>
+              </div>
+            </div>
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
+              <span class="text-ink-subtle">[CLO / SKILLS]</span>
+              <span class="text-peach-deep">Open PDF &amp; Media →</span>
+            </div>
+          </article>
+
+          <!-- 4. Video: Data Engineering Lifecycle -->
+          <article role="button" tabindex="0" data-artifact-id="lifecycle_video" data-cat="lifecycle" class="wow-card art-item reveal cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
+            <div>
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-mint-soft/60">
+                <img src="images/lifecycle-video.png" alt="Data Engineering Lifecycle Video" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-mint-deep">
+                  <i data-lucide="video" class="mb-1.5 h-6 w-6"></i>
+                  <span>[LIFECYCLE VIDEO THUMBNAIL]</span>
+                </div>
+              </div>
+              <div class="p-6 pb-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-mint-soft px-3 py-0.5 font-mono text-xs font-semibold text-mint-deep">LIFECYCLE VIDEO</span>
+                  <span class="font-mono text-[11px] font-semibold text-ink-subtle">VIDEO · STORYBOARD · PDF</span>
+                </div>
+                <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Engineering Lifecycle Video</h3>
+                <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+                  [Lifecycle video, storyboard/slides, and explanation of data engineering lifecycle decisions.]
+                </p>
+              </div>
+            </div>
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
+              <span class="text-ink-subtle">[CLO2 / LIFECYCLE]</span>
+              <span class="text-mint-deep">Watch &amp; Read →</span>
+            </div>
+          </article>
+
+          <!-- 5. Data Acquisition Work -->
+          <article role="button" tabindex="0" data-artifact-id="data_acq" data-cat="data" class="wow-card art-item reveal cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
+            <div>
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-sky-soft/60">
+                <img src="images/data-acquisition.png" alt="Data Acquisition Work" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-sky-deep">
+                  <i data-lucide="database" class="mb-1.5 h-6 w-6"></i>
+                  <span>[DATA ACQUISITION IMAGE]</span>
+                </div>
+              </div>
+              <div class="p-6 pb-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-sky-soft px-3 py-0.5 font-mono text-xs font-semibold text-sky-deep">DATA ACQUISITION</span>
+                  <span class="font-mono text-[11px] font-semibold text-ink-subtle">DATASET · CLEANING · PDF</span>
+                </div>
+                <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Acquisition &amp; Quality Lab</h3>
+                <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+                  [Data sourcing, validation rules, cleaning steps, and quality findings.]
+                </p>
+              </div>
+            </div>
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
+              <span class="text-ink-subtle">[CLO / DATA]</span>
+              <span class="text-sky-deep">Open PDF &amp; Media →</span>
+            </div>
+          </article>
+
+          <!-- 6. Other Selected Coursework -->
+          <article role="button" tabindex="0" data-artifact-id="other_work" data-cat="data" class="wow-card art-item reveal cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
+            <div>
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-rose-soft/60">
+                <img src="images/coursework-evidence.png" alt="Selected Coursework Evidence" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-rose-deep">
+                  <i data-lucide="folder-check" class="mb-1.5 h-6 w-6"></i>
+                  <span>[COURSEWORK EVIDENCE IMAGE]</span>
+                </div>
+              </div>
+              <div class="p-6 pb-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-rose-soft px-3 py-0.5 font-mono text-xs font-semibold text-rose-deep">COURSEWORK</span>
+                  <span class="font-mono text-[11px] font-semibold text-ink-subtle">NOTES · EXERCISES · PDF</span>
+                </div>
+                <h3 class="mt-3 font-display text-xl font-bold text-ink">Selected Coursework &amp; Case Study</h3>
+                <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+                  [Additional exercises, case studies, or collaborative work completed during SCST1133.]
+                </p>
+              </div>
+            </div>
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
+              <span class="text-ink-subtle">[CLO / EVIDENCE]</span>
+              <span class="text-rose-deep">Open PDF &amp; Media →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION D: REFLECTION ON ARTIFACTS                        -->
+    <!-- ========================================================= -->
+    <section id="reflection" class="border-t border-rose-petal/70 py-16">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal">
+          <span class="inline-block rounded-full bg-peach-soft px-3.5 py-1 font-mono text-xs font-semibold text-peach-deep">
+            SECTION D · REFLECTION ON ARTIFACTS
+          </span>
+          <h2 class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">
+            Artifact Reflections (CLO &amp; Growth)
+          </h2>
+          <p class="mt-2 max-w-3xl text-sm font-medium leading-relaxed text-ink-muted sm:text-base">
+            For each artifact: what was done, what you contributed, what you learned, challenges &amp; solutions, and connection to data engineering concepts/tools.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-5 md:grid-cols-2">
+          <div class="wow-card rounded-2xl p-6">
+            <span class="rounded-full bg-rose-soft px-3 py-1 font-mono text-xs font-semibold text-rose-deep">REFLECTION 01</span>
+            <h3 class="mt-3 font-display text-xl font-bold text-ink">Design Thinking &amp; Figma Project</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+              [Reflect on user-centered prototyping, teamwork, challenges faced during wireframing, and how it connects to building user-focused data solutions.]
+            </p>
+          </div>
+
+          <div class="wow-card rounded-2xl p-6">
+            <span class="rounded-full bg-lilac-soft px-3 py-1 font-mono text-xs font-semibold text-lilac-deep">REFLECTION 02</span>
+            <h3 class="mt-3 font-display text-xl font-bold text-ink">Industry Talks × 3 &amp; Industry Visit</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+              [Reflect on real-world expectations from industry speakers and site observations, and how they shaped your career outlook in data engineering.]
+            </p>
+          </div>
+
+          <div class="wow-card rounded-2xl p-6">
+            <span class="rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">REFLECTION 03</span>
+            <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Engineering Lifecycle Video</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+              [Reflect on translating technical pipeline stages—ingestion, storage, transformation, and serving—into clear visual storytelling.]
+            </p>
+          </div>
+
+          <div class="wow-card rounded-2xl p-6">
+            <span class="rounded-full bg-sky-soft px-3 py-1 font-mono text-xs font-semibold text-sky-deep">REFLECTION 04</span>
+            <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Acquisition &amp; Coursework</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+              [Reflect on data quality issues encountered, validation techniques applied, and lessons learned in handling raw datasets.]
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION E: COURSE LEARNING SUMMARY                        -->
+    <!-- ========================================================= -->
+    <section id="summary" class="border-t border-rose-petal/70 py-16">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal">
+          <span class="inline-block rounded-full bg-sky-soft px-3.5 py-1 font-mono text-xs font-semibold text-sky-deep">
+            SECTION E · COURSE LEARNING SUMMARY
+          </span>
+          <h2 class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">
+            Overall Synthesis &amp; Next Steps
+          </h2>
+        </div>
+
+        <div class="mt-8 grid gap-5 md:grid-cols-3">
+          <div class="wow-card rounded-2xl p-6">
+            <span class="rounded-full bg-rose-soft px-3 py-1 font-mono text-xs font-semibold text-rose-deep">TAKEAWAYS</span>
+            <h3 class="mt-3 font-display text-lg font-bold text-ink">Key Course Takeaways</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+              [Summarize how SCST1133 connected the end-to-end data engineering ecosystem from raw ingestion to ethical governance.]
+            </p>
+          </div>
+
+          <div class="wow-card rounded-2xl p-6">
+            <span class="rounded-full bg-lilac-soft px-3 py-1 font-mono text-xs font-semibold text-lilac-deep">SKILL GROWTH</span>
+            <h3 class="mt-3 font-display text-lg font-bold text-ink">Technical &amp; Soft Skills</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+              [Highlight growth in documentation, GitHub version control, Figma prototyping, teamwork, and industry communication.]
+            </p>
+          </div>
+
+          <div class="wow-card rounded-2xl p-6">
+            <span class="rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">FUTURE GOALS</span>
+            <h3 class="mt-3 font-display text-lg font-bold text-ink">Next Steps in Data Engineering</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
+              [Outline upcoming goals in SQL, Python data pipelines, cloud platforms, and hands-on analytics projects.]
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION F: SOURCES & ACKNOWLEDGEMENTS                     -->
+    <!-- ========================================================= -->
+    <section id="sources" class="border-t border-rose-petal/70 py-16">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal">
+          <span class="inline-block rounded-full bg-rose-soft px-3.5 py-1 font-mono text-xs font-semibold text-rose-deep">
+            SECTION F · SOURCES &amp; ACKNOWLEDGEMENTS
+          </span>
+          <h2 class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">
+            References, Tools &amp; Acknowledgements
+          </h2>
+        </div>
+
+        <div class="wow-card mt-8 rounded-2xl p-6">
+          <ul class="space-y-2.5 text-sm font-medium text-ink-muted">
+            <li><strong class="text-ink">Course &amp; Faculty:</strong> SCST1133 Data Engineering Ecosystem, Faculty of Computing, Universiti Teknologi Malaysia (UTM).</li>
+            <li><strong class="text-ink">Tools &amp; Technologies:</strong> HTML5, Tailwind CSS, Google Fonts (Varela Round, Quicksand, JetBrains Mono), Lucide Icons, GitHub Pages, and Figma.</li>
+            <li><strong class="text-ink">Acknowledgements:</strong> Special thanks to course lecturers, industry speakers, visit hosts, and Satria Nasional teammates.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-rose-petal/80 bg-white/70 py-8 text-center text-xs font-semibold text-ink-muted">
+    <p>© 2026 Nur Syamimi Batrisya binti Supriyan · SCST1133 Data Engineering Ecosystem E-Portfolio · UTM</p>
+  </footer>
+
+  <!-- Artifact Modal -->
+  <div id="artModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 p-4 backdrop-blur-xs">
+    <div class="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-rose-petal bg-white p-6 shadow-2xl sm:p-8">
+      <button id="closeModal" class="wow-btn absolute right-5 top-5 rounded-full border border-rose-petal bg-rose-soft p-2 text-rose-deep hover:bg-rose-petal" aria-label="Close modal">
+        <i data-lucide="x" class="h-4 w-4"></i>
+      </button>
+      <span id="modalBadge" class="inline-block rounded-full bg-rose-soft px-3 py-1 font-mono text-xs font-semibold text-rose-deep">ARTIFACT</span>
+      <h3 id="modalTitle" class="mt-3 font-display text-2xl font-bold text-ink">Artifact Title</h3>
+      <p id="modalDesc" class="mt-3 text-sm font-medium leading-relaxed text-ink-muted">Artifact details go here.</p>
+      <div id="modalLinks" class="mt-6 flex flex-wrap gap-3"></div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', () => {
+        mobileNav.classList.toggle('hidden');
+      });
+      document.querySelectorAll('#mobileNav .nav-item').forEach(link => {
+        link.addEventListener('click', () => mobileNav.classList.add('hidden'));
+      });
+    }
+
+    // Reveal on Scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Filter Artifacts
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const artItems = document.querySelectorAll('.art-item');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-rose-deep', 'text-white');
+          b.classList.add('bg-white/90', 'text-ink-muted', 'border', 'border-rose-petal');
+        });
+        btn.classList.add('bg-rose-deep', 'text-white');
+        btn.classList.remove('bg-white/90', 'text-ink-muted', 'border', 'border-rose-petal');
+
+        artItems.forEach(item => {
+          if (filter === 'all' || item.dataset.cat === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Modal Data & Controls
+    const artifactData = {
+      figma_proj: {
+        badge: 'DESIGN & FIGMA',
+        title: 'Design Thinking & Figma Project',
+        desc: 'Add your project problem statement, user persona, Figma prototype link, presentation slides, and team contribution summary here.',
+        links: [{ label: 'Open Figma Prototype', url: '#' }, { label: 'View Report PDF', url: '#' }]
+      },
+      industry_talks: {
+        badge: 'INDUSTRY TALKS ×3',
+        title: 'Industry Talks × 3 (Report, Poster & News)',
+        desc: 'Summarize the three industry talk sessions, key speakers, industry workflows discussed, and attach your report, poster, and news article links.',
+        links: [{ label: 'View Report PDF', url: '#' }, { label: 'View Poster', url: '#' }]
+      },
+      industry_visit: {
+        badge: 'INDUSTRY VISIT ×1',
+        title: 'Industry Visit (News & Evidence)',
+        desc: 'Include your approved visit photos, organization overview, key takeaways from practitioners, and news write-up PDF.',
+        links: [{ label: 'View News PDF', url: '#' }]
+      },
+      lifecycle_video: {
+        badge: 'LIFECYCLE VIDEO',
+        title: 'Data Engineering Lifecycle Video',
+        desc: 'Embed or link your Data Engineering Lifecycle video along with your storyboard/presentation slides covering ingestion, storage, transformation, and serving.',
+        links: [{ label: 'Watch Video', url: '#' }, { label: 'View Slides PDF', url: '#' }]
+      },
+      data_acq: {
+        badge: 'DATA ACQUISITION',
+        title: 'Data Acquisition & Quality Lab',
+        desc: 'Describe the dataset acquired, preprocessing/cleaning steps performed, validation checks, and quality metrics.',
+        links: [{ label: 'View Lab PDF', url: '#' }]
+      },
+      other_work: {
+        badge: 'COURSEWORK',
+        title: 'Selected Coursework & Case Study',
+        desc: 'Showcase additional coursework, case studies, or collaborative deliverables completed during SCST1133.',
+        links: [{ label: 'View Document PDF', url: '#' }]
+      }
+    };
+
+    const modal = document.getElementById('artModal');
+    const closeModal = document.getElementById('closeModal');
+    const modalBadge = document.getElementById('modalBadge');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalLinks = document.getElementById('modalLinks');
+
+    artItems.forEach(card => {
+      card.addEventListener('click', () => {
+        const info = artifactData[card.dataset.artifactId];
+        if (!info) return;
+        modalBadge.textContent = info.badge;
+        modalTitle.textContent = info.title;
+        modalDesc.textContent = info.desc;
+        modalLinks.innerHTML = info.links.map(l =>
+          `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="wow-btn inline-flex items-center gap-2 rounded-2xl bg-rose-deep px-4 py-2.5 text-xs font-bold text-white hover:bg-[#822E50]">${l.label}</a>`
+        ).join('');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+    });
+
+    if (closeModal && modal) {
+      closeModal.addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
