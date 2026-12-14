@@ -29,28 +29,28 @@
               subtle: '#786B82'
             },
             berry: {
-              soft: '#FCE7F3',
-              petal: '#F3C6DC',
-              DEFAULT: '#B8326A',
-              deep: '#861947',
-              bright: '#DB2777'
+              soft: '#F6EAF8',
+              petal: '#DEC3E3',
+              DEFAULT: '#7A2848',
+              deep: '#5B2163',
+              bright: '#B4533C'
             },
             plum: {
-              soft: '#F3E8FF',
-              deep: '#581C87',
+              soft: '#EFE8F5',
+              deep: '#4A1952',
               accent: '#6D28D9'
             },
             mint: {
-              soft: '#DCFCE7',
-              deep: '#166534'
+              soft: '#E3F2EC',
+              deep: '#1F513F'
             },
             peach: {
-              soft: '#FFEDD5',
-              deep: '#9A3412'
+              soft: '#FDECE4',
+              deep: '#B4533C'
             },
             sky: {
-              soft: '#E0F2FE',
-              deep: '#075985'
+              soft: '#E6F0F7',
+              deep: '#1E3A5F'
             }
           }
         }
@@ -61,29 +61,29 @@
   <style>
     body {
       color: #1E1622;
-      background-color: #FDF8FA;
+      background-color: #FAF7F5;
       background-image:
-        radial-gradient(at 10% 8%, rgba(219, 39, 119, 0.08) 0px, transparent 44%),
-        radial-gradient(at 90% 12%, rgba(109, 40, 217, 0.07) 0px, transparent 46%),
-        radial-gradient(at 80% 72%, rgba(22, 101, 52, 0.05) 0px, transparent 46%),
-        radial-gradient(at 18% 82%, rgba(184, 50, 106, 0.06) 0px, transparent 48%),
-        linear-gradient(180deg, #FDF8FA 0%, #FAF4F8 55%, #F7F7FC 100%);
+        radial-gradient(at 10% 8%, rgba(91, 33, 99, 0.08) 0px, transparent 44%),
+        radial-gradient(at 90% 12%, rgba(180, 83, 60, 0.07) 0px, transparent 46%),
+        radial-gradient(at 80% 72%, rgba(31, 81, 63, 0.05) 0px, transparent 46%),
+        radial-gradient(at 18% 82%, rgba(122, 40, 72, 0.06) 0px, transparent 48%),
+        linear-gradient(180deg, #FAF7F5 0%, #F7F2F5 55%, #F4F5F9 100%);
       background-attachment: fixed;
     }
 
     .title-highlight {
-      background-image: linear-gradient(120deg, rgba(219, 39, 119, 0.22) 0%, rgba(109, 40, 217, 0.20) 58%, rgba(243, 198, 220, 0.45) 100%);
+      background-image: linear-gradient(120deg, rgba(91, 33, 99, 0.16) 0%, rgba(180, 83, 60, 0.16) 58%, rgba(222, 195, 227, 0.45) 100%);
       background-repeat: no-repeat;
-      background-size: 100% 42%;
-      background-position: 0 88%;
+      background-size: 100% 36%;
+      background-position: 0 92%;
       padding: 0 0.14em 0.04em 0.04em;
       border-radius: 10px;
     }
 
     .wow-card {
       background: rgba(255, 255, 255, 0.96);
-      border: 1.5px solid #ECC4D8;
-      box-shadow: 0 12px 28px -12px rgba(134, 25, 71, 0.12), 0 2px 6px rgba(30, 22, 34, 0.04);
+      border: 1.5px solid #DEC3E3;
+      box-shadow: 0 12px 28px -12px rgba(91, 33, 99, 0.12), 0 2px 6px rgba(30, 22, 34, 0.04);
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
                   background-color 0.24s ease,
                   border-color 0.24s ease,
@@ -92,14 +92,14 @@
 
     .wow-card:hover {
       transform: translateY(-6px);
-      background: #FFF9FC;
-      border-color: #DB2777;
-      box-shadow: 0 20px 38px -14px rgba(184, 50, 106, 0.22), 0 6px 14px rgba(30, 22, 34, 0.05);
+      background: #FFFDFC;
+      border-color: #B4533C;
+      box-shadow: 0 20px 38px -14px rgba(91, 33, 99, 0.2), 0 6px 14px rgba(30, 22, 34, 0.05);
     }
 
     .wow-card:active {
       transform: translateY(-2px) scale(0.99);
-      border-color: #B8326A;
+      border-color: #5B2163;
     }
 
     .wow-btn {
@@ -112,7 +112,7 @@
 
     .wow-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 20px -8px rgba(134, 25, 71, 0.24);
+      box-shadow: 0 10px 20px -8px rgba(91, 33, 99, 0.22);
     }
 
     .wow-btn:active {
@@ -159,9 +159,9 @@
     }
 
     .nav-active {
-      background-color: #FCE7F3;
-      color: #861947;
-      border-color: #F3C6DC;
+      background-color: #F6EAF8;
+      color: #5B2163;
+      border-color: #DEC3E3;
     }
 
     /* UTM Sanjungan Bangsa slide-out banner */
@@ -200,7 +200,7 @@
 
   <!-- Reading Progress Bar -->
   <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-berry-petal/50">
-    <div id="readingProgress" class="h-full w-0 bg-gradient-to-r from-berry-bright via-berry to-plum-accent transition-[width] duration-100"></div>
+    <div id="readingProgress" class="h-full w-0 bg-gradient-to-r from-berry-deep via-berry to-berry-bright transition-[width] duration-100"></div>
   </div>
 
   <!-- Top Navigation -->
@@ -214,12 +214,30 @@
       </a>
 
       <nav class="hidden items-center gap-1.5 text-xs font-bold text-ink-muted lg:flex">
-        <a href="#profile" data-nav="profile" class="nav-link wow-btn rounded-full border border-transparent px-3 py-1.5 hover:bg-berry-soft hover:text-berry-deep">Profile</a>
-        <a href="#journey" data-nav="journey" class="nav-link wow-btn rounded-full border border-transparent px-3 py-1.5 hover:bg-plum-soft hover:text-plum-deep">Journey</a>
-        <a href="#artifacts" data-nav="artifacts" class="nav-link wow-btn rounded-full border border-transparent px-3 py-1.5 hover:bg-mint-soft hover:text-mint-deep">Work &amp; Evidence</a>
-        <a href="#reflection" data-nav="reflection" class="nav-link wow-btn rounded-full border border-transparent px-3 py-1.5 hover:bg-peach-soft hover:text-peach-deep">Reflection</a>
-        <a href="#summary" data-nav="summary" class="nav-link wow-btn rounded-full border border-transparent px-3 py-1.5 hover:bg-sky-soft hover:text-sky-deep">Summary</a>
-        <a href="#sources" data-nav="sources" class="nav-link wow-btn rounded-full border border-transparent px-3 py-1.5 hover:bg-berry-soft hover:text-berry-deep">Sources</a>
+        <a href="#profile" data-nav="profile" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-berry-soft hover:text-berry-deep">
+          <i data-lucide="user-round" class="h-3.5 w-3.5"></i>
+          <span>Profile</span>
+        </a>
+        <a href="#journey" data-nav="journey" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-plum-soft hover:text-plum-deep">
+          <i data-lucide="compass" class="h-3.5 w-3.5"></i>
+          <span>Journey</span>
+        </a>
+        <a href="#artifacts" data-nav="artifacts" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-mint-soft hover:text-mint-deep">
+          <i data-lucide="folder-kanban" class="h-3.5 w-3.5"></i>
+          <span>Work &amp; Evidence</span>
+        </a>
+        <a href="#reflection" data-nav="reflection" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-peach-soft hover:text-peach-deep">
+          <i data-lucide="message-square-heart" class="h-3.5 w-3.5"></i>
+          <span>Reflection</span>
+        </a>
+        <a href="#summary" data-nav="summary" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-sky-soft hover:text-sky-deep">
+          <i data-lucide="bar-chart-3" class="h-3.5 w-3.5"></i>
+          <span>Summary</span>
+        </a>
+        <a href="#sources" data-nav="sources" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-berry-soft hover:text-berry-deep">
+          <i data-lucide="bookmark-check" class="h-3.5 w-3.5"></i>
+          <span>Sources</span>
+        </a>
       </nav>
 
       <button id="menuBtn" class="wow-btn rounded-xl border border-berry-petal bg-berry-soft p-2 text-berry-deep hover:bg-berry-petal lg:hidden" aria-label="Toggle Menu">
@@ -230,37 +248,57 @@
     <!-- Mobile Navigation -->
     <div id="mobileNav" class="hidden border-t border-berry-petal bg-white px-6 py-4 lg:hidden">
       <div class="flex flex-col gap-2 text-sm font-bold text-ink-muted">
-        <a href="#profile" class="nav-item wow-btn rounded-xl px-3 py-2 hover:bg-berry-soft hover:text-berry-deep">Profile</a>
-        <a href="#journey" class="nav-item wow-btn rounded-xl px-3 py-2 hover:bg-plum-soft hover:text-plum-deep">Learning Journey</a>
-        <a href="#artifacts" class="nav-item wow-btn rounded-xl px-3 py-2 hover:bg-mint-soft hover:text-mint-deep">Work &amp; Evidence</a>
-        <a href="#reflection" class="nav-item wow-btn rounded-xl px-3 py-2 hover:bg-peach-soft hover:text-peach-deep">Reflection on Artifacts</a>
-        <a href="#summary" class="nav-item wow-btn rounded-xl px-3 py-2 hover:bg-sky-soft hover:text-sky-deep">Course Learning Summary</a>
-        <a href="#sources" class="nav-item wow-btn rounded-xl px-3 py-2 hover:bg-berry-soft hover:text-berry-deep">Sources &amp; Acknowledgements</a>
+        <a href="#profile" class="nav-item wow-btn flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-berry-soft hover:text-berry-deep">
+          <i data-lucide="user-round" class="h-4 w-4"></i>
+          <span>Profile</span>
+        </a>
+        <a href="#journey" class="nav-item wow-btn flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-plum-soft hover:text-plum-deep">
+          <i data-lucide="compass" class="h-4 w-4"></i>
+          <span>Learning Journey</span>
+        </a>
+        <a href="#artifacts" class="nav-item wow-btn flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-mint-soft hover:text-mint-deep">
+          <i data-lucide="folder-kanban" class="h-4 w-4"></i>
+          <span>Work &amp; Evidence</span>
+        </a>
+        <a href="#reflection" class="nav-item wow-btn flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-peach-soft hover:text-peach-deep">
+          <i data-lucide="message-square-heart" class="h-4 w-4"></i>
+          <span>Reflection on Artifacts</span>
+        </a>
+        <a href="#summary" class="nav-item wow-btn flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-sky-soft hover:text-sky-deep">
+          <i data-lucide="bar-chart-3" class="h-4 w-4"></i>
+          <span>Course Learning Summary</span>
+        </a>
+        <a href="#sources" class="nav-item wow-btn flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-berry-soft hover:text-berry-deep">
+          <i data-lucide="bookmark-check" class="h-4 w-4"></i>
+          <span>Sources &amp; Acknowledgements</span>
+        </a>
       </div>
     </div>
   </header>
 
   <main>
     <!-- ========================================================= -->
-    <!-- SECTION A: HOME AND PROFESSIONAL PROFILE                  -->
+    <!-- PROFILE & PROFESSIONAL OVERVIEW                           -->
     <!-- ========================================================= -->
     <section id="profile" class="reveal-item scroll-mt-24 mx-auto max-w-6xl px-6 pb-16 pt-12 md:pt-16">
       <div class="grid items-center gap-10 lg:grid-cols-12">
         <div class="lg:col-span-8">
           <div class="flex flex-wrap items-center gap-2.5">
-            <span class="wow-pop rounded-full border border-berry-petal bg-berry-soft px-3.5 py-1 text-xs font-bold text-berry-deep">
-              Computer Science (Data Engineering) Undergraduate
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full border border-berry-petal bg-berry-soft px-3.5 py-1 text-xs font-bold text-berry-deep">
+              <i data-lucide="user-round" class="h-3.5 w-3.5"></i>
+              <span>Computer Science (Data Engineering) Undergraduate</span>
             </span>
-            <span class="wow-pop rounded-full bg-plum-soft px-3.5 py-1 text-xs font-bold text-plum-deep">
-              SCST1133 · Data Engineering Ecosystem
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-plum-soft px-3.5 py-1 text-xs font-bold text-plum-deep">
+              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+              <span>SCST1133 · Data Engineering Ecosystem</span>
             </span>
           </div>
 
-          <h1 class="mt-5 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl sm:leading-[1.15]">
+          <h1 class="mt-5 font-display text-xl font-bold tracking-tight text-ink sm:text-2xl lg:text-[26px] lg:leading-[1.2] lg:whitespace-nowrap">
             <span class="title-highlight">NUR SYAMIMI BATRISYA BINTI SUPRIYAN</span>
           </h1>
 
-          <p class="mt-3 font-mono text-xs font-semibold uppercase tracking-wider text-berry sm:text-sm">
+          <p class="mt-3 font-mono text-xs font-semibold uppercase tracking-wider text-berry-bright sm:text-sm">
             ASPIRING DATA ANALYST · FACULTY OF COMPUTING, UTM
           </p>
 
@@ -291,7 +329,7 @@
               id="utmAnthemBanner"
               role="status"
               aria-live="polite"
-              class="hidden items-center gap-2 rounded-full border border-berry bg-berry-soft px-4 py-2 text-xs font-extrabold tracking-wide text-berry-deep shadow-md"
+              class="hidden items-center gap-2 rounded-full border border-berry-deep bg-berry-soft px-4 py-2 text-xs font-extrabold tracking-wide text-berry-deep shadow-md"
             >
               <span>✦</span>
               <span>UTM Sanjungan Bangsa</span>
@@ -301,7 +339,7 @@
               href="https://github.com/nursyamimi99"
               target="_blank"
               rel="noopener noreferrer"
-              class="wow-btn inline-flex h-11 min-w-[140px] items-center justify-center gap-2 rounded-2xl border border-berry-petal bg-berry-soft px-5 text-center text-sm font-bold leading-none text-berry-deep hover:bg-berry-bright hover:text-white"
+              class="wow-btn inline-flex h-11 min-w-[140px] items-center justify-center gap-2 rounded-2xl border border-berry-petal bg-berry-soft px-5 text-center text-sm font-bold leading-none text-berry-deep hover:bg-berry-deep hover:text-white"
             >
               <svg class="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.02c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
@@ -313,7 +351,7 @@
               href="https://linkedin.com/in/nur-syamimi-batrisya-supriyan"
               target="_blank"
               rel="noopener noreferrer"
-              class="wow-btn inline-flex h-11 min-w-[140px] items-center justify-center gap-2 rounded-2xl border border-plum-accent/30 bg-plum-soft px-5 text-center text-sm font-bold leading-none text-plum-deep hover:bg-plum-accent hover:text-white"
+              class="wow-btn inline-flex h-11 min-w-[140px] items-center justify-center gap-2 rounded-2xl border border-plum-accent/30 bg-plum-soft px-5 text-center text-sm font-bold leading-none text-plum-deep hover:bg-plum-deep hover:text-white"
             >
               <svg class="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M6.94 8.5H3.56V19.5h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.02c0-2.67-1.43-4.38-3.82-4.38-1.69 0-2.55.92-2.99 1.61V8.5h-3.38c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.88-1.35 1.9-1.35 1.34 0 1.88 1.02 1.88 2.52V19.5h3.38v-6.48h.93Z"/>
@@ -346,7 +384,7 @@
         </div>
       </div>
 
-      <!-- Core Info Cards: Education Flow + Sparkle & Skills -->
+      <!-- Core Info Cards: Education Flow (SPM -> Matrikulasi -> Degree) & Skills -->
       <div class="mt-10 grid grid-cols-1 gap-6">
         <!-- Card 1: Education Flow -->
         <div
@@ -358,7 +396,8 @@
         >
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="inline-flex items-center gap-1.5 rounded-full bg-berry-soft px-3.5 py-1 font-mono text-xs font-semibold text-berry-deep">
-              <span>✦</span> Education Flow
+              <i data-lucide="graduation-cap" class="h-3.5 w-3.5"></i>
+              <span>Education Flow (SPM → Degree)</span>
             </span>
             <span class="font-mono text-xs font-semibold text-berry-deep">
               Click for details &amp; photos →
@@ -366,37 +405,37 @@
           </div>
 
           <div class="mt-5 flex flex-col items-stretch gap-3 md:flex-row md:items-center md:gap-2">
-            <!-- Degree -->
-            <div class="flex flex-1 items-start gap-3.5 rounded-2xl border-2 border-berry bg-berry-soft/30 p-3.5">
-              <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-berry-petal bg-white">
+            <!-- Step 1: SPM -->
+            <div class="flex flex-1 items-start gap-3.5 rounded-2xl border border-berry-petal bg-white p-3.5">
+              <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-berry-petal bg-berry-soft/40">
                 <img
-                  src="images/photo_2026-12-14_08-51-12.jpg"
-                  alt="UTM Johor Bahru"
+                  src="images/photo_2026-12-13_23-47-54.jpg"
+                  alt="SMK Pengkalan Permatang"
                   class="h-full w-full object-cover"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
-                <span class="hidden font-mono text-xs font-bold text-berry-deep">UTM</span>
+                <span class="hidden font-mono text-xs font-bold text-berry-deep">SPM</span>
               </div>
               <div>
-                <span class="inline-block rounded-full bg-berry-deep px-2 py-0.5 font-mono text-[10px] font-bold text-white">
-                  2026 - PRESENT
+                <span class="inline-block rounded-full bg-berry-soft px-2 py-0.5 font-mono text-[10px] font-bold text-berry-deep">
+                  2024
                 </span>
                 <p class="mt-1 font-display text-sm font-bold leading-snug text-ink">
-                  Bachelor of Computer Science (Data Engineering)
+                  Sijil Pelajaran Malaysia (SPM)
                 </p>
-                <p class="mt-0.5 font-sans text-xs font-semibold text-ink-muted">
-                  Universiti Teknologi Malaysia (UTM), Johor Bahru
+                <p class="mt-0.5 font-sans text-xs font-medium text-ink-muted">
+                  SMK Pengkalan Permatang (SMEPP), Kuala Selangor
                 </p>
               </div>
             </div>
 
             <!-- Connector 1 -->
-            <div class="flex items-center justify-center px-1 text-xs font-bold text-berry">
+            <div class="flex items-center justify-center px-1 text-xs font-bold text-berry-deep">
               <span class="md:hidden">✦ ↓ ✦</span>
               <span class="hidden md:inline">✦ → ✦</span>
             </div>
 
-            <!-- Matrikulasi -->
+            <!-- Step 2: Matrikulasi -->
             <div class="flex flex-1 items-start gap-3.5 rounded-2xl border border-berry-petal bg-white p-3.5">
               <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-berry-petal bg-plum-soft/50">
                 <img
@@ -421,31 +460,31 @@
             </div>
 
             <!-- Connector 2 -->
-            <div class="flex items-center justify-center px-1 text-xs font-bold text-plum-accent">
+            <div class="flex items-center justify-center px-1 text-xs font-bold text-berry-bright">
               <span class="md:hidden">✦ ↓ ✦</span>
               <span class="hidden md:inline">✦ → ✦</span>
             </div>
 
-            <!-- SPM -->
-            <div class="flex flex-1 items-start gap-3.5 rounded-2xl border border-berry-petal bg-white p-3.5">
-              <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-berry-petal bg-mint-soft/50">
+            <!-- Step 3: Degree (Kekal border tebal) -->
+            <div class="flex flex-1 items-start gap-3.5 rounded-2xl border-2 border-berry-deep bg-berry-soft/30 p-3.5">
+              <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-berry-petal bg-white">
                 <img
-                  src="images/photo_2026-12-13_23-47-54.jpg"
-                  alt="SMK Pengkalan Permatang"
+                  src="images/photo_2026-12-14_08-51-12.jpg"
+                  alt="UTM Johor Bahru"
                   class="h-full w-full object-cover"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
-                <span class="hidden font-mono text-xs font-bold text-mint-deep">SPM</span>
+                <span class="hidden font-mono text-xs font-bold text-berry-deep">UTM</span>
               </div>
               <div>
-                <span class="inline-block rounded-full bg-berry-soft px-2 py-0.5 font-mono text-[10px] font-bold text-berry-deep">
-                  2024
+                <span class="inline-block rounded-full bg-berry-deep px-2 py-0.5 font-mono text-[10px] font-bold text-white">
+                  2026 - PRESENT
                 </span>
                 <p class="mt-1 font-display text-sm font-bold leading-snug text-ink">
-                  Sijil Pelajaran Malaysia (SPM)
+                  Bachelor of Computer Science (Data Engineering)
                 </p>
-                <p class="mt-0.5 font-sans text-xs font-medium text-ink-muted">
-                  SMK Pengkalan Permatang (SMEPP), Kuala Selangor
+                <p class="mt-0.5 font-sans text-xs font-semibold text-ink-muted">
+                  Universiti Teknologi Malaysia (UTM), Johor Bahru
                 </p>
               </div>
             </div>
@@ -454,8 +493,9 @@
 
         <!-- Card 2: Skills -->
         <div class="wow-card rounded-3xl p-6 sm:p-7">
-          <span class="wow-pop inline-block rounded-full bg-plum-soft px-3.5 py-1 font-mono text-xs font-semibold text-plum-deep">
-            ✦ Skills
+          <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-plum-soft px-3.5 py-1 font-mono text-xs font-semibold text-plum-deep">
+            <i data-lucide="wrench" class="h-3.5 w-3.5"></i>
+            <span>Skills</span>
           </span>
           <p class="mt-4 font-display text-base font-bold text-ink">SKILLS</p>
           <p class="mt-2 font-sans text-sm font-medium leading-relaxed text-ink-muted">
@@ -466,13 +506,14 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECTION B: LEARNING JOURNEY                               -->
+    <!-- LEARNING JOURNEY                                          -->
     <!-- ========================================================= -->
     <section id="journey" class="reveal-item scroll-mt-24 border-t border-berry-petal/70 py-16">
       <div class="mx-auto max-w-6xl px-6">
         <div>
-          <span class="wow-pop inline-block rounded-full bg-plum-soft px-3.5 py-1 font-mono text-xs font-semibold text-plum-deep">
-            LEARNING JOURNEY
+          <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-plum-soft px-3.5 py-1 font-mono text-xs font-semibold text-plum-deep">
+            <i data-lucide="compass" class="h-3.5 w-3.5"></i>
+            <span>LEARNING JOURNEY</span>
           </span>
           <h2 class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">
             SCST1133 Topics &amp; Conceptual Connections
@@ -484,7 +525,10 @@
 
         <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">✦ 01 · FOUNDATIONS</span>
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">
+              <i data-lucide="cpu" class="h-3.5 w-3.5"></i>
+              <span>01 · FOUNDATIONS</span>
+            </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Landscape &amp; Tools</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Explored how data engineering fits into modern data ecosystem alongside data analysis and data science while getting hands-on with developer and documentation tools such as Github, spreadsheets and visual diagramming tools.
@@ -492,7 +536,10 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-plum-soft px-3 py-1 font-mono text-xs font-semibold text-plum-deep">✦ 02 · LIFECYCLE</span>
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-plum-soft px-3 py-1 font-mono text-xs font-semibold text-plum-deep">
+              <i data-lucide="git-branch" class="h-3.5 w-3.5"></i>
+              <span>02 · LIFECYCLE</span>
+            </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Engineering Lifecycle</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Connected data pipeline stages from generation, storage, ingestion, transformation and serving. Learned how each stage turn raw data into high-quality and consistent information for downstream uses such as analysis and machine learning.
@@ -500,7 +547,10 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">✦ 03 · ACQUISITION</span>
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">
+              <i data-lucide="database" class="h-3.5 w-3.5"></i>
+              <span>03 · ACQUISITION</span>
+            </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Acquisition &amp; Quality</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Learned how datasets are sourced, validated and cleaned before analysis, emphasizing accuracy, completeness and consistency so data decisions are trustworthy.
@@ -508,7 +558,10 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-peach-soft px-3 py-1 font-mono text-xs font-semibold text-peach-deep">✦ 04 · INDUSTRY</span>
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-peach-soft px-3 py-1 font-mono text-xs font-semibold text-peach-deep">
+              <i data-lucide="building-2" class="h-3.5 w-3.5"></i>
+              <span>04 · INDUSTRY</span>
+            </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Industry Talks &amp; Visit</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Linked classroom concepts on creative thinking, analytics engineering and real organizational workflows to practical expectations faced by data professionals in the industry.
@@ -516,7 +569,10 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-sky-soft px-3 py-1 font-mono text-xs font-semibold text-sky-deep">✦ 05 · GOVERNANCE &amp; ETHICS</span>
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-sky-soft px-3 py-1 font-mono text-xs font-semibold text-sky-deep">
+              <i data-lucide="shield-check" class="h-3.5 w-3.5"></i>
+              <span>05 · GOVERNANCE &amp; ETHICS</span>
+            </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Governance, Privacy &amp; Ethics</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Understood the importance of data security, privacy protection, governance rules and ethical responsibility when collecting, storing and using data.
@@ -524,7 +580,10 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">✦ 06 · DESIGN &amp; EMERGING</span>
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">
+              <i data-lucide="lightbulb" class="h-3.5 w-3.5"></i>
+              <span>06 · DESIGN &amp; EMERGING</span>
+            </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Design Thinking &amp; Emerging Trends</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Connected human-centered Design Thinking and Figma prototyping with modern cloud and data trends, focusing on solutions that are both technically sound and practical for users.
@@ -535,14 +594,15 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECTION C: SELECTED WORK AND EVIDENCE (ALL ASSESSMENT ITEMS)-->
+    <!-- SELECTED WORK AND EVIDENCE (ALL ASSESSMENT ITEMS)           -->
     <!-- ========================================================= -->
     <section id="artifacts" class="reveal-item scroll-mt-24 border-t border-berry-petal/70 py-16">
       <div class="mx-auto max-w-6xl px-6">
         <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <span class="wow-pop inline-block rounded-full bg-mint-soft px-3.5 py-1 font-mono text-xs font-semibold text-mint-deep">
-              SELECTED WORK &amp; EVIDENCE
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3.5 py-1 font-mono text-xs font-semibold text-mint-deep">
+              <i data-lucide="folder-kanban" class="h-3.5 w-3.5"></i>
+              <span>SELECTED WORK &amp; EVIDENCE</span>
             </span>
             <h2 class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">
               Course Artifacts &amp; Deliverables
@@ -730,13 +790,14 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECTION D: REFLECTION ON ARTIFACTS                        -->
+    <!-- REFLECTION ON ARTIFACTS                                   -->
     <!-- ========================================================= -->
     <section id="reflection" class="reveal-item scroll-mt-24 border-t border-berry-petal/70 py-16">
       <div class="mx-auto max-w-6xl px-6">
         <div>
-          <span class="wow-pop inline-block rounded-full bg-peach-soft px-3.5 py-1 font-mono text-xs font-semibold text-peach-deep">
-            REFLECTION ON ARTIFACTS
+          <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-peach-soft px-3.5 py-1 font-mono text-xs font-semibold text-peach-deep">
+            <i data-lucide="message-square-heart" class="h-3.5 w-3.5"></i>
+            <span>REFLECTION ON ARTIFACTS</span>
           </span>
           <h2 class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">
             Artifact Reflections (CLO &amp; Growth)
@@ -748,7 +809,10 @@
 
         <div class="mt-8 grid gap-5 md:grid-cols-2">
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">✦ REFLECTION 01</span>
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">
+              <i data-lucide="layout" class="h-3.5 w-3.5"></i>
+              <span>REFLECTION 01</span>
+            </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Design Thinking &amp; Figma Project</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Working on user-centered prototyping taught me to frame problems clearly before jumping into solutions. Coordinating layout ideas and refining screens in Figma helped me communicate concepts visually which is a skill that also helps when presenting data workflows clearly to stakeholders.
@@ -756,7 +820,10 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-plum-soft px-3 py-1 font-mono text-xs font-semibold text-plum-deep">✦ REFLECTION 02</span>
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-plum-soft px-3 py-1 font-mono text-xs font-semibold text-plum-deep">
+              <i data-lucide="mic" class="h-3.5 w-3.5"></i>
+              <span>REFLECTION 02</span>
+            </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Industry Talks &amp; Industry Visit</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Hearing directly from speakers and observing industry practices showed me how technical skills must pair with adaptability, structured thinking and clear communication. It gave me a clearer picture of what data analysts and data engineers do in real teams.
@@ -764,7 +831,10 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">✦ REFLECTION 03</span>
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">
+              <i data-lucide="video" class="h-3.5 w-3.5"></i>
+              <span>REFLECTION 03</span>
+            </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Engineering Lifecycle Video</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Breaking down data pipeline stages which is generation, ingestion, storage, transformation and serving into a clear narrative helped me see how each step depends on the previous one. Simplifying technical concepts without losing accuracy was a key challenge and learning point.
@@ -772,7 +842,10 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-sky-soft px-3 py-1 font-mono text-xs font-semibold text-sky-deep">✦ REFLECTION 04</span>
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-sky-soft px-3 py-1 font-mono text-xs font-semibold text-sky-deep">
+              <i data-lucide="database" class="h-3.5 w-3.5"></i>
+              <span>REFLECTION 04</span>
+            </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Acquisition &amp; Coursework</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Working with raw data and structured assignments reinforced that bad inputs lead to misleading outputs. Checking data quality early and keeping documentation organized saved time and improved reliability.
@@ -783,13 +856,14 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECTION E: COURSE LEARNING SUMMARY                        -->
+    <!-- COURSE LEARNING SUMMARY                                   -->
     <!-- ========================================================= -->
     <section id="summary" class="reveal-item scroll-mt-24 border-t border-berry-petal/70 py-16">
       <div class="mx-auto max-w-6xl px-6">
         <div>
-          <span class="wow-pop inline-block rounded-full bg-sky-soft px-3.5 py-1 font-mono text-xs font-semibold text-sky-deep">
-            COURSE LEARNING SUMMARY
+          <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-sky-soft px-3.5 py-1 font-mono text-xs font-semibold text-sky-deep">
+            <i data-lucide="bar-chart-3" class="h-3.5 w-3.5"></i>
+            <span>COURSE LEARNING SUMMARY</span>
           </span>
           <h2 class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">
             Overall Synthesis &amp; Next Steps
@@ -798,7 +872,10 @@
 
         <div class="mt-8 grid gap-5 md:grid-cols-3">
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">✦ TAKEAWAYS</span>
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">
+              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+              <span>TAKEAWAYS</span>
+            </span>
             <h3 class="mt-3 font-display text-lg font-bold text-ink">Key Course Takeaways</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               SCST1133 helped me see the bigger picture of the data engineering ecosystem on how data is gathered, processed, governed ethically and turned into useful insights rather than treated as isolated files.
@@ -806,7 +883,10 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-plum-soft px-3 py-1 font-mono text-xs font-semibold text-plum-deep">✦ SKILL GROWTH</span>
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-plum-soft px-3 py-1 font-mono text-xs font-semibold text-plum-deep">
+              <i data-lucide="trending-up" class="h-3.5 w-3.5"></i>
+              <span>SKILL GROWTH</span>
+            </span>
             <h3 class="mt-3 font-display text-lg font-bold text-ink">Technical &amp; Soft Skills</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Grew more confident using GitHub, organizing documentation and slides, collaborating in group tasks and connecting creative and analytical thinking to computing problems.
@@ -814,7 +894,10 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">✦ FUTURE GOALS</span>
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">
+              <i data-lucide="target" class="h-3.5 w-3.5"></i>
+              <span>FUTURE GOALS</span>
+            </span>
             <h3 class="mt-3 font-display text-lg font-bold text-ink">Next Steps in Data Engineering</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Moving forward, I plan to deepen my skills in SQL, C++ data manipulation and data visualization while building more hands-on projects toward a career in data analysis and data engineering.
@@ -825,13 +908,14 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECTION F: SOURCES & ACKNOWLEDGEMENTS                     -->
+    <!-- SOURCES & ACKNOWLEDGEMENTS                                -->
     <!-- ========================================================= -->
     <section id="sources" class="reveal-item scroll-mt-24 border-t border-berry-petal/70 py-16">
       <div class="mx-auto max-w-6xl px-6">
         <div>
-          <span class="wow-pop inline-block rounded-full bg-berry-soft px-3.5 py-1 font-mono text-xs font-semibold text-berry-deep">
-            SOURCES &amp; ACKNOWLEDGEMENTS
+          <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-berry-soft px-3.5 py-1 font-mono text-xs font-semibold text-berry-deep">
+            <i data-lucide="bookmark-check" class="h-3.5 w-3.5"></i>
+            <span>SOURCES &amp; ACKNOWLEDGEMENTS</span>
           </span>
           <h2 class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">
             References, Tools &amp; Acknowledgements
@@ -865,22 +949,22 @@
       <p class="mt-1 text-xs font-semibold text-ink-muted">Click any education image to view full size.</p>
 
       <div class="mt-5 space-y-4">
-        <!-- Degree -->
+        <!-- SPM -->
         <div class="flex flex-col gap-4 rounded-2xl border border-berry-petal/80 bg-berry-soft/30 p-4 sm:flex-row sm:items-center">
-          <button type="button" data-img-src="images/edu-degree.webp" data-img-title="UTM Johor Bahru" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-berry-petal bg-white sm:w-40">
-            <img src="images/photo_2026-12-14_08-51-12.jpg" alt="UTM Johor Bahru" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <span class="hidden font-mono text-xs font-bold text-berry-deep">UTM</span>
+          <button type="button" data-img-src="images/photo_2026-12-13_23-47-54.jpg" data-img-title="SMK Pengkalan Permatang" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-berry-petal bg-white sm:w-40">
+            <img src="images/photo_2026-12-13_23-47-54.jpg" alt="SMK Pengkalan Permatang" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="hidden font-mono text-xs font-bold text-berry-deep">SPM</span>
           </button>
           <div>
-            <h4 class="font-display text-base font-bold text-ink">Bachelor of Computer Science (Data Engineering)</h4>
-            <p class="text-xs font-bold text-berry-deep">Universiti Teknologi Malaysia (UTM), Johor Bahru · 2026 - Present</p>
-            <p class="mt-1 text-xs font-medium text-ink-muted">First year undergraduate in Bachelor of Computer Science (Data Engineering) with Honours at the Faculty of Computing, Universiti Teknologi Malaysia (UTM), Skudai.</p>
+            <h4 class="font-display text-base font-bold text-ink">Sijil Pelajaran Malaysia (SPM)</h4>
+            <p class="text-xs font-bold text-berry-deep">SMK Pengkalan Permatang · 2024</p>
+            <p class="mt-1 text-xs font-medium text-ink-muted">Graduated from SMK Pengkalan Permatang in science stream with 5A.</p>
           </div>
         </div>
 
         <!-- Matrikulasi -->
-        <div class="flex flex-col gap-4 rounded-2xl border border-plum-accent/20 bg-plum-soft/35 p-4 sm:flex-row sm:items-center">
-          <button type="button" data-img-src="images/photo_2026-12-13_23-06-56.jpg" data-img-title="Kolej Matrikulasi Pahang" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-plum-accent/30 bg-white sm:w-40">
+        <div class="flex flex-col gap-4 rounded-2xl border border-berry-petal/80 bg-plum-soft/35 p-4 sm:flex-row sm:items-center">
+          <button type="button" data-img-src="images/photo_2026-12-13_23-06-56.jpg" data-img-title="Kolej Matrikulasi Pahang" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-berry-petal bg-white sm:w-40">
             <img src="images/photo_2026-12-13_23-06-56.jpg" alt="Kolej Matrikulasi Pahang" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
             <span class="hidden font-mono text-xs font-bold text-plum-deep">KMPh</span>
           </button>
@@ -891,16 +975,16 @@
           </div>
         </div>
 
-        <!-- SPM -->
-        <div class="flex flex-col gap-4 rounded-2xl border border-mint-deep/20 bg-mint-soft/35 p-4 sm:flex-row sm:items-center">
-          <button type="button" data-img-src="images/photo_2026-12-13_23-47-54.jpg" data-img-title="SMK Pengkalan Permatang" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-mint-deep/30 bg-white sm:w-40">
-            <img src="images/photo_2026-12-13_23-47-54.jpg" alt="SMK Pengkalan Permatang" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <span class="hidden font-mono text-xs font-bold text-mint-deep">SPM</span>
+        <!-- Degree (Kekal border tebal) -->
+        <div class="flex flex-col gap-4 rounded-2xl border-2 border-berry-deep bg-berry-soft/35 p-4 sm:flex-row sm:items-center">
+          <button type="button" data-img-src="images/photo_2026-12-14_08-51-12.jpg" data-img-title="UTM Johor Bahru" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-berry-petal bg-white sm:w-40">
+            <img src="images/photo_2026-12-14_08-51-12.jpg" alt="UTM Johor Bahru" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="hidden font-mono text-xs font-bold text-berry-deep">UTM</span>
           </button>
           <div>
-            <h4 class="font-display text-base font-bold text-ink">Sijil Pelajaran Malaysia (SPM)</h4>
-            <p class="text-xs font-bold text-mint-deep">SMK Pengkalan Permatang · 2024</p>
-            <p class="mt-1 text-xs font-medium text-ink-muted">Graduated from SMK Pengkalan Permatang in science stream with 5A.</p>
+            <h4 class="font-display text-base font-bold text-ink">Bachelor of Computer Science (Data Engineering)</h4>
+            <p class="text-xs font-bold text-berry-deep">Universiti Teknologi Malaysia (UTM), Johor Bahru · 2026 - Present</p>
+            <p class="mt-1 text-xs font-medium text-ink-muted">First year undergraduate in Bachelor of Computer Science (Data Engineering) with Honours at the Faculty of Computing, Universiti Teknologi Malaysia (UTM), Skudai.</p>
           </div>
         </div>
       </div>
@@ -990,13 +1074,12 @@
       if (!AudioCtx) return;
       try {
         const ctx = new AudioCtx();
-        // Short ascending major phrase for "UTM Sanjungan Bangsa"
         const notes = [
-          { freq: 392.00, start: 0.00, dur: 0.22 }, // G4 (UTM)
-          { freq: 440.00, start: 0.24, dur: 0.22 }, // A4 (San-)
-          { freq: 523.25, start: 0.48, dur: 0.22 }, // C5 (-jun-)
-          { freq: 587.33, start: 0.72, dur: 0.24 }, // D5 (-gan)
-          { freq: 659.25, start: 0.98, dur: 0.50 }  // E5 (Bangsa)
+          { freq: 392.00, start: 0.00, dur: 0.22 },
+          { freq: 440.00, start: 0.24, dur: 0.22 },
+          { freq: 523.25, start: 0.48, dur: 0.22 },
+          { freq: 587.33, start: 0.72, dur: 0.24 },
+          { freq: 659.25, start: 0.98, dur: 0.50 }
         ];
         notes.forEach(n => {
           const osc = ctx.createOscillator();
