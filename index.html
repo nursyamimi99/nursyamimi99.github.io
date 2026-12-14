@@ -6,10 +6,10 @@
   <title>NUR SYAMIMI BATRISYA BINTI SUPRIYAN | SCST1133 Data Engineering Ecosystem E-Portfolio</title>
   <meta name="description" content="SCST1133 Data Engineering Ecosystem E-Portfolio by Nur Syamimi." />
 
-  <!-- Fonts: Varela Round (Tajuk Bulat Seimbang) + Quicksand (Teks Isi) + JetBrains Mono -->
+  <!-- Fonts: Fraunces (Tajuk Editorial) + Plus Jakarta Sans (Teks Isi) + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Quicksand:wght@500;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -21,37 +21,39 @@
       theme: {
         extend: {
           fontFamily: {
-            display: ['"Varela Round"', 'sans-serif'],
-            sans: ['"Quicksand"', 'sans-serif'],
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
             ink: {
-              DEFAULT: '#242230',
-              muted: '#4E4A63',
-              subtle: '#787391'
+              DEFAULT: '#1E1622',
+              muted: '#4E4357',
+              subtle: '#786B82'
             },
-            rose: {
-              soft: '#FDE7EF',
-              petal: '#F7C9DA',
-              deep: '#9D3B63',
-              accent: '#E07AA5'
+            berry: {
+              soft: '#FCE7F3',
+              petal: '#F3C6DC',
+              DEFAULT: '#B8326A',
+              deep: '#861947',
+              bright: '#DB2777'
             },
-            lilac: {
-              soft: '#ECE8FC',
-              deep: '#4D3F8C'
+            plum: {
+              soft: '#F3E8FF',
+              deep: '#581C87',
+              accent: '#6D28D9'
             },
             mint: {
-              soft: '#E2F5EC',
-              deep: '#24664B'
+              soft: '#DCFCE7',
+              deep: '#166534'
             },
             peach: {
-              soft: '#FDECE0',
-              deep: '#8C4A23'
+              soft: '#FFEDD5',
+              deep: '#9A3412'
             },
             sky: {
-              soft: '#E3F2FD',
-              deep: '#265B85'
+              soft: '#E0F2FE',
+              deep: '#075985'
             }
           }
         }
@@ -61,19 +63,19 @@
 
   <style>
     body {
-      color: #242230;
-      background-color: #FFF9FC;
+      color: #1E1622;
+      background-color: #FDF8FA;
       background-image:
-        radial-gradient(at 8% 10%, rgba(252, 214, 229, 0.65) 0px, transparent 45%),
-        radial-gradient(at 92% 14%, rgba(224, 214, 252, 0.65) 0px, transparent 48%),
-        radial-gradient(at 82% 68%, rgba(214, 245, 231, 0.60) 0px, transparent 46%),
-        radial-gradient(at 18% 78%, rgba(254, 228, 208, 0.60) 0px, transparent 48%),
-        linear-gradient(180deg, #FFF9FC 0%, #FDF7FB 50%, #F8FAFF 100%);
+        radial-gradient(at 10% 8%, rgba(219, 39, 119, 0.08) 0px, transparent 44%),
+        radial-gradient(at 90% 12%, rgba(109, 40, 217, 0.07) 0px, transparent 46%),
+        radial-gradient(at 80% 72%, rgba(22, 101, 52, 0.05) 0px, transparent 46%),
+        radial-gradient(at 18% 82%, rgba(184, 50, 106, 0.06) 0px, transparent 48%),
+        linear-gradient(180deg, #FDF8FA 0%, #FAF4F8 55%, #F7F7FC 100%);
       background-attachment: fixed;
     }
 
     .title-highlight {
-      background-image: linear-gradient(120deg, #F9C8DC 0%, #E3D8FD 55%, #D7F3E6 100%);
+      background-image: linear-gradient(120deg, rgba(219, 39, 119, 0.22) 0%, rgba(109, 40, 217, 0.20) 58%, rgba(243, 198, 220, 0.45) 100%);
       background-repeat: no-repeat;
       background-size: 100% 42%;
       background-position: 0 88%;
@@ -81,104 +83,137 @@
       border-radius: 10px;
     }
 
-    /* Kad timbul-timbul */
+    /* Kad timbul-timbul berkontras jelas */
     .wow-card {
-      background: rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(8px);
-      border: 1.5px solid #F3DCE6;
-      box-shadow: 0 10px 26px -10px rgba(157, 59, 99, 0.14);
-      transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
-                  background-color 0.25s ease,
-                  border-color 0.25s ease,
-                  box-shadow 0.26s ease;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #ECC4D8;
+      box-shadow: 0 12px 28px -12px rgba(134, 25, 71, 0.12), 0 2px 6px rgba(30, 22, 34, 0.04);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.24s ease,
+                  border-color 0.24s ease,
+                  box-shadow 0.24s ease;
     }
 
     .wow-card:hover {
-      transform: translateY(-9px) scale(1.015);
-      background: #FFF2F7;
-      border-color: #E598B8;
-      box-shadow: 0 22px 40px -12px rgba(196, 88, 134, 0.28);
+      transform: translateY(-6px);
+      background: #FFF9FC;
+      border-color: #DB2777;
+      box-shadow: 0 20px 38px -14px rgba(184, 50, 106, 0.22), 0 6px 14px rgba(30, 22, 34, 0.05);
     }
 
     .wow-card:active {
-      transform: translateY(-3px) scale(0.985);
-      background: #FDE3EE;
-      border-color: #D4729D;
+      transform: translateY(-2px) scale(0.99);
+      border-color: #B8326A;
     }
 
-    /* Butang timbul-timbul (tanpa sengetkan teks) */
+    /* Butang timbul-timbul */
     .wow-btn {
-      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
                   background-color 0.2s ease,
                   color 0.2s ease,
                   border-color 0.2s ease,
-                  box-shadow 0.22s ease;
+                  box-shadow 0.2s ease;
     }
 
     .wow-btn:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 22px -8px rgba(157, 59, 99, 0.28);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -8px rgba(134, 25, 71, 0.24);
     }
 
     .wow-btn:active {
-      transform: translateY(1px) scale(0.98);
+      transform: translateY(0) scale(0.98);
     }
 
     .wow-pop {
-      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
-                  box-shadow 0.22s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .wow-pop:hover {
-      transform: translateY(-3px) scale(1.03);
-      box-shadow: 0 8px 16px -6px rgba(157, 59, 99, 0.22);
+      transform: translateY(-2px);
     }
 
-    .wow-pop:active {
-      transform: translateY(0px) scale(0.97);
+    /* Once-only scroll reveal with safe fallback */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .reveal {
+    .reveal-ready .reveal-item:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .reveal-item.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-ready .reveal-item:not(.is-visible) {
+        opacity: 1;
+        transform: none;
+      }
+      .wow-card,
+      .wow-btn,
+      .wow-pop,
+      .reveal-item {
+        transition: none !important;
+      }
+    }
+
+    .edu-flow-track {
+      background: linear-gradient(90deg, #DB2777 0%, #6D28D9 55%, #F3C6DC 100%);
+    }
+
+    .nav-active {
+      background-color: #FCE7F3;
+      color: #861947;
+      border-color: #F3C6DC;
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-rose-petal selection:text-rose-deep">
+<body class="antialiased selection:bg-berry-soft selection:text-berry-deep">
+
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-berry-petal/50">
+    <div id="readingProgress" class="h-full w-0 bg-gradient-to-r from-berry-bright via-berry to-plum-accent transition-[width] duration-100"></div>
+  </div>
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 border-b border-rose-petal/80 bg-white/85 backdrop-blur-md">
+  <header class="sticky top-1 z-40 border-b border-berry-petal/90 bg-white/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
       <a href="#profile" class="wow-btn flex items-center gap-2 font-display text-lg font-bold tracking-tight text-ink">
         <span>E-Portfolio</span>
-        <span class="wow-pop rounded-full bg-rose-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-rose-deep border border-rose-petal">
+        <span class="wow-pop rounded-full border border-berry-petal bg-berry-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-berry-deep">
           SCST1133
         </span>
       </a>
 
-      <nav class="hidden items-center gap-2 text-xs font-bold text-ink-muted lg:flex">
-        <a href="#profile" class="wow-btn rounded-full px-3 py-1.5 hover:bg-rose-soft hover:text-rose-deep active:bg-[#E57AA5] active:text-white">A. Profile</a>
-        <a href="#journey" class="wow-btn rounded-full px-3 py-1.5 hover:bg-lilac-soft hover:text-lilac-deep active:bg-[#E57AA5] active:text-white">B. Journey</a>
-        <a href="#artifacts" class="wow-btn rounded-full px-3 py-1.5 hover:bg-mint-soft hover:text-mint-deep active:bg-[#E57AA5] active:text-white">C. Work &amp; Evidence</a>
-        <a href="#reflection" class="wow-btn rounded-full px-3 py-1.5 hover:bg-peach-soft hover:text-peach-deep active:bg-[#E57AA5] active:text-white">D. Reflection</a>
-        <a href="#summary" class="wow-btn rounded-full px-3 py-1.5 hover:bg-sky-soft hover:text-sky-deep active:bg-[#E57AA5] active:text-white">E. Summary</a>
-        <a href="#sources" class="wow-btn rounded-full px-3 py-1.5 hover:bg-rose-soft hover:text-rose-deep active:bg-[#E57AA5] active:text-white">F. Sources</a>
+      <nav class="hidden items-center gap-1.5 text-xs font-bold text-ink-muted lg:flex">
+        <a href="#profile" data-nav="profile" class="nav-link wow-btn rounded-full border border-transparent px-3 py-1.5 hover:bg-berry-soft hover:text-berry-deep">A. Profile</a>
+        <a href="#journey" data-nav="journey" class="nav-link wow-btn rounded-full border border-transparent px-3 py-1.5 hover:bg-plum-soft hover:text-plum-deep">B. Journey</a>
+        <a href="#artifacts" data-nav="artifacts" class="nav-link wow-btn rounded-full border border-transparent px-3 py-1.5 hover:bg-mint-soft hover:text-mint-deep">C. Work &amp; Evidence</a>
+        <a href="#reflection" data-nav="reflection" class="nav-link wow-btn rounded-full border border-transparent px-3 py-1.5 hover:bg-peach-soft hover:text-peach-deep">D. Reflection</a>
+        <a href="#summary" data-nav="summary" class="nav-link wow-btn rounded-full border border-transparent px-3 py-1.5 hover:bg-sky-soft hover:text-sky-deep">E. Summary</a>
+        <a href="#sources" data-nav="sources" class="nav-link wow-btn rounded-full border border-transparent px-3 py-1.5 hover:bg-berry-soft hover:text-berry-deep">F. Sources</a>
       </nav>
 
-      <button id="menuBtn" class="wow-btn rounded-xl border border-rose-petal bg-rose-soft p-2 text-rose-deep hover:bg-rose-petal lg:hidden" aria-label="Toggle Menu">
+      <button id="menuBtn" class="wow-btn rounded-xl border border-berry-petal bg-berry-soft p-2 text-berry-deep hover:bg-berry-petal lg:hidden" aria-label="Toggle Menu">
         <i data-lucide="menu" class="h-5 w-5"></i>
       </button>
     </div>
 
     <!-- Mobile Navigation -->
-    <div id="mobileNav" class="hidden border-t border-rose-petal bg-white/95 px-6 py-4 lg:hidden">
+    <div id="mobileNav" class="hidden border-t border-berry-petal bg-white px-6 py-4 lg:hidden">
       <div class="flex flex-col gap-2 text-sm font-bold text-ink-muted">
-        <a href="#profile" class="nav-item wow-btn rounded-xl px-3 py-2 hover:bg-rose-soft hover:text-rose-deep">A. Home &amp; Professional Profile</a>
-        <a href="#journey" class="nav-item wow-btn rounded-xl px-3 py-2 hover:bg-lilac-soft hover:text-lilac-deep">B. Learning Journey</a>
+        <a href="#profile" class="nav-item wow-btn rounded-xl px-3 py-2 hover:bg-berry-soft hover:text-berry-deep">A. Home &amp; Professional Profile</a>
+        <a href="#journey" class="nav-item wow-btn rounded-xl px-3 py-2 hover:bg-plum-soft hover:text-plum-deep">B. Learning Journey</a>
         <a href="#artifacts" class="nav-item wow-btn rounded-xl px-3 py-2 hover:bg-mint-soft hover:text-mint-deep">C. Selected Work &amp; Evidence</a>
         <a href="#reflection" class="nav-item wow-btn rounded-xl px-3 py-2 hover:bg-peach-soft hover:text-peach-deep">D. Reflection on Artifacts</a>
         <a href="#summary" class="nav-item wow-btn rounded-xl px-3 py-2 hover:bg-sky-soft hover:text-sky-deep">E. Course Learning Summary</a>
-        <a href="#sources" class="nav-item wow-btn rounded-xl px-3 py-2 hover:bg-rose-soft hover:text-rose-deep">F. Sources &amp; Acknowledgements</a>
+        <a href="#sources" class="nav-item wow-btn rounded-xl px-3 py-2 hover:bg-berry-soft hover:text-berry-deep">F. Sources &amp; Acknowledgements</a>
       </div>
     </div>
   </header>
@@ -187,23 +222,23 @@
     <!-- ========================================================= -->
     <!-- SECTION A: HOME AND PROFESSIONAL PROFILE                  -->
     <!-- ========================================================= -->
-    <section id="profile" class="mx-auto max-w-6xl px-6 pb-16 pt-12 md:pt-16">
+    <section id="profile" class="reveal-item mx-auto max-w-6xl px-6 pb-16 pt-12 md:pt-16">
       <div class="grid items-center gap-10 lg:grid-cols-12">
         <div class="lg:col-span-8">
           <div class="flex flex-wrap items-center gap-2.5">
-            <span class="wow-pop rounded-full bg-rose-soft px-3.5 py-1 text-xs font-bold text-rose-deep border border-rose-petal">
+            <span class="wow-pop rounded-full border border-berry-petal bg-berry-soft px-3.5 py-1 text-xs font-bold text-berry-deep">
               Computer Science (Data Engineering) Undergraduate
             </span>
-            <span class="wow-pop rounded-full bg-lilac-soft px-3.5 py-1 text-xs font-bold text-lilac-deep">
+            <span class="wow-pop rounded-full border border-plum-accent/25 bg-plum-soft px-3.5 py-1 text-xs font-bold text-plum-deep">
               SCST1133 · Data Engineering Ecosystem
             </span>
           </div>
 
-          <h1 class="mt-5 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl sm:leading-[1.12]">
+          <h1 class="mt-5 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl sm:leading-[1.15]">
             <span class="title-highlight">NUR SYAMIMI BATRISYA BINTI SUPRIYAN</span>
           </h1>
 
-          <p class="mt-3 font-mono text-xs font-semibold uppercase tracking-wider text-rose-deep sm:text-sm">
+          <p class="mt-3 font-mono text-xs font-semibold uppercase tracking-wider text-berry sm:text-sm">
             ASPIRING DATA ANALYST · FACULTY OF COMPUTING, UTM
           </p>
 
@@ -213,7 +248,7 @@
 
           <!-- Official UTM Logo Slot + Links -->
           <div class="mt-6 flex flex-wrap items-center gap-3.5">
-            <div class="wow-pop inline-flex h-11 items-center justify-center gap-2 rounded-full border border-rose-petal bg-white/95 px-4 text-center shadow-sm" title="Universiti Teknologi Malaysia">
+            <div class="wow-pop inline-flex h-11 items-center justify-center gap-2 rounded-full border border-berry-petal bg-white px-4 text-center shadow-sm" title="Universiti Teknologi Malaysia">
               <img
                 src="images/UTM-LOGO.png"
                 alt="UTM Logo"
@@ -228,20 +263,20 @@
               href="https://github.com/nursyamimi99"
               target="_blank"
               rel="noopener noreferrer"
-              class="wow-btn inline-flex h-11 min-w-[140px] items-center justify-center gap-2 rounded-2xl border border-rose-petal bg-rose-soft px-5 text-center text-sm font-bold leading-none text-rose-deep hover:bg-rose-petal/80 active:bg-rose-deep active:text-white"
-              >
+              class="wow-btn inline-flex h-11 min-w-[140px] items-center justify-center gap-2 rounded-2xl border border-berry-petal bg-berry-soft px-5 text-center text-sm font-bold leading-none text-berry-deep hover:bg-berry-bright hover:text-white"
+            >
               <svg class="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.02c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
               </svg>
               <span class="leading-none">GitHub</span>
             </a>
-            
+
             <a
               href="https://linkedin.com/in/nur-syamimi-batrisya-supriyan"
               target="_blank"
               rel="noopener noreferrer"
-              class="wow-btn inline-flex h-11 min-w-[140px] items-center justify-center gap-2 rounded-2xl border border-lilac-deep/25 bg-lilac-soft px-5 text-center text-sm font-bold leading-none text-lilac-deep hover:bg-lilac-soft/80 active:bg-lilac-deep active:text-white"
-              >
+              class="wow-btn inline-flex h-11 min-w-[140px] items-center justify-center gap-2 rounded-2xl border border-plum-accent/30 bg-plum-soft px-5 text-center text-sm font-bold leading-none text-plum-deep hover:bg-plum-accent hover:text-white"
+            >
               <svg class="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M6.94 8.5H3.56V19.5h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.02c0-2.67-1.43-4.38-3.82-4.38-1.69 0-2.55.92-2.99 1.61V8.5h-3.38c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.88-1.35 1.9-1.35 1.34 0 1.88 1.02 1.88 2.52V19.5h3.38v-6.48h.93Z"/>
               </svg>
@@ -253,17 +288,17 @@
         <!-- Profile Photo Slot -->
         <div class="lg:col-span-4">
           <div class="wow-card overflow-hidden rounded-3xl p-4">
-            <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl bg-rose-soft/70">
+            <div class="flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl bg-berry-soft/60">
               <img
                 src="images/COPY.jpg"
                 alt="Nur Syamimi profile photo"
                 class="h-full w-full object-cover"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               />
-              <div class="hidden h-full w-full flex-col items-center justify-center p-4 text-center font-mono text-xs font-semibold text-rose-deep">
+              <div class="hidden h-full w-full flex-col items-center justify-center p-4 text-center font-mono text-xs font-semibold text-berry-deep">
                 <i data-lucide="sparkles" class="mb-2 h-7 w-7"></i>
                 <span>MY PROFILE PHOTO</span>
-                <span class="mt-1 text-[11px] font-normal text-ink-muted">images/photo_2026-12-14_08-45-19.jpg</span>
+                <span class="mt-1 text-[11px] font-normal text-ink-muted">images/COPY.jpg</span>
               </div>
             </div>
             <p class="mt-3 text-center font-mono text-xs font-semibold text-ink-muted">
@@ -273,9 +308,9 @@
         </div>
       </div>
 
-      <!-- Core Info Cards: Education (Full Width) & Skills (Below) -->
+      <!-- Core Info Cards: Education Flow + Sparkle & Skills -->
       <div class="mt-10 grid grid-cols-1 gap-6">
-        <!-- Card 1: Education (Panjang sampai kanan) -->
+        <!-- Card 1: Education Flow with Sparkle Milestones -->
         <div
           id="eduCard"
           role="button"
@@ -284,84 +319,97 @@
           class="wow-card cursor-pointer rounded-3xl p-6 sm:p-7"
         >
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="rounded-full bg-rose-soft px-3.5 py-1 font-mono text-xs font-semibold text-rose-deep">
-              Education
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-berry-soft px-3.5 py-1 font-mono text-xs font-semibold text-berry-deep">
+              <span>✦</span> Education Flow
             </span>
-            <span class="font-mono text-xs font-semibold text-rose-deep">
+            <span class="font-mono text-xs font-semibold text-berry-deep">
               Click for details &amp; photos →
             </span>
           </div>
 
-          <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
-            <!-- Degree -->
-            <div class="flex items-start gap-4 rounded-2xl border border-rose-petal/70 bg-white/70 p-3.5">
-              <div class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-rose-petal bg-rose-soft/60">
-                <img
-                  src="images/photo_2026-12-14_08-51-12.jpg"
-                  alt="UTM Johor Bahru"
-                  class="h-full w-full object-cover"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="hidden font-mono text-xs font-bold text-rose-deep">UTM</span>
-              </div>
-              <div>
-                <p class="font-display text-sm font-bold leading-snug text-ink">
-                  Bachelor of Computer Science (Data Engineering)
-                </p>
-                <p class="mt-1 font-sans text-xs font-semibold text-ink-muted">
-                  Universiti Teknologi Malaysia (UTM), Johor Bahru | 2026 - Present
-                </p>
-              </div>
-            </div>
+          <div class="relative mt-6">
+            <div class="edu-flow-track hidden h-1 w-full rounded-full md:block"></div>
 
-            <!-- Matrikulasi -->
-            <div class="flex items-start gap-4 rounded-2xl border border-rose-petal/70 bg-white/70 p-3.5">
-              <div class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-rose-petal bg-lilac-soft/60">
-                <img
-                  src="images/photo_2026-12-13_23-06-56.jpg"
-                  alt="Kolej Matrikulasi Pahang"
-                  class="h-full w-full object-cover"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="hidden font-mono text-xs font-bold text-lilac-deep">KMPh</span>
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3 md:-mt-3">
+              <!-- Degree -->
+              <div class="flex items-start gap-4 rounded-2xl border-2 border-berry bg-berry-soft/30 p-3.5">
+                <div class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-berry-petal bg-white">
+                  <img
+                    src="images/photo_2026-12-14_08-51-12.jpg"
+                    alt="UTM Johor Bahru"
+                    class="h-full w-full object-cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <span class="hidden font-mono text-xs font-bold text-berry-deep">UTM</span>
+                </div>
+                <div>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-berry-deep px-2 py-0.5 font-mono text-[10px] font-bold text-white">
+                    <span>✦</span> 01 · CURRENT
+                  </span>
+                  <p class="mt-1.5 font-display text-sm font-bold leading-snug text-ink">
+                    Bachelor of Computer Science (Data Engineering)
+                  </p>
+                  <p class="mt-1 font-sans text-xs font-semibold text-ink-muted">
+                    Universiti Teknologi Malaysia (UTM), Johor Bahru | 2026 - Present
+                  </p>
+                </div>
               </div>
-              <div>
-                <p class="font-display text-sm font-bold leading-snug text-ink">
-                  Matriculation Programme (Physical Science)
-                </p>
-                <p class="mt-1 font-sans text-xs font-medium text-ink-muted">
-                  Kolej Matrikulasi Pahang (KMPh), Gambang | 2025 - 2026
-                </p>
-              </div>
-            </div>
 
-            <!-- SPM -->
-            <div class="flex items-start gap-4 rounded-2xl border border-rose-petal/70 bg-white/70 p-3.5">
-              <div class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-rose-petal bg-mint-soft/60">
-                <img
-                  src="images/photo_2026-12-13_23-47-54.jpg"
-                  alt="SMK Pengkalan Permatang"
-                  class="h-full w-full object-cover"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="hidden font-mono text-xs font-bold text-mint-deep">SPM</span>
+              <!-- Matrikulasi -->
+              <div class="flex items-start gap-4 rounded-2xl border border-berry-petal bg-white p-3.5">
+                <div class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-berry-petal bg-plum-soft/50">
+                  <img
+                    src="images/photo_2026-12-13_23-06-56.jpg"
+                    alt="Kolej Matrikulasi Pahang"
+                    class="h-full w-full object-cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <span class="hidden font-mono text-xs font-bold text-plum-deep">KMPh</span>
+                </div>
+                <div>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-plum-soft px-2 py-0.5 font-mono text-[10px] font-bold text-plum-deep">
+                    <span>✦</span> 02 · PRE-U
+                  </span>
+                  <p class="mt-1.5 font-display text-sm font-bold leading-snug text-ink">
+                    Matriculation Programme (Physical Science)
+                  </p>
+                  <p class="mt-1 font-sans text-xs font-medium text-ink-muted">
+                    Kolej Matrikulasi Pahang (KMPh), Gambang | 2025 - 2026
+                  </p>
+                </div>
               </div>
-              <div>
-                <p class="font-display text-sm font-bold leading-snug text-ink">
-                  Sijil Pelajaran Malaysia (SPM)
-                </p>
-                <p class="mt-1 font-sans text-xs font-medium text-ink-muted">
-                  SMK Pengkalan Permatang (SMEPP), Kuala Selangor | 2024
-                </p>
+
+              <!-- SPM -->
+              <div class="flex items-start gap-4 rounded-2xl border border-berry-petal bg-white p-3.5">
+                <div class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-berry-petal bg-mint-soft/50">
+                  <img
+                    src="images/photo_2026-12-13_23-47-54.jpg"
+                    alt="SMK Pengkalan Permatang"
+                    class="h-full w-full object-cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <span class="hidden font-mono text-xs font-bold text-mint-deep">SPM</span>
+                </div>
+                <div>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-berry-soft px-2 py-0.5 font-mono text-[10px] font-bold text-berry-deep">
+                    <span>✦</span> 03 · FOUNDATION
+                  </span>
+                  <p class="mt-1.5 font-display text-sm font-bold leading-snug text-ink">
+                    Sijil Pelajaran Malaysia (SPM)
+                  </p>
+                  <p class="mt-1 font-sans text-xs font-medium text-ink-muted">
+                    SMK Pengkalan Permatang (SMEPP), Kuala Selangor | 2024
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Card 2: Skills (Di bawah Education) -->
+        <!-- Card 2: Skills -->
         <div class="wow-card rounded-3xl p-6 sm:p-7">
-          <span class="wow-pop inline-block rounded-full bg-lilac-soft px-3.5 py-1 font-mono text-xs font-semibold text-lilac-deep">
-            Skills
+          <span class="wow-pop inline-block rounded-full bg-plum-soft px-3.5 py-1 font-mono text-xs font-semibold text-plum-deep">
+            ✦ Skills
           </span>
           <p class="mt-4 font-display text-base font-bold text-ink">SKILLS</p>
           <p class="mt-2 font-sans text-sm font-medium leading-relaxed text-ink-muted">
@@ -374,10 +422,10 @@
     <!-- ========================================================= -->
     <!-- SECTION B: LEARNING JOURNEY                               -->
     <!-- ========================================================= -->
-    <section id="journey" class="border-t border-rose-petal/70 py-16">
+    <section id="journey" class="reveal-item border-t border-berry-petal/70 py-16">
       <div class="mx-auto max-w-6xl px-6">
-        <div class="reveal">
-          <span class="wow-pop inline-block rounded-full bg-lilac-soft px-3.5 py-1 font-mono text-xs font-semibold text-lilac-deep">
+        <div>
+          <span class="wow-pop inline-block rounded-full bg-plum-soft px-3.5 py-1 font-mono text-xs font-semibold text-plum-deep">
             SECTION B · LEARNING JOURNEY
           </span>
           <h2 class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">
@@ -390,7 +438,7 @@
 
         <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-rose-soft px-3 py-1 font-mono text-xs font-semibold text-rose-deep">01 · FOUNDATIONS</span>
+            <span class="wow-pop inline-block rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">✦ 01 · FOUNDATIONS</span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Landscape &amp; Tools</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Explored how data engineering fits into modern data ecosystem alongside data analysis and data science while getting hands-on with developer and documentation tools such as Github, spreadsheets and visual diagramming tools.
@@ -398,7 +446,7 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-lilac-soft px-3 py-1 font-mono text-xs font-semibold text-lilac-deep">02 · LIFECYCLE</span>
+            <span class="wow-pop inline-block rounded-full bg-plum-soft px-3 py-1 font-mono text-xs font-semibold text-plum-deep">✦ 02 · LIFECYCLE</span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Engineering Lifecycle</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Connected data pipeline stages from generation, storage, ingestion, transformation and serving. Learned how each stage turn raw data into high-quality and consistent information for downstream uses such as analysis and machine learning.
@@ -406,7 +454,7 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">03 · ACQUISITION</span>
+            <span class="wow-pop inline-block rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">✦ 03 · ACQUISITION</span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Acquisition &amp; Quality</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Learned how datasets are sourced, validated and cleaned before analysis, emphasizing accuracy, completeness and consistency so data decisions are trustworthy.
@@ -414,7 +462,7 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-peach-soft px-3 py-1 font-mono text-xs font-semibold text-peach-deep">04 · INDUSTRY</span>
+            <span class="wow-pop inline-block rounded-full bg-peach-soft px-3 py-1 font-mono text-xs font-semibold text-peach-deep">✦ 04 · INDUSTRY</span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Industry Talks &amp; Visit</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Linked classroom concepts on creative thinking, analytics engineering and real organizational workflows to practical expectations faced by data professionals in the industry.
@@ -422,7 +470,7 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-sky-soft px-3 py-1 font-mono text-xs font-semibold text-sky-deep">05 · GOVERNANCE &amp; ETHICS</span>
+            <span class="wow-pop inline-block rounded-full bg-sky-soft px-3 py-1 font-mono text-xs font-semibold text-sky-deep">✦ 05 · GOVERNANCE &amp; ETHICS</span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Governance, Privacy &amp; Ethics</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Understood the importance of data security, privacy protection, governance rules and ethical responsibility when collecting, storing and using data.
@@ -430,7 +478,7 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-rose-soft px-3 py-1 font-mono text-xs font-semibold text-rose-deep">06 · DESIGN &amp; EMERGING</span>
+            <span class="wow-pop inline-block rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">✦ 06 · DESIGN &amp; EMERGING</span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Design Thinking &amp; Emerging Trends</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Connected human-centered Design Thinking and Figma prototyping with modern cloud and data trends, focusing on solutions that are both technically sound and practical for users.
@@ -443,7 +491,7 @@
     <!-- ========================================================= -->
     <!-- SECTION C: SELECTED WORK AND EVIDENCE (ALL ASSESSMENT ITEMS)-->
     <!-- ========================================================= -->
-    <section id="artifacts" class="border-t border-rose-petal/70 py-16">
+    <section id="artifacts" class="reveal-item border-t border-berry-petal/70 py-16">
       <div class="mx-auto max-w-6xl px-6">
         <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -454,18 +502,18 @@
               Course Artifacts &amp; Deliverables
             </h2>
             <p class="mt-1.5 text-sm font-semibold text-ink-muted">
-              Click any card to open its <span class="text-rose-deep underline decoration-rose-petal decoration-2">PDF report/poster/slides, video, links &amp; reflection</span>, or click any image to zoom.
+              Click any card to open its <span class="text-berry-deep underline decoration-berry-petal decoration-2">PDF report/poster/slides, video, links &amp; reflection</span>, or click any image to zoom.
             </p>
           </div>
 
           <!-- Filter Buttons -->
           <div class="flex flex-wrap gap-2" id="filters">
-            <button data-filter="all" class="filter-btn wow-btn rounded-full bg-rose-deep px-4 py-2 font-mono text-xs font-semibold text-white">All</button>
-            <button data-filter="project" class="filter-btn wow-btn rounded-full border border-rose-petal bg-white/90 px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-rose-soft hover:text-rose-deep">Design &amp; Figma</button>
-            <button data-filter="talks" class="filter-btn wow-btn rounded-full border border-rose-petal bg-white/90 px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-lilac-soft hover:text-lilac-deep">Industry Talks</button>
-            <button data-filter="visit" class="filter-btn wow-btn rounded-full border border-rose-petal bg-white/90 px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-peach-soft hover:text-peach-deep">Industry Visit</button>
-            <button data-filter="lifecycle" class="filter-btn wow-btn rounded-full border border-rose-petal bg-white/90 px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-mint-soft hover:text-mint-deep">Lifecycle Video</button>
-            <button data-filter="data" class="filter-btn wow-btn rounded-full border border-rose-petal bg-white/90 px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-sky-soft hover:text-sky-deep">Data &amp; Coursework</button>
+            <button data-filter="all" class="filter-btn wow-btn rounded-full bg-berry-deep px-4 py-2 font-mono text-xs font-semibold text-white">All</button>
+            <button data-filter="project" class="filter-btn wow-btn rounded-full border border-berry-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-berry-soft hover:text-berry-deep">Design &amp; Figma</button>
+            <button data-filter="talks" class="filter-btn wow-btn rounded-full border border-berry-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-plum-soft hover:text-plum-deep">Industry Talks</button>
+            <button data-filter="visit" class="filter-btn wow-btn rounded-full border border-berry-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-peach-soft hover:text-peach-deep">Industry Visit</button>
+            <button data-filter="lifecycle" class="filter-btn wow-btn rounded-full border border-berry-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-mint-soft hover:text-mint-deep">Lifecycle Video</button>
+            <button data-filter="data" class="filter-btn wow-btn rounded-full border border-berry-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-sky-soft hover:text-sky-deep">Data &amp; Coursework</button>
           </div>
         </div>
 
@@ -473,16 +521,16 @@
           <!-- 1. Project: Design Thinking & Figma -->
           <article role="button" tabindex="0" data-artifact-id="figma_proj" data-cat="project" class="wow-card art-item cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
             <div>
-              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-rose-soft/60">
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-berry-soft/60">
                 <img src="images/figma-screenshot.webp" alt="Design Thinking and Figma Project" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-rose-deep">
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-berry-deep">
                   <i data-lucide="layout" class="mb-1.5 h-6 w-6"></i>
                   <span>[FIGMA / DESIGN THINKING IMAGE]</span>
                 </div>
               </div>
               <div class="p-6 pb-0">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="rounded-full bg-rose-soft px-3 py-0.5 font-mono text-xs font-semibold text-rose-deep">DESIGN &amp; FIGMA</span>
+                  <span class="rounded-full bg-berry-soft px-3 py-0.5 font-mono text-xs font-semibold text-berry-deep">DESIGN &amp; FIGMA</span>
                   <span class="font-mono text-[11px] font-semibold text-ink-subtle">PDF · FIGMA · VIDEO</span>
                 </div>
                 <h3 class="mt-3 font-display text-xl font-bold text-ink">Design Thinking &amp; Figma Project</h3>
@@ -491,25 +539,25 @@
                 </p>
               </div>
             </div>
-            <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-berry-petal/70 py-3.5 font-mono text-xs font-semibold">
               <span class="text-ink-subtle">[CLO / SKILLS]</span>
-              <span class="text-rose-deep">Open PDF &amp; Media →</span>
+              <span class="text-berry-deep">Open PDF &amp; Media →</span>
             </div>
           </article>
 
           <!-- 2. Industry Talks -->
           <article role="button" tabindex="0" data-artifact-id="industry_talks" data-cat="talks" class="wow-card art-item cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
             <div>
-              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-lilac-soft/60">
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-plum-soft/60">
                 <img src="images/industry-talk.webp" alt="Industry Talks" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-lilac-deep">
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-plum-deep">
                   <i data-lucide="mic" class="mb-1.5 h-6 w-6"></i>
                   <span>[INDUSTRY TALKS IMAGE]</span>
                 </div>
               </div>
               <div class="p-6 pb-0">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="rounded-full bg-lilac-soft px-3 py-0.5 font-mono text-xs font-semibold text-lilac-deep">INDUSTRY TALKS</span>
+                  <span class="rounded-full bg-plum-soft px-3 py-0.5 font-mono text-xs font-semibold text-plum-deep">INDUSTRY TALKS</span>
                   <span class="font-mono text-[11px] font-semibold text-ink-subtle">TALK 1 · TALK 2 · TALK 3</span>
                 </div>
                 <h3 class="mt-3 font-display text-xl font-bold text-ink">Industry Talks</h3>
@@ -518,16 +566,16 @@
                 </p>
               </div>
             </div>
-            <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-berry-petal/70 py-3.5 font-mono text-xs font-semibold">
               <span class="text-ink-subtle">[TALK 1 · 2 · 3]</span>
-              <span class="text-lilac-deep">Open Talks →</span>
+              <span class="text-plum-deep">Open Talks →</span>
             </div>
           </article>
 
           <!-- 3. Assignment 2: Industry Visit -->
           <article role="button" tabindex="0" data-artifact-id="industry_visit" data-cat="visit" class="wow-card art-item cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
             <div>
-              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-peach-soft/60">
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-peach-soft/60">
                 <img src="images/industry-visit.webp" alt="Industry Visit News and Photos" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                 <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-peach-deep">
                   <i data-lucide="building-2" class="mb-1.5 h-6 w-6"></i>
@@ -545,7 +593,7 @@
                 </p>
               </div>
             </div>
-            <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-berry-petal/70 py-3.5 font-mono text-xs font-semibold">
               <span class="text-ink-subtle">[CLO / SKILLS]</span>
               <span class="text-peach-deep">Open PDF &amp; Media →</span>
             </div>
@@ -554,7 +602,7 @@
           <!-- 4. Video: Data Engineering Lifecycle -->
           <article role="button" tabindex="0" data-artifact-id="lifecycle_video" data-cat="lifecycle" class="wow-card art-item cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
             <div>
-              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-mint-soft/60">
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-mint-soft/60">
                 <img src="images/Screenshot 2026-12-14 080615.png" alt="Data Engineering Lifecycle Video" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                 <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-mint-deep">
                   <i data-lucide="video" class="mb-1.5 h-6 w-6"></i>
@@ -572,7 +620,7 @@
                 </p>
               </div>
             </div>
-            <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-berry-petal/70 py-3.5 font-mono text-xs font-semibold">
               <span class="text-ink-subtle">[CLO2 / LIFECYCLE]</span>
               <span class="text-mint-deep">Watch &amp; Read →</span>
             </div>
@@ -581,7 +629,7 @@
           <!-- 5. Data Acquisition Work -->
           <article role="button" tabindex="0" data-artifact-id="data_acq" data-cat="data" class="wow-card art-item cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
             <div>
-              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-sky-soft/60">
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-sky-soft/60">
                 <img src="images/data-acquisition.webp" alt="Data Acquisition Work" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                 <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-sky-deep">
                   <i data-lucide="database" class="mb-1.5 h-6 w-6"></i>
@@ -599,7 +647,7 @@
                 </p>
               </div>
             </div>
-            <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-berry-petal/70 py-3.5 font-mono text-xs font-semibold">
               <span class="text-ink-subtle">[CLO / DATA]</span>
               <span class="text-sky-deep">Open PDF &amp; Media →</span>
             </div>
@@ -608,16 +656,16 @@
           <!-- 6. Other Selected Coursework -->
           <article role="button" tabindex="0" data-artifact-id="other_work" data-cat="data" class="wow-card art-item cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
             <div>
-              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-rose-petal/70 bg-rose-soft/60">
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-berry-soft/60">
                 <img src="images/coursework-evidence.webp" alt="Selected Coursework Evidence" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-rose-deep">
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-berry-deep">
                   <i data-lucide="folder-check" class="mb-1.5 h-6 w-6"></i>
                   <span>[COURSEWORK EVIDENCE IMAGE]</span>
                 </div>
               </div>
               <div class="p-6 pb-0">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="rounded-full bg-rose-soft px-3 py-0.5 font-mono text-xs font-semibold text-rose-deep">COURSEWORK</span>
+                  <span class="rounded-full bg-berry-soft px-3 py-0.5 font-mono text-xs font-semibold text-berry-deep">COURSEWORK</span>
                   <span class="font-mono text-[11px] font-semibold text-ink-subtle">NOTES · EXERCISES · PDF</span>
                 </div>
                 <h3 class="mt-3 font-display text-xl font-bold text-ink">Selected Coursework &amp; Case Study</h3>
@@ -626,9 +674,9 @@
                 </p>
               </div>
             </div>
-            <div class="mx-6 mt-5 flex items-center justify-between border-t border-rose-petal/70 py-3.5 font-mono text-xs font-semibold">
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-berry-petal/70 py-3.5 font-mono text-xs font-semibold">
               <span class="text-ink-subtle">[CLO / EVIDENCE]</span>
-              <span class="text-rose-deep">Open PDF &amp; Media →</span>
+              <span class="text-berry-deep">Open PDF &amp; Media →</span>
             </div>
           </article>
         </div>
@@ -638,7 +686,7 @@
     <!-- ========================================================= -->
     <!-- SECTION D: REFLECTION ON ARTIFACTS                        -->
     <!-- ========================================================= -->
-    <section id="reflection" class="border-t border-rose-petal/70 py-16">
+    <section id="reflection" class="reveal-item border-t border-berry-petal/70 py-16">
       <div class="mx-auto max-w-6xl px-6">
         <div>
           <span class="wow-pop inline-block rounded-full bg-peach-soft px-3.5 py-1 font-mono text-xs font-semibold text-peach-deep">
@@ -654,7 +702,7 @@
 
         <div class="mt-8 grid gap-5 md:grid-cols-2">
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-rose-soft px-3 py-1 font-mono text-xs font-semibold text-rose-deep">REFLECTION 01</span>
+            <span class="wow-pop inline-block rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">✦ REFLECTION 01</span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Design Thinking &amp; Figma Project</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Working on user-centered prototyping taught me to frame problems clearly before jumping into solutions. Coordinating layout ideas and refining screens in Figma helped me communicate concepts visually which is a skill that also helps when presenting data workflows clearly to stakeholders.
@@ -662,7 +710,7 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-lilac-soft px-3 py-1 font-mono text-xs font-semibold text-lilac-deep">REFLECTION 02</span>
+            <span class="wow-pop inline-block rounded-full bg-plum-soft px-3 py-1 font-mono text-xs font-semibold text-plum-deep">✦ REFLECTION 02</span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Industry Talks &amp; Industry Visit</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Hearing directly from speakers and observing industry practices showed me how technical skills must pair with adaptability, structured thinking and clear communication. It gave me a clearer picture of what data analysts and data engineers do in real teams.
@@ -670,7 +718,7 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">REFLECTION 03</span>
+            <span class="wow-pop inline-block rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">✦ REFLECTION 03</span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Engineering Lifecycle Video</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Breaking down data pipeline stages which is generation, ingestion, storage, transformation and serving into a clear narrative helped me see how each step depends on the previous one. Simplifying technical concepts without losing accuracy was a key challenge and learning point.
@@ -678,7 +726,7 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-sky-soft px-3 py-1 font-mono text-xs font-semibold text-sky-deep">REFLECTION 04</span>
+            <span class="wow-pop inline-block rounded-full bg-sky-soft px-3 py-1 font-mono text-xs font-semibold text-sky-deep">✦ REFLECTION 04</span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Acquisition &amp; Coursework</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Working with raw data and structured assignments reinforced that bad inputs lead to misleading outputs. Checking data quality early and keeping documentation organized saved time and improved reliability.
@@ -691,7 +739,7 @@
     <!-- ========================================================= -->
     <!-- SECTION E: COURSE LEARNING SUMMARY                        -->
     <!-- ========================================================= -->
-    <section id="summary" class="border-t border-rose-petal/70 py-16">
+    <section id="summary" class="reveal-item border-t border-berry-petal/70 py-16">
       <div class="mx-auto max-w-6xl px-6">
         <div>
           <span class="wow-pop inline-block rounded-full bg-sky-soft px-3.5 py-1 font-mono text-xs font-semibold text-sky-deep">
@@ -701,10 +749,10 @@
             Overall Synthesis &amp; Next Steps
           </h2>
         </div>
-        
+
         <div class="mt-8 grid gap-5 md:grid-cols-3">
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-rose-soft px-3 py-1 font-mono text-xs font-semibold text-rose-deep">TAKEAWAYS</span>
+            <span class="wow-pop inline-block rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">✦ TAKEAWAYS</span>
             <h3 class="mt-3 font-display text-lg font-bold text-ink">Key Course Takeaways</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               SCST1133 helped me see the bigger picture of the data engineering ecosystem on how data is gathered, processed, governed ethically and turned into useful insights rather than treated as isolated files.
@@ -712,7 +760,7 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-lilac-soft px-3 py-1 font-mono text-xs font-semibold text-lilac-deep">SKILL GROWTH</span>
+            <span class="wow-pop inline-block rounded-full bg-plum-soft px-3 py-1 font-mono text-xs font-semibold text-plum-deep">✦ SKILL GROWTH</span>
             <h3 class="mt-3 font-display text-lg font-bold text-ink">Technical &amp; Soft Skills</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Grew more confident using GitHub, organizing documentation and slides, collaborating in group tasks and connecting creative and analytical thinking to computing problems.
@@ -720,7 +768,7 @@
           </div>
 
           <div class="wow-card rounded-2xl p-6">
-            <span class="wow-pop inline-block rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">FUTURE GOALS</span>
+            <span class="wow-pop inline-block rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">✦ FUTURE GOALS</span>
             <h3 class="mt-3 font-display text-lg font-bold text-ink">Next Steps in Data Engineering</h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Moving forward, I plan to deepen my skills in SQL, C++ data manipulation and data visualization while building more hands-on projects toward a career in data analysis and data engineering.
@@ -733,10 +781,10 @@
     <!-- ========================================================= -->
     <!-- SECTION F: SOURCES & ACKNOWLEDGEMENTS                     -->
     <!-- ========================================================= -->
-    <section id="sources" class="border-t border-rose-petal/70 py-16">
+    <section id="sources" class="reveal-item border-t border-berry-petal/70 py-16">
       <div class="mx-auto max-w-6xl px-6">
         <div>
-          <span class="wow-pop inline-block rounded-full bg-rose-soft px-3.5 py-1 font-mono text-xs font-semibold text-rose-deep">
+          <span class="wow-pop inline-block rounded-full bg-berry-soft px-3.5 py-1 font-mono text-xs font-semibold text-berry-deep">
             SECTION F · SOURCES &amp; ACKNOWLEDGEMENTS
           </span>
           <h2 class="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">
@@ -747,7 +795,7 @@
         <div class="wow-card mt-8 rounded-2xl p-6">
           <ul class="space-y-2.5 text-sm font-medium text-ink-muted">
             <li><strong class="text-ink">Course &amp; Faculty:</strong> SCST1133 Data Engineering Ecosystem, Faculty of Computing, Universiti Teknologi Malaysia (UTM).</li>
-            <li><strong class="text-ink">Tools &amp; Technologies:</strong> HTML5, Tailwind CSS, Google Fonts (Varela Round, Quicksand, JetBrains Mono), Lucide Icons, GitHub Pages and Figma.</li>
+            <li><strong class="text-ink">Tools &amp; Technologies:</strong> HTML5, Tailwind CSS, Google Fonts (Fraunces, Plus Jakarta Sans, JetBrains Mono), Lucide Icons, GitHub Pages and Figma.</li>
             <li><strong class="text-ink">Acknowledgements:</strong> Special thanks to course lecturers, industry speakers, visit hosts and teammates.</li>
           </ul>
         </div>
@@ -756,43 +804,43 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-rose-petal/80 bg-white/75 py-8 text-center text-xs font-semibold text-ink-muted">
+  <footer class="border-t border-berry-petal/80 bg-white/85 py-8 text-center text-xs font-semibold text-ink-muted">
     <p>© 2026 Nur Syamimi Batrisya binti Supriyan · SCST1133 Data Engineering Ecosystem E-Portfolio · UTM</p>
   </footer>
 
-  <!-- Education Modal (Gambar lebih besar & boleh ditekan untuk zoom) -->
+  <!-- Education Modal -->
   <div id="eduModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 p-4 backdrop-blur-xs">
-    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-rose-petal bg-white p-6 shadow-2xl sm:p-8">
-      <button id="closeEduModal" class="wow-btn absolute right-5 top-5 rounded-full border border-rose-petal bg-rose-soft p-2 text-rose-deep hover:bg-rose-petal" aria-label="Close education modal">
+    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-berry-petal bg-white p-6 shadow-2xl sm:p-8">
+      <button id="closeEduModal" class="wow-btn absolute right-5 top-5 rounded-full border border-berry-petal bg-berry-soft p-2 text-berry-deep hover:bg-berry-petal" aria-label="Close education modal">
         <i data-lucide="x" class="h-4 w-4"></i>
       </button>
-      <span class="inline-block rounded-full bg-rose-soft px-3 py-1 font-mono text-xs font-semibold text-rose-deep">EDUCATION DETAILS</span>
+      <span class="inline-block rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">✦ EDUCATION DETAILS</span>
       <h3 class="mt-3 font-display text-2xl font-bold text-ink">Academic Background &amp; Gallery</h3>
       <p class="mt-1 text-xs font-semibold text-ink-muted">Click any education image to view full size.</p>
 
       <div class="mt-5 space-y-4">
         <!-- Degree -->
-        <div class="flex flex-col gap-4 rounded-2xl border border-rose-petal/80 bg-rose-soft/30 p-4 sm:flex-row sm:items-center">
-          <button type="button" data-img-src="images/edu-degree.webp" data-img-title="UTM Johor Bahru" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-rose-petal bg-white sm:w-40">
+        <div class="flex flex-col gap-4 rounded-2xl border border-berry-petal/80 bg-berry-soft/30 p-4 sm:flex-row sm:items-center">
+          <button type="button" data-img-src="images/edu-degree.webp" data-img-title="UTM Johor Bahru" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-berry-petal bg-white sm:w-40">
             <img src="images/photo_2026-12-14_08-51-12.jpg" alt="UTM Johor Bahru" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <span class="hidden font-mono text-xs font-bold text-rose-deep">UTM</span>
+            <span class="hidden font-mono text-xs font-bold text-berry-deep">UTM</span>
           </button>
           <div>
             <h4 class="font-display text-base font-bold text-ink">Bachelor of Computer Science (Data Engineering)</h4>
-            <p class="text-xs font-bold text-rose-deep">Universiti Teknologi Malaysia (UTM), Johor Bahru · 2026 - Present</p>
+            <p class="text-xs font-bold text-berry-deep">Universiti Teknologi Malaysia (UTM), Johor Bahru · 2026 - Present</p>
             <p class="mt-1 text-xs font-medium text-ink-muted">First year undergraduate in Bachelor of Computer Science (Data Engineering) with Honours at the Faculty of Computing, Universiti Teknologi Malaysia (UTM), Skudai.</p>
           </div>
         </div>
 
         <!-- Matrikulasi -->
-        <div class="flex flex-col gap-4 rounded-2xl border border-lilac-deep/20 bg-lilac-soft/35 p-4 sm:flex-row sm:items-center">
-          <button type="button" data-img-src="images/photo_2026-12-13_23-06-56.jpg" data-img-title="Kolej Matrikulasi Pahang" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-lilac-deep/30 bg-white sm:w-40">
+        <div class="flex flex-col gap-4 rounded-2xl border border-plum-accent/20 bg-plum-soft/35 p-4 sm:flex-row sm:items-center">
+          <button type="button" data-img-src="images/photo_2026-12-13_23-06-56.jpg" data-img-title="Kolej Matrikulasi Pahang" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-plum-accent/30 bg-white sm:w-40">
             <img src="images/photo_2026-12-13_23-06-56.jpg" alt="Kolej Matrikulasi Pahang" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <span class="hidden font-mono text-xs font-bold text-lilac-deep">KMPh</span>
+            <span class="hidden font-mono text-xs font-bold text-plum-deep">KMPh</span>
           </button>
           <div>
             <h4 class="font-display text-base font-bold text-ink">Matriculation Programme (Physical Science)</h4>
-            <p class="text-xs font-bold text-lilac-deep">Kolej Matrikulasi Pahang (KMPh) · 2025 - 2026</p>
+            <p class="text-xs font-bold text-plum-deep">Kolej Matrikulasi Pahang (KMPh) · 2025 - 2026</p>
             <p class="mt-1 text-xs font-medium text-ink-muted">Completed Physical Science matriculation programme at Kolej Matrikulasi Pahang with CGPA 4.00.</p>
           </div>
         </div>
@@ -813,24 +861,25 @@
     </div>
   </div>
 
-  <!-- Artifact Modal (Setiap Industry Talk ada tab, gambar poster, penerangan & link sendiri) -->
+  <!-- Artifact Modal -->
   <div id="artModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 p-4 backdrop-blur-xs">
-    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-rose-petal bg-white p-6 shadow-2xl sm:p-8">
-      <button id="closeModal" class="wow-btn absolute right-5 top-5 rounded-full border border-rose-petal bg-rose-soft p-2 text-rose-deep hover:bg-rose-petal" aria-label="Close modal">
+    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-berry-petal bg-white p-6 shadow-2xl sm:p-8">
+      <button id="closeModal" class="wow-btn absolute right-5 top-5 rounded-full border border-berry-petal bg-berry-soft p-2 text-berry-deep hover:bg-berry-petal" aria-label="Close modal">
         <i data-lucide="x" class="h-4 w-4"></i>
       </button>
 
-      <span id="modalBadge" class="inline-block rounded-full bg-rose-soft px-3 py-1 font-mono text-xs font-semibold text-rose-deep">ARTIFACT</span>
+      <span id="modalBadge" class="inline-block rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">ARTIFACT</span>
       <h3 id="modalTitle" class="mt-3 font-display text-2xl font-bold text-ink">Artifact Title</h3>
 
       <!-- Tab berasingan untuk Talk 1, Talk 2, Talk 3 -->
       <div id="talkTabs" class="mt-4 hidden flex-wrap gap-2">
-        <button type="button" data-talk="talk1" class="talk-tab-btn wow-btn rounded-full bg-lilac-deep px-4 py-1.5 font-mono text-xs font-semibold text-white">Industry Talk 1</button>
-        <button type="button" data-talk="talk2" class="talk-tab-btn wow-btn rounded-full border border-lilac-deep/30 bg-lilac-soft px-4 py-1.5 font-mono text-xs font-semibold text-lilac-deep">Industry Talk 2</button>
-        <button type="button" data-talk="talk3" class="talk-tab-btn wow-btn rounded-full border border-lilac-deep/30 bg-lilac-soft px-4 py-1.5 font-mono text-xs font-semibold text-lilac-deep">Industry Talk 3</button>
+        <button type="button" data-talk="talk1" class="talk-tab-btn wow-btn rounded-full bg-plum-deep px-4 py-1.5 font-mono text-xs font-semibold text-white">Industry Talk 1</button>
+        <button type="button" data-talk="talk2" class="talk-tab-btn wow-btn rounded-full border border-plum-accent/30 bg-plum-soft px-4 py-1.5 font-mono text-xs font-semibold text-plum-deep">Industry Talk 2</button>
+        <button type="button" data-talk="talk3" class="talk-tab-btn wow-btn rounded-full border border-plum-accent/30 bg-plum-soft px-4 py-1.5 font-mono text-xs font-semibold text-plum-deep">Industry Talk 3</button>
       </div>
+
       <!-- Ruang Gambar Poster untuk Talk yang sedang dipilih -->
-      <div id="talkPosterWrap" class="mt-4 hidden overflow-hidden rounded-2xl border border-lilac-deep/25 bg-lilac-soft/30 p-3">
+      <div id="talkPosterWrap" class="mt-4 hidden overflow-hidden rounded-2xl border border-plum-accent/25 bg-plum-soft/30 p-3">
         <button type="button" id="talkPosterBtn" class="wow-btn block w-full overflow-hidden rounded-xl bg-white">
           <img
             id="talkPosterImg"
@@ -839,7 +888,7 @@
             class="max-h-64 w-full object-contain"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
-          <div class="hidden h-40 w-full flex-col items-center justify-center p-4 text-center font-mono text-xs font-semibold text-lilac-deep">
+          <div class="hidden h-40 w-full flex-col items-center justify-center p-4 text-center font-mono text-xs font-semibold text-plum-deep">
             <i data-lucide="image" class="mb-1.5 h-6 w-6"></i>
             <span id="talkPosterFallback">[POSTER IMAGE]</span>
           </div>
@@ -854,16 +903,16 @@
     </div>
   </div>
 
-  <!-- Image Zoom Lightbox Modal (Diletakkan paling akhir supaya sentiasa di atas) -->
+  <!-- Image Zoom Lightbox Modal -->
   <div id="imgZoomModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-ink/75 p-4 backdrop-blur-xs">
-    <div class="relative max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-3xl border border-rose-petal bg-white p-5 shadow-2xl">
+    <div class="relative max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-3xl border border-berry-petal bg-white p-5 shadow-2xl">
       <div class="mb-3 flex items-center justify-between">
         <span id="zoomTitle" class="font-display text-base font-bold text-ink">Image Preview</span>
-        <button id="closeZoomModal" class="wow-btn rounded-full border border-rose-petal bg-rose-soft p-2 text-rose-deep hover:bg-rose-petal" aria-label="Close image preview">
+        <button id="closeZoomModal" class="wow-btn rounded-full border border-berry-petal bg-berry-soft p-2 text-berry-deep hover:bg-berry-petal" aria-label="Close image preview">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
-      <div class="flex max-h-[72vh] items-center justify-center overflow-hidden rounded-2xl bg-rose-soft/30">
+      <div class="flex max-h-[72vh] items-center justify-center overflow-hidden rounded-2xl bg-berry-soft/30">
         <img id="zoomImg" src="" alt="Expanded view" class="max-h-[70vh] w-auto object-contain" />
       </div>
     </div>
@@ -891,11 +940,11 @@
       btn.addEventListener('click', () => {
         const filter = btn.dataset.filter;
         filterBtns.forEach(b => {
-          b.classList.remove('bg-rose-deep', 'text-white');
-          b.classList.add('bg-white/90', 'text-ink-muted', 'border', 'border-rose-petal');
+          b.classList.remove('bg-berry-deep', 'text-white');
+          b.classList.add('bg-white', 'text-ink-muted', 'border', 'border-berry-petal');
         });
-        btn.classList.add('bg-rose-deep', 'text-white');
-        btn.classList.remove('bg-white/90', 'text-ink-muted', 'border', 'border-rose-petal');
+        btn.classList.add('bg-berry-deep', 'text-white');
+        btn.classList.remove('bg-white', 'text-ink-muted', 'border', 'border-berry-petal');
 
         artItems.forEach(item => {
           if (filter === 'all' || item.dataset.cat === filter) {
@@ -923,7 +972,7 @@
       imgZoomModal.classList.remove('hidden');
       imgZoomModal.classList.add('flex');
     }
-   
+
     function openEdu() {
       if (!eduModal) return;
       eduModal.classList.remove('hidden');
@@ -1066,7 +1115,7 @@
 
     function renderModalLinks(links) {
       modalLinks.innerHTML = links.map(l =>
-        `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="wow-btn inline-flex items-center justify-center gap-2 rounded-2xl bg-rose-deep px-4 py-2.5 text-center text-xs font-bold text-white hover:bg-[#822E50]">${l.label}</a>`
+        `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="wow-btn inline-flex items-center justify-center gap-2 rounded-2xl bg-berry-deep px-4 py-2.5 text-center text-xs font-bold text-white hover:bg-berry">${l.label}</a>`
       ).join('');
     }
 
@@ -1091,11 +1140,11 @@
 
       talkTabBtns.forEach(b => {
         if (b.dataset.talk === sessionKey) {
-          b.classList.remove('border', 'border-lilac-deep/30', 'bg-lilac-soft', 'text-lilac-deep');
-          b.classList.add('bg-lilac-deep', 'text-white');
+          b.classList.remove('border', 'border-plum-accent/30', 'bg-plum-soft', 'text-plum-deep');
+          b.classList.add('bg-plum-deep', 'text-white');
         } else {
-          b.classList.remove('bg-lilac-deep', 'text-white');
-          b.classList.add('border', 'border-lilac-deep/30', 'bg-lilac-soft', 'text-lilac-deep');
+          b.classList.remove('bg-plum-deep', 'text-white');
+          b.classList.add('border', 'border-plum-accent/30', 'bg-plum-soft', 'text-plum-deep');
         }
       });
     }
@@ -1163,7 +1212,46 @@
         openZoom(src, img.getAttribute('alt') || 'Image Preview');
       });
     });
+
+    // Reading progress bar + active nav link
+    const progressEl = document.getElementById('readingProgress');
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressEl) {
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressEl.style.width = pct + '%';
+      }
+
+      let currentId = 'profile';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 140;
+        if (scrollTop >= top) currentId = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('nav-active', link.getAttribute('data-nav') === currentId);
+      });
+    }, { passive: true });
+
+    // Once-only scroll reveal
+    document.documentElement.classList.add('reveal-ready');
+    const revealEls = document.querySelectorAll('.reveal-item');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
   </script>
 </body>
 </html>
-    
