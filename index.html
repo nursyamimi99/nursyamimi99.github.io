@@ -212,9 +212,87 @@
       scroll-margin-top: 6.75rem; /* ~108px, boleh adjust 6rem–7.5rem ikut mata */
     }
 
+        /* 1. Latar gerak halus (Data-Lab drift) */
+    @keyframes labGridDrift {
+      0% { background-position: 0 0, 0 0; }
+      100% { background-position: 48px 48px, -48px 24px; }
+    }
+
+    .lab-motion-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.45;
+      background-image:
+        radial-gradient(rgba(91, 33, 99, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(180, 83, 60, 0.12) 1px, transparent 1px);
+      background-size: 28px 28px, 56px 56px;
+      animation: labGridDrift 26s linear infinite;
+    }
+
+    /* 2. Bentuk geometri terapung */
+    @keyframes geoFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(12deg); }
+    }
+
+    .geo-node {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      font-family: "JetBrains Mono", monospace;
+      color: rgba(91, 33, 99, 0.22);
+      user-select: none;
+      animation: geoFloat 7s ease-in-out infinite;
+    }
+
+    /* 3. Sheen sweep masa hover kad */
+    .wow-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wow-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-120%) skewX(-18deg);
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.45),
+        transparent
+      );
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .wow-card:hover::after {
+      transform: translateX(140%) skewX(-18deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lab-motion-bg,
+      .geo-node { animation: none !important; }
+      .wow-card::after { display: none; }
+    }
+
+
   </style>
 </head>
 <body class="antialiased selection:bg-berry-soft selection:text-berry-deep">
+
+    <div class="lab-motion-bg" aria-hidden="true"></div>
+  <div class="geo-node left-4 top-32 text-xl" style="animation-delay: 0s;">◇</div>
+  <div class="geo-node right-6 top-1/3 text-lg" style="color: rgba(180,83,60,0.25); animation-delay: -2.5s;">+</div>
+  <div class="geo-node bottom-24 left-8 text-sm" style="animation-delay: -4s;">○</div>
+
+  <!-- 4. Telemetry corner badge (unik, tak serabut) -->
+  <div id="telemetryPill" class="pointer-events-none fixed bottom-4 right-4 z-30 hidden items-center gap-2 rounded-full border border-berry-petal bg-white/90 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-berry-deep shadow-sm backdrop-blur-xs sm:flex">
+    <span class="h-2 w-2 rounded-full bg-berry-bright animate-pulse"></span>
+    <span id="telemetryText">SEC: PROFILE · 0%</span>
+  </div>
 
   <!-- Reading Progress Bar -->
   <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-berry-petal/50">
@@ -588,6 +666,10 @@
               <span>02 · LIFECYCLE</span>
             </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Engineering Lifecycle</h3>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              <span class="rounded-full border border-berry-petal bg-berry-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-berry-deep">ROLE: RESEARCH</span>
+              <span class="rounded-full border border-plum-accent/25 bg-plum-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-plum-deep">ROLE: SLIDES</span>
+            </div>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Connected data pipeline stages from generation, storage, ingestion, transformation and serving. Learned how each stage turn raw data into high-quality and consistent information for downstream uses such as analysis and machine learning.
             </p>
@@ -599,6 +681,10 @@
               <span>03 · ACQUISITION</span>
             </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Acquisition &amp; Quality</h3>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              <span class="rounded-full border border-berry-petal bg-berry-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-berry-deep">ROLE: RESEARCH</span>
+              <span class="rounded-full border border-plum-accent/25 bg-plum-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-plum-deep">ROLE: SLIDES</span>
+            </div>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Learned how datasets are sourced, validated and cleaned before analysis, emphasizing accuracy, completeness and consistency so data decisions are trustworthy.
             </p>
@@ -610,6 +696,10 @@
               <span>04 · INDUSTRY</span>
             </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Industry Talks &amp; Visit</h3>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              <span class="rounded-full border border-berry-petal bg-berry-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-berry-deep">ROLE: RESEARCH</span>
+              <span class="rounded-full border border-plum-accent/25 bg-plum-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-plum-deep">ROLE: SLIDES</span>
+            </div>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Linked classroom concepts on creative thinking, analytics engineering and real organizational workflows to practical expectations faced by data professionals in the industry.
             </p>
@@ -621,6 +711,10 @@
               <span>05 · GOVERNANCE &amp; ETHICS</span>
             </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Governance, Privacy &amp; Ethics</h3>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              <span class="rounded-full border border-berry-petal bg-berry-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-berry-deep">ROLE: RESEARCH</span>
+              <span class="rounded-full border border-plum-accent/25 bg-plum-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-plum-deep">ROLE: SLIDES</span>
+            </div>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Understood the importance of data security, privacy protection, governance rules and ethical responsibility when collecting, storing and using data.
             </p>
@@ -632,6 +726,10 @@
               <span>06 · DESIGN &amp; EMERGING</span>
             </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Design Thinking &amp; Emerging Trends</h3>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              <span class="rounded-full border border-berry-petal bg-berry-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-berry-deep">ROLE: RESEARCH</span>
+              <span class="rounded-full border border-plum-accent/25 bg-plum-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-plum-deep">ROLE: SLIDES</span>
+            </div>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Connected human-centered Design Thinking and Figma prototyping with modern cloud and data trends, focusing on solutions that are both technically sound and practical for users.
             </p>
@@ -1553,6 +1651,14 @@
 
     window.addEventListener('scroll', syncScrollState, { passive: true });
     syncScrollState();
+
+        const telemetryText = document.getElementById('telemetryText');
+    if (telemetryText && progressEl) {
+      const pctNum = Math.round(parseFloat(progressEl.style.width) || 0);
+      const activeId = (document.querySelector('.nav-link.nav-active')?.dataset.nav || 'profile').toUpperCase();
+      telemetryText.textContent = `SEC: ${activeId} · ${pctNum}%`;
+    }
+
 
     // Once-only scroll reveal
     document.documentElement.classList.add('reveal-ready');
