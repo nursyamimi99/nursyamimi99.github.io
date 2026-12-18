@@ -193,60 +193,21 @@
 
     .utm-anthem-out {
       animation: utmBannerOut 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
 
-    /* Background dot grid + soft blobs */
-      .portfolio-backdrop {
-        position: relative;
-        overflow-x: clip;
-        background-image: radial-gradient(rgba(91, 45, 79, 0.14) 1px, transparent 1px);
-        background-size: 22px 22px;
-      }
-      
-      .portfolio-blob {
-    position: absolute;
-        pointer-events: none;
-        border-radius: 9999px;
-        filter: blur(72px);
-        z-index: 0;
-      }
-      
-      .portfolio-blob--plum {
-        width: 340px;
-        height: 340px;
-        top: 4rem;
-        right: -7rem;
-        background: rgba(91, 45, 79, 0.14);
-      }
-      
-      .portfolio-blob--terracotta {
-        width: 300px;
-        height: 300px;
-        bottom: 8rem;
-        left: -6rem;
-        background: rgba(194, 92, 68, 0.13);
-      }
-      
-      /* Pemisah seksyen SVG */
-      .section-divider {
-        display: block;
-        width: 100%;
-        height: 36px;
-        color: rgba(194, 92, 68, 0.22);
-      }
+    /* Swiss / Data-Lab Editorial */
+    .lab-paper {
+      background-color: #fbf9f7;
+      background-image: linear-gradient(
+        to right,
+        rgba(91, 45, 79, 0.06) 1px,
+        transparent 1px
+      );
+      background-size: 240px 100%;
+    }
 
-      .lab-paper {
-        background-color: #fbf9f7;
-        background-image: linear-gradient(
-          to right,
-          rgba(91, 45, 79, 0.06) 1px,
-          transparent 1px
-        );
-        background-size: 240px 100%;
-      }
-      
-      .lab-accent-bar {
-        border-left: 4px solid #c25c44;
-      }
+    .lab-accent-bar {
+      border-left: 4px solid #c25c44;
     }
   </style>
 </head>
@@ -331,267 +292,262 @@
   </header>
 
   <main>
-    <div class="portfolio-blob portfolio-blob--plum" aria-hidden="true"></div>
-    <div class="portfolio-blob portfolio-blob--terracotta" aria-hidden="true"></div>
-
     <!-- ========================================================= -->
     <!-- PROFILE & PROFESSIONAL OVERVIEW                           -->
     <!-- ========================================================= -->
     <section id="profile" class="lab-paper reveal-item scroll-mt-24 border-b border-berry-petal/70 py-14 sm:py-16">
-  <div class="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-12 lg:items-end">
-    <!-- Kiri: Identiti, Fokus & Pautan -->
-    <div class="lg:col-span-8">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-berry-petal bg-berry-soft px-3.5 py-1 text-xs font-bold text-berry-deep">
-          <i data-lucide="user-round" class="h-3.5 w-3.5"></i>
-          <span>Computer Science (Data Engineering)</span>
-        </span>
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-plum-soft px-3.5 py-1 text-xs font-bold text-plum-deep">
-          <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
-          <span>SCST1133 · Data Engineering Ecosystem</span>
-        </span>
+      <div class="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-12 lg:items-end">
+        <!-- Kiri: Identiti, Fokus & Pautan -->
+        <div class="lg:col-span-8">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-berry-petal bg-berry-soft px-3.5 py-1 text-xs font-bold text-berry-deep">
+              <i data-lucide="user-round" class="h-3.5 w-3.5"></i>
+              <span>Computer Science (Data Engineering)</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-plum-soft px-3.5 py-1 text-xs font-bold text-plum-deep">
+              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+              <span>SCST1133 · Data Engineering Ecosystem</span>
+            </span>
+          </div>
+
+          <h1 class="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
+            <span class="title-highlight">NUR SYAMIMI BATRISYA BINTI SUPRIYAN</span>
+          </h1>
+
+          <p class="mt-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-berry-bright sm:text-sm">
+            ASPIRING DATA ANALYST · FACULTY OF COMPUTING, UTM
+          </p>
+
+          <p class="mt-4 max-w-2xl text-sm font-medium leading-relaxed text-ink-muted sm:text-base">
+            I am a Computer Science (Data Engineering) undergraduate building hands-on experience in C++, spreadsheets and GitHub while exploring how data turns into clear insights. I am focused on strengthening my data analysis and data engineering foundations through practical projects.
+          </p>
+
+          <!-- UTM Pill + Anthem + Links -->
+          <div class="relative mt-6 flex flex-wrap items-center gap-3">
+            <button
+              id="utmLogoBtn"
+              type="button"
+              class="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-berry-petal bg-white px-4 text-center shadow-sm transition-colors hover:border-berry-bright"
+              title="Universiti Teknologi Malaysia — Click for UTM Sanjungan Bangsa"
+            >
+              <img
+                src="images/UTM-LOGO.png"
+                alt="UTM Logo"
+                class="h-6 w-6 rounded-full object-contain"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
+              />
+              <span class="hidden font-mono text-xs font-semibold text-ink-subtle">[UTM]</span>
+              <span class="font-mono text-xs font-semibold leading-none text-ink">UTM</span>
+            </button>
+
+            <div
+              id="utmAnthemBanner"
+              role="status"
+              aria-live="polite"
+              class="hidden items-center gap-2 rounded-full border border-berry-deep bg-berry-soft px-4 py-2 text-xs font-extrabold tracking-wide text-berry-deep shadow-md"
+            >
+              <span>✦</span>
+              <span>Kerana Tuhan Untuk Manusia</span>
+            </div>
+
+            <a
+              href="https://github.com/nursyamimi99"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-11 min-w-[132px] items-center justify-center gap-2 rounded-xl border border-berry-petal bg-white px-4 font-mono text-xs font-bold text-berry-deep transition-colors hover:bg-berry-deep hover:text-white"
+            >
+              <svg class="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.02c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <span>GitHub ↗</span>
+            </a>
+
+            <a
+              href="https://linkedin.com/in/nur-syamimi-batrisya-supriyan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-11 min-w-[132px] items-center justify-center gap-2 rounded-xl border border-plum-accent/30 bg-plum-soft px-4 font-mono text-xs font-bold text-plum-deep transition-colors hover:bg-plum-deep hover:text-white"
+            >
+              <svg class="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6.94 8.5H3.56V19.5h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.02c0-2.67-1.43-4.38-3.82-4.38-1.69 0-2.55.92-2.99 1.61V8.5h-3.38c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.88-1.35 1.9-1.35 1.34 0 1.88 1.02 1.88 2.52V19.5h3.38v-6.48h.93Z"/>
+              </svg>
+              <span>LinkedIn ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kanan: Snapshot Spesifikasi + Foto -->
+        <div class="wow-card lab-accent-bar overflow-hidden rounded-2xl bg-white p-4 lg:col-span-4">
+          <div class="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl bg-berry-soft/60">
+            <img
+              src="images/COPY.jpg"
+              alt="Nur Syamimi profile photo"
+              class="h-full w-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden h-full w-full flex-col items-center justify-center p-4 text-center font-mono text-xs font-semibold text-berry-deep">
+              <i data-lucide="sparkles" class="mb-2 h-7 w-7"></i>
+              <span>MY PROFILE PHOTO</span>
+              <span class="mt-1 text-[11px] font-normal text-ink-muted">images/COPY.jpg</span>
+            </div>
+          </div>
+
+          <dl class="mt-4 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-3 border-b border-berry-petal/50 pb-1.5">
+              <dt class="text-ink-muted">Cohort</dt>
+              <dd class="font-mono font-semibold text-ink">Year 1 · 2026/2027</dd>
+            </div>
+            <div class="flex items-center justify-between gap-3 border-b border-berry-petal/50 pb-1.5">
+              <dt class="text-ink-muted">Focus</dt>
+              <dd class="font-semibold text-ink">Data Analytics &amp; ETL</dd>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <dt class="text-ink-muted">Tools</dt>
+              <dd class="font-mono font-semibold text-berry-deep">C++ · Sheets · Git</dd>
+            </div>
+          </dl>
+        </div>
       </div>
-
-      <h1 class="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
-        <span class="title-highlight">NUR SYAMIMI BATRISYA BINTI SUPRIYAN</span>
-      </h1>
-
-      <p class="mt-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-berry-bright sm:text-sm">
-        ASPIRING DATA ANALYST · FACULTY OF COMPUTING, UTM
-      </p>
-
-      <p class="mt-4 max-w-2xl text-sm font-medium leading-relaxed text-ink-muted sm:text-base">
-        I am a Computer Science (Data Engineering) undergraduate building hands-on experience in C++, spreadsheets and GitHub while exploring how data turns into clear insights. I am focused on strengthening my data analysis and data engineering foundations through practical projects.
-      </p>
-
-      <!-- UTM Pill + Anthem + Links -->
-      <div class="relative mt-6 flex flex-wrap items-center gap-3">
-        <button
-          id="utmLogoBtn"
-          type="button"
-          class="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-berry-petal bg-white px-4 text-center shadow-sm transition-colors hover:border-berry-bright"
-          title="Universiti Teknologi Malaysia — Click for UTM Sanjungan Bangsa"
-        >
-          <img
-            src="images/UTM-LOGO.png"
-            alt="UTM Logo"
-            class="h-6 w-6 rounded-full object-contain"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
-          />
-          <span class="hidden font-mono text-xs font-semibold text-ink-subtle">[UTM]</span>
-          <span class="font-mono text-xs font-semibold leading-none text-ink">UTM</span>
-        </button>
-
-        <div
-          id="utmAnthemBanner"
-          role="status"
-          aria-live="polite"
-          class="hidden items-center gap-2 rounded-full border border-berry-deep bg-berry-soft px-4 py-2 text-xs font-extrabold tracking-wide text-berry-deep shadow-md"
-        >
-          <span>✦</span>
-          <span>Kerana Tuhan Untuk Manusia</span>
-        </div>
-
-        <a
-          href="https://github.com/nursyamimi99"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex h-11 min-w-[132px] items-center justify-center gap-2 rounded-xl border border-berry-petal bg-white px-4 font-mono text-xs font-bold text-berry-deep transition-colors hover:bg-berry-deep hover:text-white"
-        >
-          <svg class="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.02c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
-          </svg>
-          <span>GitHub ↗</span>
-        </a>
-
-        <a
-          href="https://linkedin.com/in/nur-syamimi-batrisya-supriyan"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex h-11 min-w-[132px] items-center justify-center gap-2 rounded-xl border border-plum-accent/30 bg-plum-soft px-4 font-mono text-xs font-bold text-plum-deep transition-colors hover:bg-plum-deep hover:text-white"
-        >
-          <svg class="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6.94 8.5H3.56V19.5h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.02c0-2.67-1.43-4.38-3.82-4.38-1.69 0-2.55.92-2.99 1.61V8.5h-3.38c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.88-1.35 1.9-1.35 1.34 0 1.88 1.02 1.88 2.52V19.5h3.38v-6.48h.93Z"/>
-          </svg>
-          <span>LinkedIn ↗</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Kanan: Snapshot Spesifikasi + Foto -->
-    <div class="wow-card lab-accent-bar overflow-hidden rounded-2xl bg-white p-4 lg:col-span-4">
-      <div class="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl bg-berry-soft/60">
-        <img
-          src="images/COPY.jpg"
-          alt="Nur Syamimi profile photo"
-          class="h-full w-full object-cover"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-        />
-        <div class="hidden h-full w-full flex-col items-center justify-center p-4 text-center font-mono text-xs font-semibold text-berry-deep">
-          <i data-lucide="sparkles" class="mb-2 h-7 w-7"></i>
-          <span>MY PROFILE PHOTO</span>
-          <span class="mt-1 text-[11px] font-normal text-ink-muted">images/COPY.jpg</span>
-        </div>
-      </div>
-
-      <dl class="mt-4 space-y-2 text-xs">
-        <div class="flex items-center justify-between gap-3 border-b border-berry-petal/50 pb-1.5">
-          <dt class="text-ink-muted">Cohort</dt>
-          <dd class="font-mono font-semibold text-ink">Year 1 · 2026/2027</dd>
-        </div>
-        <div class="flex items-center justify-between gap-3 border-b border-berry-petal/50 pb-1.5">
-          <dt class="text-ink-muted">Focus</dt>
-          <dd class="font-semibold text-ink">Data Analytics &amp; ETL</dd>
-        </div>
-        <div class="flex items-center justify-between gap-3">
-          <dt class="text-ink-muted">Tools</dt>
-          <dd class="font-mono font-semibold text-berry-deep">C++ · Sheets · Git</dd>
-        </div>
-      </dl>
-    </div>
-  </div>
-</section>
 
       <!-- Core Info Cards: Education Flow (SPM -> Matrikulasi -> Degree) & Skills -->
-      <div class="mt-10 grid grid-cols-1 gap-6">
-        <!-- Card 1: Education Flow -->
-        <div
-          id="eduCard"
-          role="button"
-          tabindex="0"
-          aria-label="Open Education Details"
-          class="wow-card cursor-pointer rounded-3xl p-6 sm:p-7"
-        >
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-berry-soft px-3.5 py-1 font-mono text-xs font-semibold text-berry-deep">
-              <i data-lucide="graduation-cap" class="h-3.5 w-3.5"></i>
-              <span>Education</span>
-            </span>
-            <span class="font-mono text-xs font-semibold text-berry-deep">
-              Click for details &amp; photos →
-            </span>
+      <div class="mx-auto mt-10 max-w-6xl px-6">
+        <div class="grid grid-cols-1 gap-6">
+          <!-- Card 1: Education Flow -->
+          <div
+            id="eduCard"
+            role="button"
+            tabindex="0"
+            aria-label="Open Education Details"
+            class="wow-card cursor-pointer rounded-3xl p-6 sm:p-7"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-berry-soft px-3.5 py-1 font-mono text-xs font-semibold text-berry-deep">
+                <i data-lucide="graduation-cap" class="h-3.5 w-3.5"></i>
+                <span>Education</span>
+              </span>
+              <span class="font-mono text-xs font-semibold text-berry-deep">
+                Click for details &amp; photos →
+              </span>
+            </div>
+
+            <div class="mt-5 flex flex-col items-stretch gap-3 md:flex-row md:items-center md:gap-2">
+              <!-- Step 1: SPM -->
+              <div class="flex flex-1 items-start gap-3.5 rounded-2xl border border-berry-petal bg-white p-3.5">
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-berry-petal bg-berry-soft/40">
+                  <img
+                    src="images/photo_2026-12-13_23-47-54.jpg"
+                    alt="SMK Pengkalan Permatang"
+                    class="h-full w-full object-cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <span class="hidden font-mono text-xs font-bold text-berry-deep">SPM</span>
+                </div>
+                <div>
+                  <span class="inline-block rounded-full bg-berry-soft px-2 py-0.5 font-mono text-[10px] font-bold text-berry-deep">
+                    2024
+                  </span>
+                  <p class="mt-1 font-display text-sm font-bold leading-snug text-ink">
+                    Sijil Pelajaran Malaysia (SPM)
+                  </p>
+                  <p class="mt-0.5 font-sans text-xs font-medium text-ink-muted">
+                    SMK Pengkalan Permatang (SMEPP), Kuala Selangor
+                  </p>
+                </div>
+              </div>
+
+              <!-- Connector 1 -->
+              <div class="flex items-center justify-center px-1 text-xs font-bold text-berry-deep">
+                <span class="md:hidden">✦ ↓ ✦</span>
+                <span class="hidden md:inline">✦ → ✦</span>
+              </div>
+
+              <!-- Step 2: Matrikulasi -->
+              <div class="flex flex-1 items-start gap-3.5 rounded-2xl border border-berry-petal bg-white p-3.5">
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-berry-petal bg-plum-soft/50">
+                  <img
+                    src="images/photo_2026-12-13_23-06-56.jpg"
+                    alt="Kolej Matrikulasi Pahang"
+                    class="h-full w-full object-cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <span class="hidden font-mono text-xs font-bold text-plum-deep">KMPh</span>
+                </div>
+                <div>
+                  <span class="inline-block rounded-full bg-plum-soft px-2 py-0.5 font-mono text-[10px] font-bold text-plum-deep">
+                    2025 - 2026
+                  </span>
+                  <p class="mt-1 font-display text-sm font-bold leading-snug text-ink">
+                    Matriculation Programme (Physical Science)
+                  </p>
+                  <p class="mt-0.5 font-sans text-xs font-medium text-ink-muted">
+                    Kolej Matrikulasi Pahang (KMPh), Gambang
+                  </p>
+                </div>
+              </div>
+
+              <!-- Connector 2 -->
+              <div class="flex items-center justify-center px-1 text-xs font-bold text-berry-bright">
+                <span class="md:hidden">✦ ↓ ✦</span>
+                <span class="hidden md:inline">✦ → ✦</span>
+              </div>
+
+              <!-- Step 3: Degree -->
+              <div class="flex flex-1 items-start gap-3.5 rounded-2xl border-2 border-berry-deep bg-berry-soft/30 p-3.5">
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-berry-petal bg-white">
+                  <img
+                    src="images/photo_2026-12-14_08-51-12.jpg"
+                    alt="UTM Johor Bahru"
+                    class="h-full w-full object-cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <span class="hidden font-mono text-xs font-bold text-berry-deep">UTM</span>
+                </div>
+                <div>
+                  <span class="inline-block rounded-full bg-berry-deep px-2 py-0.5 font-mono text-[10px] font-bold text-white">
+                    2026 - PRESENT
+                  </span>
+                  <p class="mt-1 font-display text-sm font-bold leading-snug text-ink">
+                    Bachelor of Computer Science (Data Engineering)
+                  </p>
+                  <p class="mt-0.5 font-sans text-xs font-semibold text-ink-muted">
+                    Universiti Teknologi Malaysia (UTM), Johor Bahru
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="mt-5 flex flex-col items-stretch gap-3 md:flex-row md:items-center md:gap-2">
-            <!-- Step 1: SPM -->
-            <div class="flex flex-1 items-start gap-3.5 rounded-2xl border border-berry-petal bg-white p-3.5">
-              <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-berry-petal bg-berry-soft/40">
-                <img
-                  src="images/photo_2026-12-13_23-47-54.jpg"
-                  alt="SMK Pengkalan Permatang"
-                  class="h-full w-full object-cover"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="hidden font-mono text-xs font-bold text-berry-deep">SPM</span>
-              </div>
+          <!-- Card 2: Skills -->
+          <div class="wow-card rounded-3xl p-6 sm:p-7">
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-plum-soft px-3.5 py-1 font-mono text-xs font-semibold text-plum-deep">
+              <i data-lucide="wrench" class="h-3.5 w-3.5"></i>
+              <span>Skills</span>
+            </span>
+            <p class="mt-4 font-display text-base font-bold text-ink">SKILLS</p>
+            <div class="mt-4 space-y-4">
               <div>
-                <span class="inline-block rounded-full bg-berry-soft px-2 py-0.5 font-mono text-[10px] font-bold text-berry-deep">
-                  2024
-                </span>
-                <p class="mt-1 font-display text-sm font-bold leading-snug text-ink">
-                  Sijil Pelajaran Malaysia (SPM)
-                </p>
-                <p class="mt-0.5 font-sans text-xs font-medium text-ink-muted">
-                  SMK Pengkalan Permatang (SMEPP), Kuala Selangor
-                </p>
+                <p class="mb-2 font-mono text-xs uppercase tracking-wider text-stone-500">Programming &amp; Tools</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="rounded-full border border-purple-200/70 bg-purple-50 px-3 py-1 font-mono text-xs text-purple-700">C++</span>
+                  <span class="rounded-full border border-purple-200/70 bg-purple-50 px-3 py-1 font-mono text-xs text-purple-700">Git &amp; GitHub</span>
+                  <span class="rounded-full border border-purple-200/70 bg-purple-50 px-3 py-1 font-mono text-xs text-purple-700">VS Code</span>
+                </div>
               </div>
-            </div>
 
-            <!-- Connector 1 -->
-            <div class="flex items-center justify-center px-1 text-xs font-bold text-berry-deep">
-              <span class="md:hidden">✦ ↓ ✦</span>
-              <span class="hidden md:inline">✦ → ✦</span>
-            </div>
-
-            <!-- Step 2: Matrikulasi -->
-            <div class="flex flex-1 items-start gap-3.5 rounded-2xl border border-berry-petal bg-white p-3.5">
-              <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-berry-petal bg-plum-soft/50">
-                <img
-                  src="images/photo_2026-12-13_23-06-56.jpg"
-                  alt="Kolej Matrikulasi Pahang"
-                  class="h-full w-full object-cover"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="hidden font-mono text-xs font-bold text-plum-deep">KMPh</span>
-              </div>
               <div>
-                <span class="inline-block rounded-full bg-plum-soft px-2 py-0.5 font-mono text-[10px] font-bold text-plum-deep">
-                  2025 - 2026
-                </span>
-                <p class="mt-1 font-display text-sm font-bold leading-snug text-ink">
-                  Matriculation Programme (Physical Science)
-                </p>
-                <p class="mt-0.5 font-sans text-xs font-medium text-ink-muted">
-                  Kolej Matrikulasi Pahang (KMPh), Gambang
-                </p>
-              </div>
-            </div>
-
-            <!-- Connector 2 -->
-            <div class="flex items-center justify-center px-1 text-xs font-bold text-berry-bright">
-              <span class="md:hidden">✦ ↓ ✦</span>
-              <span class="hidden md:inline">✦ → ✦</span>
-            </div>
-
-            <!-- Step 3: Degree (Kekal border tebal) -->
-            <div class="flex flex-1 items-start gap-3.5 rounded-2xl border-2 border-berry-deep bg-berry-soft/30 p-3.5">
-              <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-berry-petal bg-white">
-                <img
-                  src="images/photo_2026-12-14_08-51-12.jpg"
-                  alt="UTM Johor Bahru"
-                  class="h-full w-full object-cover"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="hidden font-mono text-xs font-bold text-berry-deep">UTM</span>
-              </div>
-              <div>
-                <span class="inline-block rounded-full bg-berry-deep px-2 py-0.5 font-mono text-[10px] font-bold text-white">
-                  2026 - PRESENT
-                </span>
-                <p class="mt-1 font-display text-sm font-bold leading-snug text-ink">
-                  Bachelor of Computer Science (Data Engineering)
-                </p>
-                <p class="mt-0.5 font-sans text-xs font-semibold text-ink-muted">
-                  Universiti Teknologi Malaysia (UTM), Johor Bahru
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 2: Skills -->
-        <div class="wow-card rounded-3xl p-6 sm:p-7">
-          <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-plum-soft px-3.5 py-1 font-mono text-xs font-semibold text-plum-deep">
-            <i data-lucide="wrench" class="h-3.5 w-3.5"></i>
-            <span>Skills</span>
-          </span>
-          <p class="mt-4 font-display text-base font-bold text-ink">SKILLS</p>
-          <!-- SKILLS BADGES (Ikut Tema Pastel & JetBrains Mono) -->
-          <div class="space-y-4 mt-4">
-            <div>
-              <p class="font-mono text-xs uppercase tracking-wider text-stone-500 mb-2">Programming & Tools</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="font-mono text-xs px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200/70">C++</span>
-                <span class="font-mono text-xs px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200/70">Git & GitHub</span>
-                <span class="font-mono text-xs px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200/70">VS Code</span>
-              </div>
-            </div>
-            
-            <div>
-              <p class="font-mono text-xs uppercase tracking-wider text-stone-500 mb-2">Data & Design</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="font-mono text-xs px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">Microsoft Excel</span>
-                <span class="font-mono text-xs px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">Google Sheets</span>
-                <span class="font-mono text-xs px-3 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200/70">Figma</span>
-                <span class="font-mono text-xs px-3 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200/70">Canva</span>
+                <p class="mb-2 font-mono text-xs uppercase tracking-wider text-stone-500">Data &amp; Design</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="rounded-full border border-emerald-200/70 bg-emerald-50 px-3 py-1 font-mono text-xs text-emerald-700">Microsoft Excel</span>
+                  <span class="rounded-full border border-emerald-200/70 bg-emerald-50 px-3 py-1 font-mono text-xs text-emerald-700">Google Sheets</span>
+                  <span class="rounded-full border border-sky-200/70 bg-sky-50 px-3 py-1 font-mono text-xs text-sky-700">Figma</span>
+                  <span class="rounded-full border border-sky-200/70 bg-sky-50 px-3 py-1 font-mono text-xs text-sky-700">Canva</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
-  <section id="reflection" ...> <!-- mula seksyen Reflection -->
-
 
     <!-- ========================================================= -->
     <!-- LEARNING JOURNEY                                          -->
@@ -680,9 +636,6 @@
         </div>
       </div>
     </section>
-      
-  <section id="reflection" ...> <!-- mula seksyen Reflection -->
-
 
     <!-- ========================================================= -->
     <!-- SELECTED WORK AND EVIDENCE (ALL ASSESSMENT ITEMS)           -->
@@ -716,7 +669,7 @@
 
         <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           <!-- 1. Project: Design Thinking & Figma -->
-          <article role="button" tabindex="0" data-artifact-id="figma_proj" data-cat="project" class="wow-card art-item cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
+          <article role="button" tabindex="0" data-artifact-id="figma_proj" data-cat="project" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl">
             <div>
               <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-berry-soft/60">
                 <img src="images/figma-screenshot.webp" alt="Design Thinking and Figma Project" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
@@ -731,21 +684,24 @@
                   <span class="font-mono text-[11px] font-semibold text-ink-subtle">PDF · FIGMA · VIDEO</span>
                 </div>
                 <h3 class="mt-3 font-display text-xl font-bold text-ink">Design Thinking &amp; Figma Project</h3>
-                <p class="text-sm text-stone-600 leading-relaxed mb-3"> Audited and cleaned raw dataset entries by applying validation rules to fix missing values and formatting inconsistencies.
+                <p class="mt-2 mb-3 text-sm leading-relaxed text-stone-600">
+                  Translated user pain points into structured flows, wireframes, and interactive Figma prototypes for stakeholder review.
                 </p>
-                <div class="flex flex-wrap gap-1.5 mb-4">
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200/60">Google Sheets</span>
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200/60">Excel</span>
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200/60">Data Validation</span>
+                <div class="mb-4 flex flex-wrap gap-1.5">
+                  <span class="rounded-md border border-stone-200/60 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-600">Figma</span>
+                  <span class="rounded-md border border-stone-200/60 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-600">Design Thinking</span>
+                  <span class="rounded-md border border-stone-200/60 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-600">Prototyping</span>
                 </div>
-                <div class="flex items-center justify-between pt-3 border-t border-stone-100">
-                  <span class="font-mono text-xs text-stone-400">CLO / DATA</span>
-                  <span class="text-sm font-medium text-stone-900">Open PDF & Media →</span>
-                </div>
+              </div>
+            </div>
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-berry-petal/70 py-3.5 font-mono text-xs font-semibold">
+              <span class="text-ink-subtle">[CLO / DESIGN]</span>
+              <span class="text-berry-deep">Open PDF &amp; Media →</span>
+            </div>
           </article>
 
           <!-- 2. Industry Talks -->
-          <article role="button" tabindex="0" data-artifact-id="industry_talks" data-cat="talks" class="wow-card art-item cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
+          <article role="button" tabindex="0" data-artifact-id="industry_talks" data-cat="talks" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl">
             <div>
               <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-plum-soft/60">
                 <img src="images/industry-talk.webp" alt="Industry Talks" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
@@ -763,10 +719,10 @@
                 <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
                   Click to open Industry Talk 1, Industry Talk 2, and Industry Talk 3 with each talk's poster and report in PDF format.
                 </p>
-                <div class="flex flex-wrap gap-1.5 mb-4">
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200/60">Industry Insights</span>
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200/60">Analytics</span>
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200/60">Technical Report</span>
+                <div class="mb-4 mt-3 flex flex-wrap gap-1.5">
+                  <span class="rounded-md border border-stone-200/60 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-600">Industry Insights</span>
+                  <span class="rounded-md border border-stone-200/60 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-600">Analytics</span>
+                  <span class="rounded-md border border-stone-200/60 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-600">Technical Report</span>
                 </div>
               </div>
             </div>
@@ -777,7 +733,7 @@
           </article>
 
           <!-- 3. Assignment 2: Industry Visit -->
-          <article role="button" tabindex="0" data-artifact-id="industry_visit" data-cat="visit" class="wow-card art-item cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
+          <article role="button" tabindex="0" data-artifact-id="industry_visit" data-cat="visit" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl">
             <div>
               <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-peach-soft/60">
                 <img src="images/industry-visit.webp" alt="Industry Visit News and Photos" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
@@ -795,10 +751,10 @@
                 <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
                   [Approved visit photographs, news report, observations, and professional insights.]
                 </p>
-                <div class="flex flex-wrap gap-1.5 mb-4">
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200/60">Field Observation</span>
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200/60">Enterprise Workflow</span>
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200/60">Documentation</span>
+                <div class="mb-4 mt-3 flex flex-wrap gap-1.5">
+                  <span class="rounded-md border border-stone-200/60 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-600">Field Observation</span>
+                  <span class="rounded-md border border-stone-200/60 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-600">Enterprise Workflow</span>
+                  <span class="rounded-md border border-stone-200/60 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-600">Documentation</span>
                 </div>
               </div>
             </div>
@@ -809,7 +765,7 @@
           </article>
 
           <!-- 4. Video: Data Engineering Lifecycle -->
-          <article role="button" tabindex="0" data-artifact-id="lifecycle_video" data-cat="lifecycle" class="wow-card art-item cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
+          <article role="button" tabindex="0" data-artifact-id="lifecycle_video" data-cat="lifecycle" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl">
             <div>
               <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-mint-soft/60">
                 <img src="images/Screenshot 2026-12-14 080615.png" alt="Data Engineering Lifecycle Video" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
@@ -827,10 +783,10 @@
                 <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
                   Explained how data moves across ingestion, storage, transformation and serving using a case study and presentation slides to show how raw data becomes actionable insight.
                 </p>
-                <div class="flex flex-wrap gap-1.5 mb-4">
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200/60">Shopee Case Study</span>
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200/60">Data Pipeline</span>
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200/60">Canva</span>
+                <div class="mb-4 mt-3 flex flex-wrap gap-1.5">
+                  <span class="rounded-md border border-stone-200/60 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-600">Shopee Case Study</span>
+                  <span class="rounded-md border border-stone-200/60 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-600">Data Pipeline</span>
+                  <span class="rounded-md border border-stone-200/60 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-600">Canva</span>
                 </div>
               </div>
             </div>
@@ -841,7 +797,7 @@
           </article>
 
           <!-- 5. Data Acquisition Work -->
-          <article role="button" tabindex="0" data-artifact-id="data_acq" data-cat="data" class="wow-card art-item cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
+          <article role="button" tabindex="0" data-artifact-id="data_acq" data-cat="data" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl">
             <div>
               <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-sky-soft/60">
                 <img src="images/data-acquisition.webp" alt="Data Acquisition Work" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
@@ -859,10 +815,10 @@
                 <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
                   Practiced sourcing datasets, checking for missing or inconsistent entries, applying validation rules and evaluating overall data quality.
                 </p>
-                <div class="flex flex-wrap gap-1.5 mb-4">
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200/60">Google Sheets</span>
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200/60">Excel</span>
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200/60">Data Validation</span>
+                <div class="mb-4 mt-3 flex flex-wrap gap-1.5">
+                  <span class="rounded-md border border-stone-200/60 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-600">Google Sheets</span>
+                  <span class="rounded-md border border-stone-200/60 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-600">Excel</span>
+                  <span class="rounded-md border border-stone-200/60 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-600">Data Validation</span>
                 </div>
               </div>
             </div>
@@ -873,7 +829,7 @@
           </article>
 
           <!-- 6. Other Selected Coursework -->
-          <article role="button" tabindex="0" data-artifact-id="other_work" data-cat="data" class="wow-card art-item cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl">
+          <article role="button" tabindex="0" data-artifact-id="other_work" data-cat="data" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl">
             <div>
               <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-berry-soft/60">
                 <img src="images/coursework-evidence.webp" alt="Selected Coursework Evidence" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
@@ -891,10 +847,10 @@
                 <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
                   Showcases supporting coursework exercises, reflections and analytical case study work completed throughout SCST1133.
                 </p>
-                <div class="flex flex-wrap gap-1.5 mb-4">
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200/60">C++</span>
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200/60">Problem Solving</span>
-                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-600 border border-stone-200/60">Case Study</span>
+                <div class="mb-4 mt-3 flex flex-wrap gap-1.5">
+                  <span class="rounded-md border border-stone-200/60 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-600">C++</span>
+                  <span class="rounded-md border border-stone-200/60 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-600">Problem Solving</span>
+                  <span class="rounded-md border border-stone-200/60 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-600">Case Study</span>
                 </div>
               </div>
             </div>
@@ -906,9 +862,6 @@
         </div>
       </div>
     </section>
-              
-  <section id="reflection" ...> <!-- mula seksyen Reflection -->
-
 
     <!-- ========================================================= -->
     <!-- REFLECTION ON ARTIFACTS                                   -->
@@ -1000,9 +953,6 @@
       </div>
     </section>
 
-  <section id="reflection" ...> <!-- mula seksyen Reflection -->
-
-
     <!-- ========================================================= -->
     <!-- COURSE LEARNING SUMMARY                                   -->
     <!-- ========================================================= -->
@@ -1054,9 +1004,6 @@
         </div>
       </div>
     </section>
-    
-  <section id="reflection" ...> <!-- mula seksyen Reflection -->
-
 
     <!-- ========================================================= -->
     <!-- SOURCES & ACKNOWLEDGEMENTS                                -->
@@ -1082,9 +1029,6 @@
         </div>
       </div>
     </section>
-
-  <section id="reflection" ...> <!-- mula seksyen Reflection -->
-
   </main>
 
   <!-- Footer -->
@@ -1129,7 +1073,7 @@
           </div>
         </div>
 
-        <!-- Degree (Kekal border tebal) -->
+        <!-- Degree -->
         <div class="flex flex-col gap-4 rounded-2xl border-2 border-berry-deep bg-berry-soft/35 p-4 sm:flex-row sm:items-center">
           <button type="button" data-img-src="images/photo_2026-12-14_08-51-12.jpg" data-img-title="UTM Johor Bahru" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-berry-petal bg-white sm:w-40">
             <img src="images/photo_2026-12-14_08-51-12.jpg" alt="UTM Johor Bahru" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
