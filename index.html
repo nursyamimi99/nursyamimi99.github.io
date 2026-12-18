@@ -193,6 +193,47 @@
 
     .utm-anthem-out {
       animation: utmBannerOut 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+    /* Background dot grid + soft blobs */
+      .portfolio-backdrop {
+        position: relative;
+        overflow-x: clip;
+        background-image: radial-gradient(rgba(91, 45, 79, 0.14) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      
+      .portfolio-blob {
+    position: absolute;
+        pointer-events: none;
+        border-radius: 9999px;
+        filter: blur(72px);
+        z-index: 0;
+      }
+      
+      .portfolio-blob--plum {
+        width: 340px;
+        height: 340px;
+        top: 4rem;
+        right: -7rem;
+        background: rgba(91, 45, 79, 0.14);
+      }
+      
+      .portfolio-blob--terracotta {
+        width: 300px;
+        height: 300px;
+        bottom: 8rem;
+        left: -6rem;
+        background: rgba(194, 92, 68, 0.13);
+      }
+      
+      /* Pemisah seksyen SVG */
+      .section-divider {
+        display: block;
+        width: 100%;
+        height: 36px;
+        color: rgba(194, 92, 68, 0.22);
+      }
+
     }
   </style>
 </head>
@@ -277,6 +318,9 @@
   </header>
 
   <main>
+    <div class="portfolio-blob portfolio-blob--plum" aria-hidden="true"></div>
+    <div class="portfolio-blob portfolio-blob--terracotta" aria-hidden="true"></div>
+
     <!-- ========================================================= -->
     <!-- PROFILE & PROFESSIONAL OVERVIEW                           -->
     <!-- ========================================================= -->
@@ -522,6 +566,19 @@
         </div>
       </div>
     </section>
+      <div class="relative z-10 mx-auto max-w-6xl px-6" aria-hidden="true">
+    <svg class="section-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="none">
+      <path
+        d="M0 22 C240 4, 420 38, 660 20 C880 4, 1040 34, 1200 18"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+    </svg>
+  </div>
+
+  <section id="reflection" ...> <!-- mula seksyen Reflection -->
+
 
     <!-- ========================================================= -->
     <!-- LEARNING JOURNEY                                          -->
@@ -610,6 +667,19 @@
         </div>
       </div>
     </section>
+      <div class="relative z-10 mx-auto max-w-6xl px-6" aria-hidden="true">
+    <svg class="section-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="none">
+      <path
+        d="M0 22 C240 4, 420 38, 660 20 C880 4, 1040 34, 1200 18"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+    </svg>
+  </div>
+
+  <section id="reflection" ...> <!-- mula seksyen Reflection -->
+
 
     <!-- ========================================================= -->
     <!-- SELECTED WORK AND EVIDENCE (ALL ASSESSMENT ITEMS)           -->
@@ -833,6 +903,19 @@
         </div>
       </div>
     </section>
+              <div class="relative z-10 mx-auto max-w-6xl px-6" aria-hidden="true">
+    <svg class="section-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="none">
+      <path
+        d="M0 22 C240 4, 420 38, 660 20 C880 4, 1040 34, 1200 18"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+    </svg>
+  </div>
+
+  <section id="reflection" ...> <!-- mula seksyen Reflection -->
+
 
     <!-- ========================================================= -->
     <!-- REFLECTION ON ARTIFACTS                                   -->
@@ -923,6 +1006,19 @@
         </div>
       </div>
     </section>
+      <div class="relative z-10 mx-auto max-w-6xl px-6" aria-hidden="true">
+    <svg class="section-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="none">
+      <path
+        d="M0 22 C240 4, 420 38, 660 20 C880 4, 1040 34, 1200 18"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+    </svg>
+  </div>
+
+  <section id="reflection" ...> <!-- mula seksyen Reflection -->
+
 
     <!-- ========================================================= -->
     <!-- COURSE LEARNING SUMMARY                                   -->
@@ -975,6 +1071,19 @@
         </div>
       </div>
     </section>
+      <div class="relative z-10 mx-auto max-w-6xl px-6" aria-hidden="true">
+    <svg class="section-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="none">
+      <path
+        d="M0 22 C240 4, 420 38, 660 20 C880 4, 1040 34, 1200 18"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+    </svg>
+  </div>
+
+  <section id="reflection" ...> <!-- mula seksyen Reflection -->
+
 
     <!-- ========================================================= -->
     <!-- SOURCES & ACKNOWLEDGEMENTS                                -->
@@ -1000,6 +1109,19 @@
         </div>
       </div>
     </section>
+      <div class="relative z-10 mx-auto max-w-6xl px-6" aria-hidden="true">
+    <svg class="section-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="none">
+      <path
+        d="M0 22 C240 4, 420 38, 660 20 C880 4, 1040 34, 1200 18"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+    </svg>
+  </div>
+
+  <section id="reflection" ...> <!-- mula seksyen Reflection -->
+
   </main>
 
   <!-- Footer -->
