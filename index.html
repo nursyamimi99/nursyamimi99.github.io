@@ -189,6 +189,66 @@
       transform: rotate(-28deg);
     }
 
+    /* Slow Orbiting Outer Ribbons around Profile Card */
+    .profile-ribbon-wrap {
+      position: relative;
+      overflow: visible;
+    }
+
+    @keyframes orbitRibbonLoop {
+      0% {
+        offset-distance: 0%;
+      }
+      100% {
+        offset-distance: 100%;
+      }
+    }
+
+    .profile-ribbon-orbit {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      offset-path: inset(-26px -28px -26px -28px round 84px);
+      offset-rotate: auto;
+      animation: orbitRibbonLoop 32s linear infinite;
+      will-change: offset-distance;
+    }
+
+    .profile-ribbon-orbit--a {
+      width: 118px;
+      height: 56px;
+      z-index: 15;
+      filter: drop-shadow(0 10px 16px rgba(112, 26, 117, 0.25));
+      animation-delay: 0s;
+    }
+
+    .profile-ribbon-orbit--b {
+      width: 104px;
+      height: 50px;
+      z-index: -1;
+      animation-duration: 38s;
+      animation-delay: -19s;
+      filter: drop-shadow(0 10px 16px rgba(15, 118, 110, 0.22));
+    }
+
+    @keyframes orbitRibbonWave {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-1.5px) scaleY(1.04); }
+    }
+
+    .profile-ribbon-orbit svg {
+      width: 100%;
+      height: 100%;
+      animation: orbitRibbonWave 5.5s ease-in-out infinite;
+    }
+
+    @supports not (offset-path: inset(0px)) {
+      .profile-ribbon-orbit {
+        display: none;
+      }
+    }
+
     .title-highlight {
       background-image: linear-gradient(110deg, rgba(234, 88, 12, 0.25) 0%, rgba(162, 28, 175, 0.22) 55%, rgba(45, 212, 191, 0.35) 100%);
       background-repeat: no-repeat;
@@ -395,7 +455,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .blob, .wow-card, .wow-btn, .wow-pop, .reveal-item, #orbitalTop,
-      .bg-ribbon, .bg-bubble {
+      .bg-ribbon, .bg-bubble, .profile-ribbon-orbit, .profile-ribbon-orbit svg {
         animation: none !important;
         transition: none !important;
       }
@@ -633,36 +693,65 @@
           </div>
         </div>
 
-        <!-- Arch Profile Snapshot -->
-        <div class="wow-card arch-frame lab-accent-bar overflow-hidden bg-white p-4 lg:col-span-4">
-          <div class="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-t-[5.5rem] rounded-b-2xl bg-berry-soft/70">
-            <img
-              src="images/COPY.jpg"
-              alt="Nur Syamimi profile photo"
-              class="h-full w-full object-cover"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <div class="hidden h-full w-full flex-col items-center justify-center p-4 text-center font-mono text-xs font-semibold text-berry-deep">
-              <i data-lucide="sparkles" class="mb-2 h-7 w-7"></i>
-              <span>MY PROFILE PHOTO</span>
-              <span class="mt-1 text-[11px] font-normal text-ink-muted">images/COPY.jpg</span>
-            </div>
+        <!-- Arch Profile Snapshot + Slow Orbiting Outer Ribbons -->
+        <div class="profile-ribbon-wrap lg:col-span-4">
+          <div class="profile-ribbon-orbit profile-ribbon-orbit--a" aria-hidden="true">
+            <svg viewBox="0 0 180 86">
+              <defs>
+                <linearGradient id="orbRibA" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#A21CAF" />
+                  <stop offset="55%" stop-color="#EA580C" />
+                  <stop offset="100%" stop-color="#FB923C" />
+                </linearGradient>
+              </defs>
+              <path d="M8,52 C46,16 96,68 146,24 L172,38 L152,54 L172,68 L142,64 C96,86 52,38 14,72 Z" fill="url(#orbRibA)" />
+              <path d="M22,52 C58,26 98,64 142,36" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 5" />
+            </svg>
           </div>
 
-          <dl class="mt-4 space-y-2 px-2 pb-1 text-xs">
-            <div class="flex items-center justify-between gap-3 border-b border-berry-petal/60 pb-1.5">
-              <dt class="text-ink-muted">Cohort</dt>
-              <dd class="font-mono font-semibold text-ink">Year 1 · 2026/2027</dd>
+          <div class="profile-ribbon-orbit profile-ribbon-orbit--b" aria-hidden="true">
+            <svg viewBox="0 0 180 86">
+              <defs>
+                <linearGradient id="orbRibB" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#0D9488" />
+                  <stop offset="60%" stop-color="#2DD4BF" />
+                  <stop offset="100%" stop-color="#4C1D95" />
+                </linearGradient>
+              </defs>
+              <path d="M8,52 C46,16 96,68 146,24 L172,38 L152,54 L172,68 L142,64 C96,86 52,38 14,72 Z" fill="url(#orbRibB)" />
+            </svg>
+          </div>
+
+          <div class="wow-card arch-frame lab-accent-bar overflow-hidden bg-white p-4">
+            <div class="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-t-[5.5rem] rounded-b-2xl bg-berry-soft/70">
+              <img
+                src="images/COPY.jpg"
+                alt="Nur Syamimi profile photo"
+                class="h-full w-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden h-full w-full flex-col items-center justify-center p-4 text-center font-mono text-xs font-semibold text-berry-deep">
+                <i data-lucide="sparkles" class="mb-2 h-7 w-7"></i>
+                <span>MY PROFILE PHOTO</span>
+                <span class="mt-1 text-[11px] font-normal text-ink-muted">images/COPY.jpg</span>
+              </div>
             </div>
-            <div class="flex items-center justify-between gap-3 border-b border-berry-petal/60 pb-1.5">
-              <dt class="text-ink-muted">Focus</dt>
-              <dd class="font-semibold text-ink">Data Analytics &amp; ETL</dd>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <dt class="text-ink-muted">Tools</dt>
-              <dd class="font-mono font-semibold text-berry-deep">C++ · Sheets · Git</dd>
-            </div>
-          </dl>
+
+            <dl class="mt-4 space-y-2 px-2 pb-1 text-xs">
+              <div class="flex items-center justify-between gap-3 border-b border-berry-petal/60 pb-1.5">
+                <dt class="text-ink-muted">Cohort</dt>
+                <dd class="font-mono font-semibold text-ink">Year 1 · 2026/2027</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3 border-b border-berry-petal/60 pb-1.5">
+                <dt class="text-ink-muted">Focus</dt>
+                <dd class="font-semibold text-ink">Data Analytics &amp; ETL</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-ink-muted">Tools</dt>
+                <dd class="font-mono font-semibold text-berry-deep">C++ · Sheets · Git</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </div>
 
