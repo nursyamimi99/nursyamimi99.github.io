@@ -81,13 +81,16 @@
     }
 
     .wow-card {
+      position: relative;
+      overflow: hidden;
       background: rgba(255, 255, 255, 0.96);
       border: 1.5px solid #DEC3E3;
       box-shadow: 0 12px 28px -12px rgba(91, 33, 99, 0.12), 0 2px 6px rgba(30, 22, 34, 0.04);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
                   background-color 0.24s ease,
                   border-color 0.24s ease,
-                  box-shadow 0.24s ease;
+                  box-shadow 0.25s ease;
     }
 
     .wow-card:hover {
@@ -100,6 +103,25 @@
     .wow-card:active {
       transform: translateY(-2px) scale(0.99);
       border-color: #5B2163;
+    }
+
+    .wow-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-120%) skewX(-18deg);
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.45),
+        transparent
+      );
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .wow-card:hover::after {
+      transform: translateX(140%) skewX(-18deg);
     }
 
     .wow-btn {
@@ -145,19 +167,6 @@
       transform: translateY(0);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .reveal-ready .reveal-item:not(.is-visible) {
-        opacity: 1;
-        transform: none;
-      }
-      .wow-card,
-      .wow-btn,
-      .wow-pop,
-      .reveal-item {
-        transition: none !important;
-      }
-    }
-
     .nav-active {
       background-color: #F6EAF8;
       color: #5B2163;
@@ -200,19 +209,16 @@
       background-color: transparent;
       background-image: none;
     }
-;
-      background-size: 240px 100%;
-    }
-    
+
     .lab-accent-bar {
       border-left: 4px solid #c25c44;
     }
 
-      main section[id] {
-        scroll-margin-top: 4.5rem;
-      }
+    main section[id] {
+      scroll-margin-top: 4.5rem;
+    }
 
-        /* 1. Latar gerak halus (Data-Lab drift) */
+    /* 1. Latar gerak halus (Data-Lab drift) */
     @keyframes labGridDrift {
       0% { background-position: 0 0, 0 0; }
       100% { background-position: 48px 48px, -48px 24px; }
@@ -247,37 +253,7 @@
       animation: geoFloat 7s ease-in-out infinite;
     }
 
-    /* 3. Sheen sweep masa hover kad */
-    .wow-card {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .wow-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      transform: translateX(-120%) skewX(-18deg);
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.45),
-        transparent
-      );
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-
-    .wow-card:hover::after {
-      transform: translateX(140%) skewX(-18deg);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .lab-motion-bg,
-      .geo-node { animation: none !important; }
-      .wow-card::after { display: none; }
-    }
-    
+    /* Corner Crop Marks (Swiss Print) */
     .crop-frame {
       position: relative;
     }
@@ -299,11 +275,12 @@
         linear-gradient(to left, rgba(91,33,99,0.55) 12px, transparent 12px) 100% 100% / 100% 1.5px no-repeat,
         linear-gradient(to top, rgba(91,33,99,0.55) 12px, transparent 12px) 100% 100% / 1.5px 100% no-repeat;
     }
-    
+
+    /* Orbital Back-to-Top */
     #orbitalTop {
       position: fixed;
       right: 1rem;
-      bottom: 3.5rem;
+      bottom: 4.25rem;
       z-index: 35;
       width: 42px;
       height: 42px;
@@ -335,27 +312,35 @@
       font-size: 14px;
       font-weight: 700;
     }
-    
-    .wow-card {
-      transform-style: preserve-3d;
-      transition: transform 0.2s ease, box-shadow 0.25s ease;
-    }
-    
-    @media (prefers-reduced-motion: reduce) {
-      .wow-card { transform: none !important; }
-      #orbitalTop { transition: none; }
-    }
 
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-ready .reveal-item:not(.is-visible) {
+        opacity: 1;
+        transform: none;
+      }
+      .wow-card,
+      .wow-btn,
+      .wow-pop,
+      .reveal-item,
+      .lab-motion-bg,
+      .geo-node,
+      #orbitalTop {
+        animation: none !important;
+        transition: none !important;
+      }
+      .wow-card { transform: none !important; }
+      .wow-card::after { display: none; }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-berry-soft selection:text-berry-deep">
 
-    <div class="lab-motion-bg" aria-hidden="true"></div>
+  <div class="lab-motion-bg" aria-hidden="true"></div>
   <div class="geo-node left-4 top-32 text-xl" style="animation-delay: 0s;">◇</div>
   <div class="geo-node right-6 top-1/3 text-lg" style="color: rgba(180,83,60,0.25); animation-delay: -2.5s;">+</div>
   <div class="geo-node bottom-24 left-8 text-sm" style="animation-delay: -4s;">○</div>
 
-  <!-- 4. Telemetry corner badge (unik, tak serabut) -->
+  <!-- Telemetry corner badge -->
   <div id="telemetryPill" class="pointer-events-none fixed bottom-4 right-4 z-30 hidden items-center gap-2 rounded-full border border-berry-petal bg-white/90 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-berry-deep shadow-sm backdrop-blur-xs sm:flex">
     <span class="h-2 w-2 rounded-full bg-berry-bright animate-pulse"></span>
     <span id="telemetryText">SEC: PROFILE · 0%</span>
@@ -440,12 +425,9 @@
   </header>
 
   <main>
-    <!-- ========================================================= -->
-    <!-- PROFILE & PROFESSIONAL OVERVIEW                           -->
-    <!-- ========================================================= -->
+    <!-- PROFILE & PROFESSIONAL OVERVIEW -->
     <section id="profile" class="lab-paper reveal-item py-12 sm:py-14">
       <div class="crop-frame mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-12 lg:items-end">
-        <!-- Kiri: Identiti, Fokus & Pautan -->
         <div class="lg:col-span-8">
           <div class="flex flex-wrap items-center gap-2.5">
             <span class="inline-flex items-center gap-1.5 rounded-full border border-berry-petal bg-berry-soft px-3.5 py-1 text-xs font-bold text-berry-deep">
@@ -470,7 +452,6 @@
             I am a Computer Science (Data Engineering) undergraduate building hands-on experience in C++, spreadsheets and GitHub while exploring how data turns into clear insights. I am focused on strengthening my data analysis and data engineering foundations through practical projects.
           </p>
 
-          <!-- UTM Pill + Anthem + Links -->
           <div class="relative mt-6 flex flex-wrap items-center gap-3">
             <button
               id="utmLogoBtn"
@@ -524,7 +505,6 @@
           </div>
         </div>
 
-        <!-- Kanan: Snapshot Spesifikasi + Foto -->
         <div class="wow-card lab-accent-bar overflow-hidden rounded-2xl bg-white p-4 lg:col-span-4">
           <div class="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl bg-berry-soft/60">
             <img
@@ -557,10 +537,8 @@
         </div>
       </div>
 
-      <!-- Core Info Cards: Education Flow (SPM -> Matrikulasi -> Degree) & Skills -->
       <div class="mx-auto mt-10 max-w-6xl px-6">
         <div class="grid grid-cols-1 gap-6">
-          <!-- Card 1: Education Flow -->
           <div
             id="eduCard"
             role="button"
@@ -579,7 +557,6 @@
             </div>
 
             <div class="mt-5 flex flex-col items-stretch gap-3 md:flex-row md:items-center md:gap-2">
-              <!-- Step 1: SPM -->
               <div class="flex flex-1 items-start gap-3.5 rounded-2xl border border-berry-petal bg-white p-3.5">
                 <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-berry-petal bg-berry-soft/40">
                   <img
@@ -603,13 +580,11 @@
                 </div>
               </div>
 
-              <!-- Connector 1 -->
               <div class="flex items-center justify-center px-1 text-xs font-bold text-berry-deep">
                 <span class="md:hidden">✦ ↓ ✦</span>
                 <span class="hidden md:inline">✦ → ✦</span>
               </div>
 
-              <!-- Step 2: Matrikulasi -->
               <div class="flex flex-1 items-start gap-3.5 rounded-2xl border border-berry-petal bg-white p-3.5">
                 <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-berry-petal bg-plum-soft/50">
                   <img
@@ -633,13 +608,11 @@
                 </div>
               </div>
 
-              <!-- Connector 2 -->
               <div class="flex items-center justify-center px-1 text-xs font-bold text-berry-bright">
                 <span class="md:hidden">✦ ↓ ✦</span>
                 <span class="hidden md:inline">✦ → ✦</span>
               </div>
 
-              <!-- Step 3: Degree -->
               <div class="flex flex-1 items-start gap-3.5 rounded-2xl border-2 border-berry-deep bg-berry-soft/30 p-3.5">
                 <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-berry-petal bg-white">
                   <img
@@ -665,7 +638,6 @@
             </div>
           </div>
 
-          <!-- Card 2: Skills -->
           <div class="wow-card rounded-3xl p-6 sm:p-7">
             <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-plum-soft px-3.5 py-1 font-mono text-xs font-semibold text-plum-deep">
               <i data-lucide="wrench" class="h-3.5 w-3.5"></i>
@@ -697,10 +669,8 @@
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- LEARNING JOURNEY                                          -->
-    <!-- ========================================================= -->
-      <section id="journey" class="lab-paper reveal-item py-12 sm:py-14">
+    <!-- LEARNING JOURNEY -->
+    <section id="journey" class="lab-paper reveal-item py-12 sm:py-14">
       <div class="mx-auto max-w-6xl px-6">
         <div>
           <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-plum-soft px-3.5 py-1 font-mono text-xs font-semibold text-plum-deep">
@@ -805,10 +775,8 @@
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- SELECTED WORK AND EVIDENCE (ALL ASSESSMENT ITEMS)           -->
-    <!-- ========================================================= -->
-      <section id="artifacts" class="lab-paper reveal-item py-12 sm:py-14">
+    <!-- SELECTED WORK AND EVIDENCE -->
+    <section id="artifacts" class="lab-paper reveal-item py-12 sm:py-14">
       <div class="mx-auto max-w-6xl px-6">
         <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -824,7 +792,6 @@
             </p>
           </div>
 
-          <!-- Filter Buttons -->
           <div class="flex flex-wrap gap-2" id="filters">
             <button data-filter="all" class="filter-btn wow-btn rounded-full bg-berry-deep px-4 py-2 font-mono text-xs font-semibold text-white">All</button>
             <button data-filter="project" class="filter-btn wow-btn rounded-full border border-berry-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-berry-soft hover:text-berry-deep">Design &amp; Figma</button>
@@ -836,7 +803,6 @@
         </div>
 
         <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <!-- 1. Project: Design Thinking & Figma -->
           <article role="button" tabindex="0" data-artifact-id="figma_proj" data-cat="project" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl">
             <div>
               <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-berry-soft/60">
@@ -868,7 +834,6 @@
             </div>
           </article>
 
-          <!-- 2. Industry Talks -->
           <article role="button" tabindex="0" data-artifact-id="industry_talks" data-cat="talks" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl">
             <div>
               <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-plum-soft/60">
@@ -900,7 +865,6 @@
             </div>
           </article>
 
-          <!-- 3. Assignment 2: Industry Visit -->
           <article role="button" tabindex="0" data-artifact-id="industry_visit" data-cat="visit" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl">
             <div>
               <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-peach-soft/60">
@@ -932,7 +896,6 @@
             </div>
           </article>
 
-          <!-- 4. Video: Data Engineering Lifecycle -->
           <article role="button" tabindex="0" data-artifact-id="lifecycle_video" data-cat="lifecycle" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl">
             <div>
               <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-mint-soft/60">
@@ -964,7 +927,6 @@
             </div>
           </article>
 
-          <!-- 5. Data Acquisition Work -->
           <article role="button" tabindex="0" data-artifact-id="data_acq" data-cat="data" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl">
             <div>
               <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-sky-soft/60">
@@ -996,7 +958,6 @@
             </div>
           </article>
 
-          <!-- 6. Other Selected Coursework -->
           <article role="button" tabindex="0" data-artifact-id="other_work" data-cat="data" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl">
             <div>
               <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-berry-soft/60">
@@ -1031,10 +992,8 @@
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- REFLECTION ON ARTIFACTS                                   -->
-    <!-- ========================================================= -->
-      <section id="reflection" class="lab-paper reveal-item py-12 sm:py-14">
+    <!-- REFLECTION ON ARTIFACTS -->
+    <section id="reflection" class="lab-paper reveal-item py-12 sm:py-14">
       <div class="mx-auto max-w-6xl px-6">
         <div>
           <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-peach-soft px-3.5 py-1 font-mono text-xs font-semibold text-peach-deep">
@@ -1121,10 +1080,8 @@
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- COURSE LEARNING SUMMARY                                   -->
-    <!-- ========================================================= -->
-      <section id="summary" class="lab-paper reveal-item py-12 sm:py-14">
+    <!-- COURSE LEARNING SUMMARY -->
+    <section id="summary" class="lab-paper reveal-item py-12 sm:py-14">
       <div class="mx-auto max-w-6xl px-6">
         <div>
           <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-sky-soft px-3.5 py-1 font-mono text-xs font-semibold text-sky-deep">
@@ -1173,10 +1130,8 @@
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- SOURCES & ACKNOWLEDGEMENTS                                -->
-    <!-- ========================================================= -->
-      <section id="sources" class="lab-paper reveal-item py-12 sm:py-14">
+    <!-- SOURCES & ACKNOWLEDGEMENTS -->
+    <section id="sources" class="lab-paper reveal-item py-12 sm:py-14">
       <div class="mx-auto max-w-6xl px-6">
         <div>
           <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-berry-soft px-3.5 py-1 font-mono text-xs font-semibold text-berry-deep">
@@ -1215,7 +1170,6 @@
       <p class="mt-1 text-xs font-semibold text-ink-muted">Click any education image to view full size.</p>
 
       <div class="mt-5 space-y-4">
-        <!-- SPM -->
         <div class="flex flex-col gap-4 rounded-2xl border border-berry-petal/80 bg-berry-soft/30 p-4 sm:flex-row sm:items-center">
           <button type="button" data-img-src="images/photo_2026-12-13_23-47-54.jpg" data-img-title="SMK Pengkalan Permatang" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-berry-petal bg-white sm:w-40">
             <img src="images/photo_2026-12-13_23-47-54.jpg" alt="SMK Pengkalan Permatang" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
@@ -1228,7 +1182,6 @@
           </div>
         </div>
 
-        <!-- Matrikulasi -->
         <div class="flex flex-col gap-4 rounded-2xl border border-berry-petal/80 bg-plum-soft/35 p-4 sm:flex-row sm:items-center">
           <button type="button" data-img-src="images/photo_2026-12-13_23-06-56.jpg" data-img-title="Kolej Matrikulasi Pahang" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-berry-petal bg-white sm:w-40">
             <img src="images/photo_2026-12-13_23-06-56.jpg" alt="Kolej Matrikulasi Pahang" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
@@ -1241,7 +1194,6 @@
           </div>
         </div>
 
-        <!-- Degree -->
         <div class="flex flex-col gap-4 rounded-2xl border-2 border-berry-deep bg-berry-soft/35 p-4 sm:flex-row sm:items-center">
           <button type="button" data-img-src="images/photo_2026-12-14_08-51-12.jpg" data-img-title="UTM Johor Bahru" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-berry-petal bg-white sm:w-40">
             <img src="images/photo_2026-12-14_08-51-12.jpg" alt="UTM Johor Bahru" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
@@ -1267,14 +1219,12 @@
       <span id="modalBadge" class="inline-block rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">ARTIFACT</span>
       <h3 id="modalTitle" class="mt-3 font-display text-2xl font-bold text-ink">Artifact Title</h3>
 
-      <!-- Tab berasingan untuk Talk 1, Talk 2, Talk 3 -->
       <div id="talkTabs" class="mt-4 hidden flex-wrap gap-2">
         <button type="button" data-talk="talk1" class="talk-tab-btn wow-btn rounded-full bg-plum-deep px-4 py-1.5 font-mono text-xs font-semibold text-white">Industry Talk 1</button>
         <button type="button" data-talk="talk2" class="talk-tab-btn wow-btn rounded-full border border-plum-accent/30 bg-plum-soft px-4 py-1.5 font-mono text-xs font-semibold text-plum-deep">Industry Talk 2</button>
         <button type="button" data-talk="talk3" class="talk-tab-btn wow-btn rounded-full border border-plum-accent/30 bg-plum-soft px-4 py-1.5 font-mono text-xs font-semibold text-plum-deep">Industry Talk 3</button>
       </div>
 
-      <!-- Ruang Gambar Poster untuk Talk yang sedang dipilih -->
       <div id="talkPosterWrap" class="mt-4 hidden overflow-hidden rounded-2xl border border-plum-accent/25 bg-plum-soft/30 p-3">
         <button type="button" id="talkPosterBtn" class="wow-btn block w-full overflow-hidden rounded-xl bg-white">
           <img
@@ -1314,8 +1264,13 @@
     </div>
   </div>
 
+  <!-- Orbital Back-to-Top -->
+  <button id="orbitalTop" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <span>↑</span>
+  </button>
+
   <script>
-    lucide.createIcons();
+    if (window.lucide) lucide.createIcons();
 
     // Mobile Menu Toggle
     const menuBtn = document.getElementById('menuBtn');
@@ -1329,7 +1284,7 @@
       });
     }
 
-    // UTM Logo click: show "UTM Sanjungan Bangsa", play short melodic chime, then slide out
+    // UTM Logo click
     const utmLogoBtn = document.getElementById('utmLogoBtn');
     const utmAnthemBanner = document.getElementById('utmAnthemBanner');
     let utmHideTimer = null;
@@ -1475,7 +1430,7 @@
       });
     }
 
-    // Data poster, penerangan & link berasingan bagi setiap Industry Talk
+    // Industry Talks Data
     const talksBySession = {
       talk1: {
         title: 'Industry Talk 1',
@@ -1662,8 +1617,9 @@
       });
     });
 
-    // Reading progress bar + accurate single active nav link
+    // Reading progress bar + active nav link + telemetry
     const progressEl = document.getElementById('readingProgress');
+    const telemetryText = document.getElementById('telemetryText');
     const sections = Array.from(document.querySelectorAll('main section[id]'));
     const navLinks = document.querySelectorAll('.nav-link');
     let manualNavTarget = null;
@@ -1690,41 +1646,38 @@
     function syncScrollState() {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
       if (progressEl) {
-        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
         progressEl.style.width = pct + '%';
       }
 
-      if (manualNavTarget) {
-        setActiveNav(manualNavTarget);
-        return;
-      }
-
-      const nearBottom = (window.innerHeight + scrollTop) >= (document.documentElement.scrollHeight - 24);
-      if (nearBottom && sections.length > 0) {
-        setActiveNav(sections[sections.length - 1].id);
-        return;
-      }
-
-      const anchorY = scrollTop + 150;
       let currentId = sections[0]?.id || 'profile';
-      for (const sec of sections) {
-        if (sec.offsetTop <= anchorY) {
-          currentId = sec.id;
+      if (manualNavTarget) {
+        currentId = manualNavTarget;
+        setActiveNav(currentId);
+      } else {
+        const nearBottom = (window.innerHeight + scrollTop) >= (document.documentElement.scrollHeight - 24);
+        if (nearBottom && sections.length > 0) {
+          currentId = sections[sections.length - 1].id;
+        } else {
+          const anchorY = scrollTop + 150;
+          for (const sec of sections) {
+            if (sec.offsetTop <= anchorY) {
+              currentId = sec.id;
+            }
+          }
         }
+        setActiveNav(currentId);
       }
-      setActiveNav(currentId);
+
+      if (telemetryText) {
+        telemetryText.textContent = `SEC: ${currentId.toUpperCase()} · ${Math.round(pct)}%`;
+      }
     }
 
     window.addEventListener('scroll', syncScrollState, { passive: true });
     syncScrollState();
-
-        const telemetryText = document.getElementById('telemetryText');
-    if (telemetryText && progressEl) {
-      const pctNum = Math.round(parseFloat(progressEl.style.width) || 0);
-      const activeId = (document.querySelector('.nav-link.nav-active')?.dataset.nav || 'profile').toUpperCase();
-      telemetryText.textContent = `SEC: ${activeId} · ${pctNum}%`;
-    }
 
     // Orbital Back-to-Top progress
     const orbitalTop = document.getElementById('orbitalTop');
@@ -1737,7 +1690,7 @@
     }
     window.addEventListener('scroll', updateOrbitalTop, { passive: true });
     updateOrbitalTop();
-    
+
     // Subtle 3D Tilt pada .wow-card (desktop sahaja)
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       document.querySelectorAll('.wow-card').forEach(card => {
@@ -1753,6 +1706,7 @@
       });
     }
 
+    // Scroll reveal
     document.documentElement.classList.add('reveal-ready');
     const revealEls = document.querySelectorAll('.reveal-item');
     if ('IntersectionObserver' in window) {
@@ -1768,9 +1722,6 @@
     } else {
       revealEls.forEach(el => el.classList.add('is-visible'));
     }
-    <button id="orbitalTop" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-      <span>↑</span>
-      </button>
   </script>
 </body>
 </html>
