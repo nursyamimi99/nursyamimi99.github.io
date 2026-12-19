@@ -127,43 +127,13 @@
       animation: blobDriftA 22s ease-in-out infinite reverse;
     }
 
-    /* Background Layer: Flowing Ribbons + Visible Bokeh Bubbles */
+    /* Background Layer: Bokeh Bubbles Only (Ribbons Removed) */
     .bg-backdrop-fx {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
-    }
-
-    @keyframes ribbonDriftA {
-      0%, 100% { transform: translate3d(-2%, 0, 0) scaleY(1); }
-      50% { transform: translate3d(2.5%, -14px, 0) scaleY(1.04); }
-    }
-
-    @keyframes ribbonDriftB {
-      0%, 100% { transform: translate3d(2%, 0, 0) scaleY(1); }
-      50% { transform: translate3d(-2.5%, 16px, 0) scaleY(0.97); }
-    }
-
-    .bg-ribbon {
-      position: absolute;
-      left: -8%;
-      width: 116%;
-      height: 220px;
-      will-change: transform;
-    }
-
-    .bg-ribbon--a {
-      top: 16%;
-      opacity: 0.42;
-      animation: ribbonDriftA 26s ease-in-out infinite;
-    }
-
-    .bg-ribbon--b {
-      bottom: 12%;
-      opacity: 0.36;
-      animation: ribbonDriftB 32s ease-in-out infinite;
     }
 
     .bg-bubble {
@@ -189,64 +159,105 @@
       transform: rotate(-28deg);
     }
 
-    /* Slow Orbiting Outer Ribbons around Profile Card */
-    .profile-ribbon-wrap {
+    /* Editorial Crop Brackets & Telemetry Ticks around Profile Card */
+    .profile-ticks-wrap {
       position: relative;
       overflow: visible;
     }
 
-    @keyframes orbitRibbonLoop {
-      0% {
-        offset-distance: 0%;
-      }
-      100% {
-        offset-distance: 100%;
-      }
+    @keyframes tickGlideCorner {
+      0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.85; }
+      50% { transform: translate3d(3px, -3px, 0); opacity: 1; }
     }
 
-    .profile-ribbon-orbit {
+    @keyframes tickPulseRail {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.95; }
+    }
+
+    .profile-crop-ticks {
       position: absolute;
+      inset: -14px;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .profile-tick-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      animation: tickGlideCorner 7.5s ease-in-out infinite;
+    }
+
+    .profile-tick-corner--tl {
       top: 0;
       left: 0;
-      pointer-events: none;
-      offset-path: inset(-26px -28px -26px -28px round 84px);
-      offset-rotate: auto;
-      animation: orbitRibbonLoop 32s linear infinite;
-      will-change: offset-distance;
+      border-top: 2.5px solid #701A75;
+      border-left: 2.5px solid #701A75;
+      border-top-left-radius: 18px;
     }
 
-    .profile-ribbon-orbit--a {
-      width: 118px;
-      height: 56px;
-      z-index: 15;
-      filter: drop-shadow(0 10px 16px rgba(112, 26, 117, 0.25));
-      animation-delay: 0s;
+    .profile-tick-corner--tr {
+      top: 0;
+      right: 0;
+      border-top: 2.5px solid #EA580C;
+      border-right: 2.5px solid #EA580C;
+      border-top-right-radius: 18px;
+      animation-delay: -1.8s;
     }
 
-    .profile-ribbon-orbit--b {
-      width: 104px;
-      height: 50px;
-      z-index: -1;
-      animation-duration: 38s;
-      animation-delay: -19s;
-      filter: drop-shadow(0 10px 16px rgba(15, 118, 110, 0.22));
+    .profile-tick-corner--bl {
+      bottom: 0;
+      left: 0;
+      border-bottom: 2.5px solid #0D9488;
+      border-left: 2.5px solid #0D9488;
+      border-bottom-left-radius: 12px;
+      animation-delay: -3.6s;
     }
 
-    @keyframes orbitRibbonWave {
-      0%, 100% { transform: translateY(0) scaleY(1); }
-      50% { transform: translateY(-1.5px) scaleY(1.04); }
+    .profile-tick-corner--br {
+      bottom: 0;
+      right: 0;
+      border-bottom: 2.5px solid #4C1D95;
+      border-right: 2.5px solid #4C1D95;
+      border-bottom-right-radius: 12px;
+      animation-delay: -5.4s;
     }
 
-    .profile-ribbon-orbit svg {
-      width: 100%;
-      height: 100%;
-      animation: orbitRibbonWave 5.5s ease-in-out infinite;
+    .profile-tick-rail {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #701A75;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(112, 26, 117, 0.22);
+      padding: 2px 7px;
+      border-radius: 9999px;
+      animation: tickPulseRail 6s ease-in-out infinite;
     }
 
-    @supports not (offset-path: inset(0px)) {
-      .profile-ribbon-orbit {
-        display: none;
-      }
+    .profile-tick-rail--top {
+      top: -9px;
+      left: 34px;
+    }
+
+    .profile-tick-rail--bottom {
+      bottom: -9px;
+      right: 28px;
+      color: #0F766E;
+      border-color: rgba(15, 118, 110, 0.28);
+    }
+
+    .profile-tick-dot {
+      height: 5px;
+      width: 5px;
+      border-radius: 9999px;
+      background: #EA580C;
     }
 
     .title-highlight {
@@ -455,7 +466,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .blob, .wow-card, .wow-btn, .wow-pop, .reveal-item, #orbitalTop,
-      .bg-ribbon, .bg-bubble, .profile-ribbon-orbit, .profile-ribbon-orbit svg {
+      .bg-bubble, .profile-tick-corner, .profile-tick-rail {
         animation: none !important;
         transition: none !important;
       }
@@ -472,31 +483,8 @@
   <div class="blob blob-tangerine" aria-hidden="true"></div>
   <div class="blob blob-teal" aria-hidden="true"></div>
 
-  <!-- Background Ribbons + Visible Bokeh Bubbles -->
+  <!-- Background Bokeh Bubbles Only -->
   <div class="bg-backdrop-fx" aria-hidden="true">
-    <svg class="bg-ribbon bg-ribbon--a" viewBox="0 0 1440 220" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="ribGradA" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#A21CAF" stop-opacity="0.52" />
-          <stop offset="52%" stop-color="#EA580C" stop-opacity="0.56" />
-          <stop offset="100%" stop-color="#0D9488" stop-opacity="0.50" />
-        </linearGradient>
-      </defs>
-      <path d="M-40,130 C260,25 540,210 860,105 C1120,20 1290,155 1480,82" fill="none" stroke="url(#ribGradA)" stroke-width="18" stroke-linecap="round" />
-      <path d="M-40,156 C260,55 540,225 860,132 C1120,52 1290,175 1480,108" fill="none" stroke="#701A75" stroke-opacity="0.24" stroke-width="3" stroke-linecap="round" />
-    </svg>
-
-    <svg class="bg-ribbon bg-ribbon--b" viewBox="0 0 1440 220" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="ribGradB" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#0D9488" stop-opacity="0.50" />
-          <stop offset="50%" stop-color="#4C1D95" stop-opacity="0.48" />
-          <stop offset="100%" stop-color="#FB923C" stop-opacity="0.54" />
-        </linearGradient>
-      </defs>
-      <path d="M-40,70 C300,185 620,20 980,135 C1200,200 1340,95 1480,145" fill="none" stroke="url(#ribGradB)" stroke-width="16" stroke-linecap="round" />
-    </svg>
-
     <!-- 1. Magenta + Tangerine (Hero depth) -->
     <div class="bg-bubble h-24 w-24" data-bub="0"
          style="--bs:1.05;--bo:0.78;--bblur:0px;background:radial-gradient(circle at 30% 28%, rgba(255,255,255,0.45), rgba(234,88,12,0.72) 52%, rgba(112,26,117,0.84));border:2px solid rgba(112,26,117,0.42);"></div>
@@ -693,33 +681,20 @@
           </div>
         </div>
 
-        <!-- Arch Profile Snapshot + Slow Orbiting Outer Ribbons -->
-        <div class="profile-ribbon-wrap lg:col-span-4">
-          <div class="profile-ribbon-orbit profile-ribbon-orbit--a" aria-hidden="true">
-            <svg viewBox="0 0 180 86">
-              <defs>
-                <linearGradient id="orbRibA" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#A21CAF" />
-                  <stop offset="55%" stop-color="#EA580C" />
-                  <stop offset="100%" stop-color="#FB923C" />
-                </linearGradient>
-              </defs>
-              <path d="M8,52 C46,16 96,68 146,24 L172,38 L152,54 L172,68 L142,64 C96,86 52,38 14,72 Z" fill="url(#orbRibA)" />
-              <path d="M22,52 C58,26 98,64 142,36" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 5" />
-            </svg>
-          </div>
-
-          <div class="profile-ribbon-orbit profile-ribbon-orbit--b" aria-hidden="true">
-            <svg viewBox="0 0 180 86">
-              <defs>
-                <linearGradient id="orbRibB" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#0D9488" />
-                  <stop offset="60%" stop-color="#2DD4BF" />
-                  <stop offset="100%" stop-color="#4C1D95" />
-                </linearGradient>
-              </defs>
-              <path d="M8,52 C46,16 96,68 146,24 L172,38 L152,54 L172,68 L142,64 C96,86 52,38 14,72 Z" fill="url(#orbRibB)" />
-            </svg>
+        <!-- Arch Profile Snapshot + Editorial Crop Ticks -->
+        <div class="profile-ticks-wrap lg:col-span-4">
+          <div class="profile-crop-ticks" aria-hidden="true">
+            <span class="profile-tick-corner profile-tick-corner--tl"></span>
+            <span class="profile-tick-corner profile-tick-corner--tr"></span>
+            <span class="profile-tick-corner profile-tick-corner--bl"></span>
+            <span class="profile-tick-corner profile-tick-corner--br"></span>
+            <span class="profile-tick-rail profile-tick-rail--top">
+              <span class="profile-tick-dot"></span>
+              <span>ID · 2026</span>
+            </span>
+            <span class="profile-tick-rail profile-tick-rail--bottom">
+              <span>DE · ECOSYSTEM</span>
+            </span>
           </div>
 
           <div class="wow-card arch-frame lab-accent-bar overflow-hidden bg-white p-4">
