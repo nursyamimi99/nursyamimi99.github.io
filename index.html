@@ -77,7 +77,7 @@
       pointer-events: none;
       z-index: -2;
       background:
-        radial-gradient(circle 520px at var(--spot-x) var(--spot-y), rgba(234, 88, 12, 0.14), transparent 65%),
+        radial-gradient(circle 520px at var(--spot-x) var(--spot-y), rgba(234, 88, 12, 0.16), transparent 65%),
         linear-gradient(180deg, #FFFBF5 0%, #FDF4FA 50%, #F2FBF9 100%);
     }
 
@@ -97,7 +97,7 @@
       filter: blur(78px);
       pointer-events: none;
       z-index: -1;
-      opacity: 0.55;
+      opacity: 0.56;
     }
 
     .blob-magenta {
@@ -127,8 +127,8 @@
       animation: blobDriftA 22s ease-in-out infinite reverse;
     }
 
-    /* Background Origami Data-Butterflies */
-    .bg-butterflies {
+    /* Background Layer: Flowing Ribbons + Visible Bokeh Bubbles */
+    .bg-backdrop-fx {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -136,38 +136,57 @@
       overflow: hidden;
     }
 
-    .bg-bf {
+    @keyframes ribbonDriftA {
+      0%, 100% { transform: translate3d(-2%, 0, 0) scaleY(1); }
+      50% { transform: translate3d(2.5%, -14px, 0) scaleY(1.04); }
+    }
+
+    @keyframes ribbonDriftB {
+      0%, 100% { transform: translate3d(2%, 0, 0) scaleY(1); }
+      50% { transform: translate3d(-2.5%, 16px, 0) scaleY(0.97); }
+    }
+
+    .bg-ribbon {
       position: absolute;
-      top: 0;
-      left: 0;
-      transform: translate3d(var(--bx, 10vw), var(--by, 20vh), 0) rotate(var(--br, 0deg)) scale(var(--bs, 1));
-      opacity: var(--bo, 0.42);
-      filter: blur(var(--bblur, 0px)) drop-shadow(0 8px 18px rgba(112, 26, 117, 0.14));
+      left: -8%;
+      width: 116%;
+      height: 220px;
       will-change: transform;
     }
 
-    @keyframes bfWingL {
-      0%, 100% { transform: rotateY(0deg) scaleX(1); }
-      50%      { transform: rotateY(46deg) scaleX(0.62); }
+    .bg-ribbon--a {
+      top: 16%;
+      opacity: 0.42;
+      animation: ribbonDriftA 26s ease-in-out infinite;
     }
 
-    @keyframes bfWingR {
-      0%, 100% { transform: rotateY(0deg) scaleX(1); }
-      50%      { transform: rotateY(-46deg) scaleX(0.62); }
+    .bg-ribbon--b {
+      bottom: 12%;
+      opacity: 0.36;
+      animation: ribbonDriftB 32s ease-in-out infinite;
     }
 
-    .bg-bf .wing-l {
-      transform-origin: 24px 20px;
-      transform-box: fill-box;
-      animation: bfWingL calc(var(--flap, 3.2s) * 1.45) ease-in-out infinite;
-      animation-delay: var(--flap-delay, 0s);
+    .bg-bubble {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 9999px;
+      transform: translate3d(var(--bx, 12vw), var(--by, 24vh), 0) scale(var(--bs, 1));
+      opacity: var(--bo, 0.78);
+      filter: blur(var(--bblur, 0px)) drop-shadow(0 12px 24px rgba(112, 26, 117, 0.16));
+      will-change: transform;
     }
 
-    .bg-bf .wing-r {
-      transform-origin: 24px 20px;
-      transform-box: fill-box;
-      animation: bfWingR calc(var(--flap, 3.2s) * 1.45) ease-in-out infinite;
-      animation-delay: var(--flap-delay, 0s);
+    .bg-bubble::after {
+      content: "";
+      position: absolute;
+      top: 14%;
+      left: 18%;
+      width: 34%;
+      height: 22%;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.55);
+      transform: rotate(-28deg);
     }
 
     .title-highlight {
@@ -195,7 +214,7 @@
     .wow-card {
       position: relative;
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(10px);
       border: 1.5px solid rgba(112, 26, 117, 0.18);
       box-shadow: 0 16px 34px -16px rgba(112, 26, 117, 0.2), 0 4px 12px rgba(234, 88, 12, 0.06);
@@ -208,7 +227,7 @@
 
     .wow-card:hover {
       transform: translateY(-6px);
-      background: rgba(255, 255, 255, 0.98);
+      background: rgba(255, 255, 255, 0.99);
       border-color: #EA580C;
       box-shadow: 0 24px 44px -16px rgba(112, 26, 117, 0.28), 0 8px 18px rgba(234, 88, 12, 0.14);
     }
@@ -376,7 +395,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .blob, .wow-card, .wow-btn, .wow-pop, .reveal-item, #orbitalTop,
-      .bg-bf .wing-l, .bg-bf .wing-r {
+      .bg-ribbon, .bg-bubble {
         animation: none !important;
         transition: none !important;
       }
@@ -393,80 +412,50 @@
   <div class="blob blob-tangerine" aria-hidden="true"></div>
   <div class="blob blob-teal" aria-hidden="true"></div>
 
-  <!-- Background Origami Data-Butterflies -->
-  <div class="bg-butterflies" aria-hidden="true">
-    <svg style="position:fixed;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <!-- Background Ribbons + Visible Bokeh Bubbles -->
+  <div class="bg-backdrop-fx" aria-hidden="true">
+    <svg class="bg-ribbon bg-ribbon--a" viewBox="0 0 1440 220" preserveAspectRatio="none">
       <defs>
-        <linearGradient id="bfGradMagentaTangerine" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#A21CAF" stop-opacity="0.62" />
-          <stop offset="100%" stop-color="#EA580C" stop-opacity="0.58" />
-        </linearGradient>
-        <linearGradient id="bfGradPlumTeal" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#4C1D95" stop-opacity="0.58" />
-          <stop offset="100%" stop-color="#0D9488" stop-opacity="0.58" />
-        </linearGradient>
-        <linearGradient id="bfGradTangerineTeal" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#FB923C" stop-opacity="0.55" />
-          <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.52" />
+        <linearGradient id="ribGradA" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#A21CAF" stop-opacity="0.52" />
+          <stop offset="52%" stop-color="#EA580C" stop-opacity="0.56" />
+          <stop offset="100%" stop-color="#0D9488" stop-opacity="0.50" />
         </linearGradient>
       </defs>
+      <path d="M-40,130 C260,25 540,210 860,105 C1120,20 1290,155 1480,82" fill="none" stroke="url(#ribGradA)" stroke-width="18" stroke-linecap="round" />
+      <path d="M-40,156 C260,55 540,225 860,132 C1120,52 1290,175 1480,108" fill="none" stroke="#701A75" stroke-opacity="0.24" stroke-width="3" stroke-linecap="round" />
     </svg>
 
-    <!-- 1. Utama (Magenta + Tangerine) -->
-    <svg class="bg-bf h-12 w-12" data-bf="0" viewBox="0 0 48 40"
-         style="--bs:1.05;--bo:0.46;--bblur:0px;--flap:3.1s;--flap-delay:-0.4s;">
-      <g class="wing-l">
-        <polygon points="24,20 4,5 9,22 24,24" fill="url(#bfGradMagentaTangerine)" />
-        <polygon points="24,24 10,25 17,36" fill="#E879F9" fill-opacity="0.42" />
-      </g>
-      <g class="wing-r">
-        <polygon points="24,20 44,5 39,22 24,24" fill="url(#bfGradMagentaTangerine)" />
-        <polygon points="24,24 38,25 31,36" fill="#FB923C" fill-opacity="0.42" />
-      </g>
-      <rect x="22.8" y="9" width="2.4" height="22" rx="1.2" fill="#4C1D95" fill-opacity="0.65" />
+    <svg class="bg-ribbon bg-ribbon--b" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ribGradB" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0D9488" stop-opacity="0.50" />
+          <stop offset="50%" stop-color="#4C1D95" stop-opacity="0.48" />
+          <stop offset="100%" stop-color="#FB923C" stop-opacity="0.54" />
+        </linearGradient>
+      </defs>
+      <path d="M-40,70 C300,185 620,20 980,135 C1200,200 1340,95 1480,145" fill="none" stroke="url(#ribGradB)" stroke-width="16" stroke-linecap="round" />
     </svg>
 
-    <!-- 2. Sederhana (Plum + Teal) -->
-    <svg class="bg-bf h-10 w-10" data-bf="1" viewBox="0 0 48 40"
-         style="--bs:0.88;--bo:0.38;--bblur:0.3px;--flap:3.7s;--flap-delay:-1.6s;">
-      <g class="wing-l">
-        <polygon points="24,20 5,6 9,22 24,24" fill="url(#bfGradPlumTeal)" />
-        <polygon points="24,24 10,25 16,35" fill="#2DD4BF" fill-opacity="0.38" />
-      </g>
-      <g class="wing-r">
-        <polygon points="24,20 43,6 39,22 24,24" fill="url(#bfGradPlumTeal)" />
-        <polygon points="24,24 38,25 32,35" fill="#A21CAF" fill-opacity="0.38" />
-      </g>
-      <rect x="22.8" y="10" width="2.4" height="20" rx="1.2" fill="#0F766E" fill-opacity="0.6" />
-    </svg>
+    <!-- 1. Magenta + Tangerine (Hero depth) -->
+    <div class="bg-bubble h-24 w-24" data-bub="0"
+         style="--bs:1.05;--bo:0.78;--bblur:0px;background:radial-gradient(circle at 30% 28%, rgba(255,255,255,0.45), rgba(234,88,12,0.72) 52%, rgba(112,26,117,0.84));border:2px solid rgba(112,26,117,0.42);"></div>
+
+    <!-- 2. Plum + Teal -->
+    <div class="bg-bubble h-20 w-20" data-bub="1"
+         style="--bs:0.95;--bo:0.74;--bblur:0.4px;background:radial-gradient(circle at 30% 28%, rgba(255,255,255,0.42), rgba(13,148,136,0.74) 55%, rgba(76,29,149,0.84));border:2px solid rgba(15,118,110,0.45);"></div>
 
     <!-- 3. Kecil & kabur di belakang (Depth layer) -->
-    <svg class="bg-bf h-8 w-8" data-bf="2" viewBox="0 0 48 40"
-         style="--bs:0.66;--bo:0.26;--bblur:1.6px;--flap:4s;--flap-delay:-2.5s;">
-      <g class="wing-l">
-        <polygon points="24,20 5,6 9,22 24,24" fill="url(#bfGradTangerineTeal)" />
-        <polygon points="24,24 10,25 16,35" fill="#F3B8DC" fill-opacity="0.35" />
-      </g>
-      <g class="wing-r">
-        <polygon points="24,20 43,6 39,22 24,24" fill="url(#bfGradTangerineTeal)" />
-        <polygon points="24,24 38,25 32,35" fill="#2DD4BF" fill-opacity="0.35" />
-      </g>
-      <rect x="22.8" y="10" width="2.4" height="20" rx="1.2" fill="#701A75" fill-opacity="0.5" />
-    </svg>
+    <div class="bg-bubble h-14 w-14" data-bub="2"
+         style="--bs:0.75;--bo:0.56;--bblur:2.4px;background:radial-gradient(circle at 30% 28%, rgba(255,255,255,0.35), rgba(232,121,249,0.72) 55%, rgba(234,88,12,0.76));border:1.5px solid rgba(162,28,175,0.35);"></div>
 
-    <!-- 4. Aksen (Magenta + Teal) -->
-    <svg class="bg-bf h-9 w-9" data-bf="3" viewBox="0 0 48 40"
-         style="--bs:0.78;--bo:0.34;--bblur:0.6px;--flap:2.7s;--flap-delay:-0.9s;">
-      <g class="wing-l">
-        <polygon points="24,20 5,6 9,22 24,24" fill="url(#bfGradMagentaTangerine)" />
-        <polygon points="24,24 10,25 16,35" fill="#2DD4BF" fill-opacity="0.35" />
-      </g>
-      <g class="wing-r">
-        <polygon points="24,20 43,6 39,22 24,24" fill="url(#bfGradPlumTeal)" />
-        <polygon points="24,24 38,25 32,35" fill="#FB923C" fill-opacity="0.35" />
-      </g>
-      <rect x="22.8" y="10" width="2.4" height="20" rx="1.2" fill="#1B1220" fill-opacity="0.5" />
-    </svg>
+    <!-- 4. Tangerine + Berry -->
+    <div class="bg-bubble h-16 w-16" data-bub="3"
+         style="--bs:0.86;--bo:0.70;--bblur:0.8px;background:radial-gradient(circle at 30% 28%, rgba(255,255,255,0.45), rgba(251,146,60,0.78) 54%, rgba(157,23,77,0.82));border:2px solid rgba(194,65,12,0.45);"></div>
+
+    <!-- 5. Teal + Plum (Soft accent) -->
+    <div class="bg-bubble h-12 w-12" data-bub="4"
+         style="--bs:0.72;--bo:0.62;--bblur:1.5px;background:radial-gradient(circle at 30% 28%, rgba(255,255,255,0.4), rgba(45,212,191,0.75) 55%, rgba(76,29,149,0.78));border:1.5px solid rgba(76,29,149,0.35);"></div>
   </div>
 
   <!-- Desktop Chapter Scrubber -->
@@ -1397,11 +1386,11 @@
   <script>
     if (window.lucide) lucide.createIcons();
 
-    // Background Origami Data-Butterflies: slow drift + gentle cursor avoidance
+    // Background Bokeh Bubbles: slow drift + gentle cursor avoidance
     (() => {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      const els = Array.from(document.querySelectorAll('.bg-bf[data-bf]'));
+      const els = Array.from(document.querySelectorAll('.bg-bubble[data-bub]'));
       if (!els.length) return;
 
       const vw = () => window.innerWidth || 1200;
@@ -1409,15 +1398,14 @@
 
       const state = els.map((el, i) => ({
         el,
-        x: vw() * (0.14 + i * 0.22),
-        y: vh() * (0.22 + (i % 2) * 0.42),
+        x: vw() * (0.12 + i * 0.19),
+        y: vh() * (0.20 + (i % 3) * 0.24),
         vx: 0,
         vy: 0,
-        phase: i * 1.85,
-        speed: 0.00009 + i * 0.00002,
-        ampX: 42 + i * 14,
-        ampY: 28 + (i % 2) * 18,
-        angle: 0
+        phase: i * 1.35,
+        speed: 0.00010 + i * 0.00002,
+        ampX: 46 + i * 12,
+        ampY: 30 + (i % 2) * 18
       }));
 
       const pointer = { x: -9999, y: -9999, active: false };
@@ -1436,8 +1424,8 @@
         t0 = now;
 
         for (const s of state) {
-          const baseX = (vw() * (0.16 + s.phase * 0.13)) % Math.max(240, vw() - 120);
-          const baseY = vh() * (0.24 + ((Math.floor(s.phase) % 3) * 0.22));
+          const baseX = (vw() * (0.12 + s.phase * 0.15)) % Math.max(260, vw() - 140);
+          const baseY = vh() * (0.20 + ((Math.floor(s.phase) % 3) * 0.24));
           const targetX = baseX + Math.cos(now * s.speed + s.phase) * s.ampX;
           const targetY = baseY + Math.sin(now * s.speed * 1.15 + s.phase) * s.ampY;
 
@@ -1447,35 +1435,28 @@
             const dx = s.x - pointer.x;
             const dy = s.y - pointer.y;
             const dist = Math.hypot(dx, dy);
-            const radius = 125;
+            const radius = 135;
             if (dist > 0.001 && dist < radius) {
-              const force = Math.pow((radius - dist) / radius, 1.8) * 0.12;
+              const force = Math.pow((radius - dist) / radius, 1.7) * 0.15;
               repX = (dx / dist) * force * dt;
               repY = (dy / dist) * force * dt;
             }
           }
 
           if (!reducedMotion) {
-            s.vx = (s.vx + (targetX - s.x) * 0.00014 * dt + repX) * 0.965;
-            s.vy = (s.vy + (targetY - s.y) * 0.00014 * dt + repY) * 0.965;
+            s.vx = (s.vx + (targetX - s.x) * 0.00016 * dt + repX) * 0.96;
+            s.vy = (s.vy + (targetY - s.y) * 0.00016 * dt + repY) * 0.96;
             s.x += s.vx;
             s.y += s.vy;
-
-            const spd = Math.hypot(s.vx, s.vy);
-            if (spd > 0.08) {
-              const targetAngle = (Math.atan2(s.vy, s.vx) * 180) / Math.PI + 90;
-              s.angle += (targetAngle - s.angle) * 0.025;
-            }
           } else {
             s.x = baseX;
             s.y = baseY;
           }
 
-          const clampedX = Math.min(Math.max(12, s.x), vw() - 60);
-          const clampedY = Math.min(Math.max(64, s.y), vh() - 60);
+          const clampedX = Math.min(Math.max(12, s.x), vw() - 110);
+          const clampedY = Math.min(Math.max(68, s.y), vh() - 110);
           s.el.style.setProperty('--bx', `${clampedX.toFixed(1)}px`);
           s.el.style.setProperty('--by', `${clampedY.toFixed(1)}px`);
-          s.el.style.setProperty('--br', `${s.angle.toFixed(1)}deg`);
         }
 
         requestAnimationFrame(tick);
