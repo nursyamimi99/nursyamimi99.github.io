@@ -127,6 +127,49 @@
       animation: blobDriftA 22s ease-in-out infinite reverse;
     }
 
+    /* Background Origami Data-Butterflies */
+    .bg-butterflies {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-bf {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: translate3d(var(--bx, 10vw), var(--by, 20vh), 0) rotate(var(--br, 0deg)) scale(var(--bs, 1));
+      opacity: var(--bo, 0.42);
+      filter: blur(var(--bblur, 0px)) drop-shadow(0 8px 18px rgba(112, 26, 117, 0.14));
+      will-change: transform;
+    }
+
+    @keyframes bfWingL {
+      0%, 100% { transform: rotateY(0deg) scaleX(1); }
+      45%      { transform: rotateY(58deg) scaleX(0.45); }
+    }
+
+    @keyframes bfWingR {
+      0%, 100% { transform: rotateY(0deg) scaleX(1); }
+      45%      { transform: rotateY(-58deg) scaleX(0.45); }
+    }
+
+    .bg-bf .wing-l {
+      transform-origin: 24px 20px;
+      transform-box: fill-box;
+      animation: bfWingL var(--flap, 3.2s) ease-in-out infinite;
+      animation-delay: var(--flap-delay, 0s);
+    }
+
+    .bg-bf .wing-r {
+      transform-origin: 24px 20px;
+      transform-box: fill-box;
+      animation: bfWingR var(--flap, 3.2s) ease-in-out infinite;
+      animation-delay: var(--flap-delay, 0s);
+    }
+
     .title-highlight {
       background-image: linear-gradient(110deg, rgba(234, 88, 12, 0.25) 0%, rgba(162, 28, 175, 0.22) 55%, rgba(45, 212, 191, 0.35) 100%);
       background-repeat: no-repeat;
@@ -332,7 +375,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .blob, .wow-card, .wow-btn, .wow-pop, .reveal-item, #orbitalTop {
+      .blob, .wow-card, .wow-btn, .wow-pop, .reveal-item, #orbitalTop,
+      .bg-bf .wing-l, .bg-bf .wing-r {
         animation: none !important;
         transition: none !important;
       }
@@ -348,6 +392,82 @@
   <div class="blob blob-magenta" aria-hidden="true"></div>
   <div class="blob blob-tangerine" aria-hidden="true"></div>
   <div class="blob blob-teal" aria-hidden="true"></div>
+
+  <!-- Background Origami Data-Butterflies -->
+  <div class="bg-butterflies" aria-hidden="true">
+    <svg style="position:fixed;width:0;height:0;overflow:hidden" aria-hidden="true">
+      <defs>
+        <linearGradient id="bfGradMagentaTangerine" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#A21CAF" stop-opacity="0.62" />
+          <stop offset="100%" stop-color="#EA580C" stop-opacity="0.58" />
+        </linearGradient>
+        <linearGradient id="bfGradPlumTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#4C1D95" stop-opacity="0.58" />
+          <stop offset="100%" stop-color="#0D9488" stop-opacity="0.58" />
+        </linearGradient>
+        <linearGradient id="bfGradTangerineTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FB923C" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.52" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- 1. Utama (Magenta + Tangerine) -->
+    <svg class="bg-bf h-12 w-12" data-bf="0" viewBox="0 0 48 40"
+         style="--bs:1.05;--bo:0.46;--bblur:0px;--flap:3.1s;--flap-delay:-0.4s;">
+      <g class="wing-l">
+        <polygon points="24,20 4,5 9,22 24,24" fill="url(#bfGradMagentaTangerine)" />
+        <polygon points="24,24 10,25 17,36" fill="#E879F9" fill-opacity="0.42" />
+      </g>
+      <g class="wing-r">
+        <polygon points="24,20 44,5 39,22 24,24" fill="url(#bfGradMagentaTangerine)" />
+        <polygon points="24,24 38,25 31,36" fill="#FB923C" fill-opacity="0.42" />
+      </g>
+      <rect x="22.8" y="9" width="2.4" height="22" rx="1.2" fill="#4C1D95" fill-opacity="0.65" />
+    </svg>
+
+    <!-- 2. Sederhana (Plum + Teal) -->
+    <svg class="bg-bf h-10 w-10" data-bf="1" viewBox="0 0 48 40"
+         style="--bs:0.88;--bo:0.38;--bblur:0.3px;--flap:3.7s;--flap-delay:-1.6s;">
+      <g class="wing-l">
+        <polygon points="24,20 5,6 9,22 24,24" fill="url(#bfGradPlumTeal)" />
+        <polygon points="24,24 10,25 16,35" fill="#2DD4BF" fill-opacity="0.38" />
+      </g>
+      <g class="wing-r">
+        <polygon points="24,20 43,6 39,22 24,24" fill="url(#bfGradPlumTeal)" />
+        <polygon points="24,24 38,25 32,35" fill="#A21CAF" fill-opacity="0.38" />
+      </g>
+      <rect x="22.8" y="10" width="2.4" height="20" rx="1.2" fill="#0F766E" fill-opacity="0.6" />
+    </svg>
+
+    <!-- 3. Kecil & kabur di belakang (Depth layer) -->
+    <svg class="bg-bf h-8 w-8" data-bf="2" viewBox="0 0 48 40"
+         style="--bs:0.66;--bo:0.26;--bblur:1.6px;--flap:4s;--flap-delay:-2.5s;">
+      <g class="wing-l">
+        <polygon points="24,20 5,6 9,22 24,24" fill="url(#bfGradTangerineTeal)" />
+        <polygon points="24,24 10,25 16,35" fill="#F3B8DC" fill-opacity="0.35" />
+      </g>
+      <g class="wing-r">
+        <polygon points="24,20 43,6 39,22 24,24" fill="url(#bfGradTangerineTeal)" />
+        <polygon points="24,24 38,25 32,35" fill="#2DD4BF" fill-opacity="0.35" />
+      </g>
+      <rect x="22.8" y="10" width="2.4" height="20" rx="1.2" fill="#701A75" fill-opacity="0.5" />
+    </svg>
+
+    <!-- 4. Aksen (Magenta + Teal) -->
+    <svg class="bg-bf h-9 w-9" data-bf="3" viewBox="0 0 48 40"
+         style="--bs:0.78;--bo:0.34;--bblur:0.6px;--flap:2.7s;--flap-delay:-0.9s;">
+      <g class="wing-l">
+        <polygon points="24,20 5,6 9,22 24,24" fill="url(#bfGradMagentaTangerine)" />
+        <polygon points="24,24 10,25 16,35" fill="#2DD4BF" fill-opacity="0.35" />
+      </g>
+      <g class="wing-r">
+        <polygon points="24,20 43,6 39,22 24,24" fill="url(#bfGradPlumTeal)" />
+        <polygon points="24,24 38,25 32,35" fill="#FB923C" fill-opacity="0.35" />
+      </g>
+      <rect x="22.8" y="10" width="2.4" height="20" rx="1.2" fill="#1B1220" fill-opacity="0.5" />
+    </svg>
+  </div>
 
   <!-- Desktop Chapter Scrubber -->
   <aside id="chapterScrubber" aria-label="Section quick jump" class="fixed right-3 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-2 rounded-full border border-berry-petal/80 bg-white/85 p-1.5 shadow-lg backdrop-blur-md xl:flex">
@@ -443,7 +563,7 @@
     </div>
   </header>
 
-  <main>
+  <main class="relative z-10">
     <!-- PROFILE & PROFESSIONAL OVERVIEW -->
     <section id="profile" class="reveal-item py-12 sm:py-16">
       <div class="crop-frame mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-12 lg:items-end">
@@ -1162,7 +1282,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-berry-petal/80 bg-white/85 py-8 text-center text-xs font-semibold text-ink-muted">
+  <footer class="relative z-10 border-t border-berry-petal/80 bg-white/85 py-8 text-center text-xs font-semibold text-ink-muted">
     <p>© 2026 Nur Syamimi Batrisya binti Supriyan · SCST1133 Data Engineering Ecosystem E-Portfolio · UTM</p>
   </footer>
 
@@ -1276,6 +1396,89 @@
 
   <script>
     if (window.lucide) lucide.createIcons();
+
+    // Background Origami Data-Butterflies: drift + gentle cursor avoidance
+    (() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const els = Array.from(document.querySelectorAll('.bg-bf[data-bf]'));
+      if (!els.length) return;
+
+      const vw = () => window.innerWidth || 1200;
+      const vh = () => window.innerHeight || 800;
+
+      const state = els.map((el, i) => ({
+        el,
+        x: vw() * (0.15 + i * 0.22),
+        y: vh() * (0.2 + (i % 2) * 0.45),
+        vx: 0,
+        vy: 0,
+        phase: i * 1.7,
+        speed: 0.00032 + i * 0.00007,
+        ampX: 90 + i * 35,
+        ampY: 60 + (i % 2) * 45,
+        angle: 0
+      }));
+
+      const pointer = { x: -9999, y: -9999, active: false };
+      if (finePointer) {
+        window.addEventListener('pointermove', (e) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          pointer.active = true;
+        }, { passive: true });
+        window.addEventListener('pointerleave', () => { pointer.active = false; });
+      }
+
+      let t0 = performance.now();
+      function tick(now) {
+        const dt = Math.min(32, now - t0);
+        t0 = now;
+
+        for (const s of state) {
+          const baseX = (vw() * (0.18 + s.phase * 0.14)) % Math.max(240, vw() - 120);
+          const baseY = vh() * (0.25 + ((Math.floor(s.phase) % 3) * 0.22));
+          const targetX = baseX + Math.cos(now * s.speed + s.phase) * s.ampX;
+          const targetY = baseY + Math.sin(now * s.speed * 1.25 + s.phase) * s.ampY;
+
+          let repX = 0;
+          let repY = 0;
+          if (pointer.active && !reducedMotion) {
+            const dx = s.x - pointer.x;
+            const dy = s.y - pointer.y;
+            const dist = Math.hypot(dx, dy);
+            const radius = 175;
+            if (dist > 0.001 && dist < radius) {
+              const force = Math.pow((radius - dist) / radius, 1.6) * 0.55;
+              repX = (dx / dist) * force * dt;
+              repY = (dy / dist) * force * dt;
+            }
+          }
+
+          if (!reducedMotion) {
+            s.vx = (s.vx + (targetX - s.x) * 0.00045 * dt + repX) * 0.92;
+            s.vy = (s.vy + (targetY - s.y) * 0.00045 * dt + repY) * 0.92;
+            s.x += s.vx;
+            s.y += s.vy;
+            const targetAngle = (Math.atan2(s.vy, s.vx) * 180) / Math.PI + 90;
+            s.angle += (targetAngle - s.angle) * 0.08;
+          } else {
+            s.x = baseX;
+            s.y = baseY;
+          }
+
+          const clampedX = Math.min(Math.max(12, s.x), vw() - 60);
+          const clampedY = Math.min(Math.max(64, s.y), vh() - 60);
+          s.el.style.setProperty('--bx', `${clampedX.toFixed(1)}px`);
+          s.el.style.setProperty('--by', `${clampedY.toFixed(1)}px`);
+          s.el.style.setProperty('--br', `${s.angle.toFixed(1)}deg`);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
 
     // Cursor spotlight (desktop)
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
