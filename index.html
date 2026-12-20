@@ -251,25 +251,6 @@
       filter: drop-shadow(0 6px 10px rgba(2, 132, 199, 0.22));
     }
 
-    /* Cursor Caustic Ripple + Micro-Bubble Trail */
-    #causticRing {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 72px;
-      height: 72px;
-      margin-left: -36px;
-      margin-top: -36px;
-      border-radius: 9999px;
-      border: 1.5px solid rgba(20, 184, 166, 0.42);
-      background: radial-gradient(circle, rgba(224, 247, 250, 0.26) 0%, transparent 72%);
-      pointer-events: none;
-      z-index: 20;
-      opacity: 0;
-      transform: translate3d(-200px, -200px, 0) scale(0.75);
-      transition: opacity 0.25s ease;
-    }
-
     @keyframes trailBubblePop {
       0% { transform: translate3d(0, 0, 0) scale(0.5); opacity: 0.85; }
       100% { transform: translate3d(var(--tx, 6px), -44px, 0) scale(1.15); opacity: 0; }
