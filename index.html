@@ -24,31 +24,27 @@
           },
           colors: {
             ink: {
-              DEFAULT: '#1B1220',
-              muted: '#4A3D54',
-              subtle: '#756680'
+              DEFAULT: '#0B2545',
+              muted: '#335C67',
+              subtle: '#5C7A89'
             },
-            berry: {
-              soft: '#FCE7F3',
-              petal: '#F3B8DC',
-              DEFAULT: '#9D174D',
-              deep: '#701A75',
-              bright: '#EA580C'
+            ocean: {
+              soft: '#E0F7FA',
+              petal: '#B2EBF2',
+              DEFAULT: '#0284C7',
+              deep: '#0F4C81',
+              bright: '#F28482'
             },
-            plum: {
-              soft: '#EDE9FE',
-              deep: '#4C1D95',
-              accent: '#7C3AED'
-            },
-            mint: {
+            aqua: {
               soft: '#CCFBF1',
-              deep: '#0F766E'
+              deep: '#0F766E',
+              accent: '#14B8A6'
             },
-            peach: {
-              soft: '#FFEDD5',
-              deep: '#C2410C'
+            coral: {
+              soft: '#FFE5D9',
+              deep: '#C05640'
             },
-            sky: {
+            lagoon: {
               soft: '#E0F2FE',
               deep: '#0369A1'
             }
@@ -65,70 +61,72 @@
     }
 
     body {
-      color: #1B1220;
-      background-color: #FFFBF5;
+      color: #0B2545;
+      background-color: #F4FBFC;
       overflow-x: clip;
     }
 
-    /* Vibrant Editorial Ambient Blobs + Spotlight */
+    /* Serene Aquarium Ambient Stage + Caustic Spotlight */
     .editorial-stage {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: -2;
       background:
-        radial-gradient(circle 520px at var(--spot-x) var(--spot-y), rgba(234, 88, 12, 0.16), transparent 65%),
-        linear-gradient(180deg, #FFFBF5 0%, #FDF4FA 50%, #F2FBF9 100%);
+        radial-gradient(circle 540px at var(--spot-x) var(--spot-y), rgba(45, 212, 191, 0.22), transparent 65%),
+        radial-gradient(circle 320px at var(--spot-x) var(--spot-y), rgba(255, 255, 255, 0.45), transparent 55%),
+        linear-gradient(180deg, #F4FBFC 0%, #E6F6FA 52%, #DCF2F5 100%);
     }
 
     @keyframes blobDriftA {
       0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
-      50% { transform: translate(45px, -30px) scale(1.08) rotate(12deg); }
+      50% { transform: translate(42px, -26px) scale(1.07) rotate(10deg); }
     }
 
     @keyframes blobDriftB {
       0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
-      50% { transform: translate(-50px, 35px) scale(1.12) rotate(-14deg); }
+      50% { transform: translate(-46px, 32px) scale(1.1) rotate(-12deg); }
     }
 
     .blob {
       position: fixed;
       border-radius: 9999px;
-      filter: blur(78px);
+      filter: blur(82px);
       pointer-events: none;
       z-index: -1;
-      opacity: 0.56;
+      opacity: 0.5;
     }
 
-    .blob-magenta {
-      width: 380px;
-      height: 380px;
+    .blob-aqua {
+      width: 390px;
+      height: 390px;
       top: -90px;
       left: -80px;
-      background: radial-gradient(circle, #E879F9, #A21CAF);
-      animation: blobDriftA 16s ease-in-out infinite;
-    }
-
-    .blob-tangerine {
-      width: 420px;
-      height: 420px;
-      top: 18%;
-      right: -120px;
-      background: radial-gradient(circle, #FB923C, #EA580C);
-      animation: blobDriftB 19s ease-in-out infinite;
+      background: radial-gradient(circle, #67E8F9, #0284C7);
+      animation: blobDriftA 18s ease-in-out infinite;
     }
 
     .blob-teal {
-      width: 360px;
-      height: 360px;
-      bottom: -100px;
-      left: 22%;
-      background: radial-gradient(circle, #2DD4BF, #0D9488);
-      animation: blobDriftA 22s ease-in-out infinite reverse;
+      width: 430px;
+      height: 430px;
+      top: 20%;
+      right: -120px;
+      background: radial-gradient(circle, #5EEAD4, #0F766E);
+      animation: blobDriftB 21s ease-in-out infinite;
     }
 
-    /* Background Layer: Bokeh Bubbles Only (Ribbons Removed) */
-    .bg-backdrop-fx {
+    .blob-coral {
+      width: 320px;
+      height: 320px;
+      bottom: -95px;
+      left: 20%;
+      background: radial-gradient(circle, #FECACA, #F28482);
+      opacity: 0.34;
+      animation: blobDriftA 24s ease-in-out infinite reverse;
+    }
+
+    /* Aquarium Background Layer: Translucent Fish, Kelp, Micro-Bubbles & Interactive Seahorse */
+    .aquarium-fx {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -136,27 +134,155 @@
       overflow: hidden;
     }
 
-    .bg-bubble {
+    .aqua-fish {
       position: absolute;
       top: 0;
       left: 0;
-      border-radius: 9999px;
-      transform: translate3d(var(--bx, 12vw), var(--by, 24vh), 0) scale(var(--bs, 1));
-      opacity: var(--bo, 0.78);
-      filter: blur(var(--bblur, 0px)) drop-shadow(0 12px 24px rgba(112, 26, 117, 0.16));
+      width: 78px;
+      height: 38px;
+      opacity: 0.38;
+      transform: translate3d(var(--fx, 15vw), var(--fy, 28vh), 0) scaleX(var(--fdir, 1));
+      filter: drop-shadow(0 6px 12px rgba(15, 76, 129, 0.12));
       will-change: transform;
     }
 
-    .bg-bubble::after {
-      content: "";
+    @keyframes kelpSwayA {
+      0%, 100% { transform: rotate(-3.5deg) translateX(0); }
+      50% { transform: rotate(4.5deg) translateX(4px); }
+    }
+
+    @keyframes kelpSwayB {
+      0%, 100% { transform: rotate(3deg) translateX(0); }
+      50% { transform: rotate(-4.5deg) translateX(-4px); }
+    }
+
+    .aqua-kelp {
       position: absolute;
-      top: 14%;
-      left: 18%;
-      width: 34%;
-      height: 22%;
+      bottom: -8px;
+      transform-origin: bottom center;
+      opacity: 0.24;
+      pointer-events: none;
+    }
+
+    .aqua-kelp--a { left: 4%; height: 150px; animation: kelpSwayA 9s ease-in-out infinite; }
+    .aqua-kelp--b { left: 9%; height: 112px; animation: kelpSwayB 11s ease-in-out infinite; }
+    .aqua-kelp--c { right: 5%; height: 142px; animation: kelpSwayB 10s ease-in-out infinite; }
+    .aqua-kelp--d { right: 10.5%; height: 104px; animation: kelpSwayA 12s ease-in-out infinite; }
+
+    @keyframes bubbleRise {
+      0% { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0; }
+      18% { opacity: 0.65; }
+      82% { opacity: 0.45; }
+      100% { transform: translate3d(var(--drift, 14px), -108vh, 0) scale(1.1); opacity: 0; }
+    }
+
+    .aqua-bubble {
+      position: absolute;
+      bottom: -24px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.55);
-      transform: rotate(-28deg);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.7), rgba(103, 232, 249, 0.22));
+      animation: bubbleRise var(--dur, 14s) linear var(--delay, 0s) infinite;
+      will-change: transform, opacity;
+    }
+
+    /* Interactive Seahorse Easter Egg */
+    .seahorse-egg {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 7.75rem;
+      z-index: 28;
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(2, 132, 199, 0.35);
+      border-radius: 9999px;
+      padding: 8px 10px;
+      box-shadow: 0 10px 24px rgba(15, 76, 129, 0.14);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .seahorse-egg:hover {
+      transform: translateY(-3px) scale(1.04);
+      border-color: #F28482;
+    }
+
+    @keyframes seahorseBob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-4px) rotate(4deg); }
+    }
+
+    .seahorse-egg svg {
+      width: 28px;
+      height: 36px;
+      animation: seahorseBob 4.2s ease-in-out infinite;
+    }
+
+    @keyframes babySwimUp {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.45) rotate(-8deg);
+        opacity: 0;
+      }
+      18% {
+        opacity: 0.92;
+      }
+      65% {
+        transform: translate3d(var(--bx, -26px), -95px, 0) scale(0.85) rotate(10deg);
+        opacity: 0.75;
+      }
+      100% {
+        transform: translate3d(var(--bx2, 12px), -180px, 0) scale(0.6) rotate(-6deg);
+        opacity: 0;
+      }
+    }
+
+    .baby-seahorse {
+      position: fixed;
+      z-index: 32;
+      pointer-events: none;
+      width: 22px;
+      height: 28px;
+      animation: babySwimUp 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(0 6px 10px rgba(2, 132, 199, 0.22));
+    }
+
+    /* Cursor Caustic Ripple + Micro-Bubble Trail */
+    #causticRing {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 72px;
+      height: 72px;
+      margin-left: -36px;
+      margin-top: -36px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(20, 184, 166, 0.42);
+      background: radial-gradient(circle, rgba(224, 247, 250, 0.26) 0%, transparent 72%);
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0;
+      transform: translate3d(-200px, -200px, 0) scale(0.75);
+      transition: opacity 0.25s ease;
+    }
+
+    @keyframes trailBubblePop {
+      0% { transform: translate3d(0, 0, 0) scale(0.5); opacity: 0.85; }
+      100% { transform: translate3d(var(--tx, 6px), -44px, 0) scale(1.15); opacity: 0; }
+    }
+
+    .cursor-bubble {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 22;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), rgba(45, 212, 191, 0.28));
+      animation: trailBubblePop 1.05s ease-out forwards;
     }
 
     /* Editorial Crop Brackets & Telemetry Ticks around Profile Card */
@@ -171,8 +297,8 @@
     }
 
     @keyframes tickPulseRail {
-      0%, 100% { opacity: 0.55; }
-      50% { opacity: 0.95; }
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
     }
 
     .profile-crop-ticks {
@@ -190,36 +316,32 @@
     }
 
     .profile-tick-corner--tl {
-      top: 0;
-      left: 0;
-      border-top: 2.5px solid #701A75;
-      border-left: 2.5px solid #701A75;
+      top: 0; left: 0;
+      border-top: 2.5px solid #0F4C81;
+      border-left: 2.5px solid #0F4C81;
       border-top-left-radius: 18px;
     }
 
     .profile-tick-corner--tr {
-      top: 0;
-      right: 0;
-      border-top: 2.5px solid #EA580C;
-      border-right: 2.5px solid #EA580C;
+      top: 0; right: 0;
+      border-top: 2.5px solid #F28482;
+      border-right: 2.5px solid #F28482;
       border-top-right-radius: 18px;
       animation-delay: -1.8s;
     }
 
     .profile-tick-corner--bl {
-      bottom: 0;
-      left: 0;
-      border-bottom: 2.5px solid #0D9488;
-      border-left: 2.5px solid #0D9488;
+      bottom: 0; left: 0;
+      border-bottom: 2.5px solid #0F766E;
+      border-left: 2.5px solid #0F766E;
       border-bottom-left-radius: 12px;
       animation-delay: -3.6s;
     }
 
     .profile-tick-corner--br {
-      bottom: 0;
-      right: 0;
-      border-bottom: 2.5px solid #4C1D95;
-      border-right: 2.5px solid #4C1D95;
+      bottom: 0; right: 0;
+      border-bottom: 2.5px solid #0284C7;
+      border-right: 2.5px solid #0284C7;
       border-bottom-right-radius: 12px;
       animation-delay: -5.4s;
     }
@@ -233,35 +355,160 @@
       font-size: 9px;
       font-weight: 700;
       letter-spacing: 0.14em;
-      color: #701A75;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(112, 26, 117, 0.22);
-      padding: 2px 7px;
+      color: #0F4C81;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(15, 76, 129, 0.22);
+      padding: 2px 8px;
       border-radius: 9999px;
       animation: tickPulseRail 6s ease-in-out infinite;
     }
 
-    .profile-tick-rail--top {
-      top: -9px;
-      left: 34px;
-    }
-
+    .profile-tick-rail--top { top: -9px; left: 32px; }
     .profile-tick-rail--bottom {
-      bottom: -9px;
-      right: 28px;
+      bottom: -9px; right: 26px;
       color: #0F766E;
       border-color: rgba(15, 118, 110, 0.28);
     }
 
     .profile-tick-dot {
-      height: 5px;
-      width: 5px;
+      height: 5px; width: 5px; border-radius: 9999px;
+      background: #F28482;
+    }
+
+    /* Interactive Scallop Pearl Shell Profile Frame */
+    .pearl-shell-stage {
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      border-radius: 6.5rem 6.5rem 1.75rem 1.75rem;
+      overflow: hidden;
+      background: linear-gradient(180deg, #E0F7FA 0%, #FFFFFF 55%, #CCFBF1 100%);
+      border: 1.5px solid rgba(2, 132, 199, 0.28);
+    }
+
+    .pearl-shell-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease;
+    }
+
+    .pearl-shell-stage.is-closed .pearl-shell-photo {
+      transform: scale(1.06);
+      filter: blur(2px) brightness(0.92);
+    }
+
+    .pearl-shell-lid {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+    }
+
+    .pearl-shell-stage:not(.is-closed) .pearl-shell-lid {
+      transform: perspective(700px) rotateX(118deg) translateY(-16%);
+      opacity: 0.22;
+    }
+
+    .pearl-shell-rim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 36%;
+      z-index: 5;
+      pointer-events: none;
+      transform-origin: bottom center;
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    }
+
+    .pearl-shell-stage:not(.is-closed) .pearl-shell-rim {
+      transform: translateY(68%);
+      opacity: 0.35;
+    }
+
+    @keyframes pearlShimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); opacity: 0; }
+      35% { opacity: 0.95; }
+      100% { transform: translateX(180%) skewX(-20deg); opacity: 0; }
+    }
+
+    .pearl-shimmer-beam {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(
+        105deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.15) 38%,
+        rgba(224, 247, 250, 0.85) 50%,
+        rgba(254, 202, 202, 0.35) 58%,
+        transparent 75%
+      );
+    }
+
+    .pearl-shell-stage.is-shimmering .pearl-shimmer-beam {
+      animation: pearlShimmerSweep 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes twinkleSpark {
+      0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+      50% { transform: scale(1.25) rotate(45deg); opacity: 1; }
+    }
+
+    .pearl-spark {
+      position: absolute;
+      z-index: 9;
+      pointer-events: none;
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+    }
+
+    .pearl-spark::before,
+    .pearl-spark::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #FFFFFF;
       border-radius: 9999px;
-      background: #EA580C;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 18px rgba(103, 232, 249, 0.85);
+    }
+    .pearl-spark::before { transform: scaleX(0.22); }
+    .pearl-spark::after { transform: scaleY(0.22); }
+
+    .pearl-shell-stage.is-shimmering .pearl-spark {
+      animation: twinkleSpark 1.35s ease-out forwards;
+    }
+
+    .pearl-hint-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      z-index: 12;
+      pointer-events: none;
+      white-space: nowrap;
+      border-radius: 9999px;
+      border: 1px solid rgba(2, 132, 199, 0.3);
+      background: rgba(255, 255, 255, 0.94);
+      padding: 4px 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #0F4C81;
+      box-shadow: 0 6px 16px rgba(15, 76, 129, 0.14);
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
     .title-highlight {
-      background-image: linear-gradient(110deg, rgba(234, 88, 12, 0.25) 0%, rgba(162, 28, 175, 0.22) 55%, rgba(45, 212, 191, 0.35) 100%);
+      background-image: linear-gradient(110deg, rgba(2, 132, 199, 0.2) 0%, rgba(20, 184, 166, 0.26) 58%, rgba(242, 132, 130, 0.28) 100%);
       background-repeat: no-repeat;
       background-size: 100% 42%;
       background-position: 0 90%;
@@ -287,8 +534,8 @@
       overflow: hidden;
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(10px);
-      border: 1.5px solid rgba(112, 26, 117, 0.18);
-      box-shadow: 0 16px 34px -16px rgba(112, 26, 117, 0.2), 0 4px 12px rgba(234, 88, 12, 0.06);
+      border: 1.5px solid rgba(2, 132, 199, 0.18);
+      box-shadow: 0 16px 34px -16px rgba(15, 76, 129, 0.18), 0 4px 12px rgba(20, 184, 166, 0.08);
       transform-style: preserve-3d;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
                   border-color 0.24s ease,
@@ -299,8 +546,8 @@
     .wow-card:hover {
       transform: translateY(-6px);
       background: rgba(255, 255, 255, 0.99);
-      border-color: #EA580C;
-      box-shadow: 0 24px 44px -16px rgba(112, 26, 117, 0.28), 0 8px 18px rgba(234, 88, 12, 0.14);
+      border-color: #0284C7;
+      box-shadow: 0 24px 44px -16px rgba(15, 76, 129, 0.25), 0 8px 18px rgba(20, 184, 166, 0.14);
     }
 
     .wow-card::after {
@@ -308,7 +555,7 @@
       position: absolute;
       inset: 0;
       transform: translateX(-120%) skewX(-18deg);
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
@@ -344,7 +591,7 @@
 
     .wow-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 22px -8px rgba(112, 26, 117, 0.28);
+      box-shadow: 0 10px 22px -8px rgba(15, 76, 129, 0.25);
     }
 
     .wow-pop {
@@ -372,13 +619,13 @@
     }
 
     .nav-active {
-      background: linear-gradient(135deg, #701A75, #EA580C);
+      background: linear-gradient(135deg, #0F4C81, #0D9488);
       color: #FFFFFF !important;
       border-color: transparent;
     }
 
     .lab-accent-bar {
-      border-left: 5px solid #EA580C;
+      border-left: 5px solid #0D9488;
     }
 
     main section[id] {
@@ -398,19 +645,19 @@
       border-radius: 1.5rem;
       opacity: 0.7;
       background:
-        linear-gradient(to right, rgba(112,26,117,0.7) 16px, transparent 16px) 0 0 / 100% 2px no-repeat,
-        linear-gradient(to bottom, rgba(112,26,117,0.7) 16px, transparent 16px) 0 0 / 2px 100% no-repeat,
-        linear-gradient(to left, rgba(234,88,12,0.75) 16px, transparent 16px) 100% 0 / 100% 2px no-repeat,
-        linear-gradient(to bottom, rgba(234,88,12,0.75) 16px, transparent 16px) 100% 0 / 2px 100% no-repeat,
+        linear-gradient(to right, rgba(15,76,129,0.65) 16px, transparent 16px) 0 0 / 100% 2px no-repeat,
+        linear-gradient(to bottom, rgba(15,76,129,0.65) 16px, transparent 16px) 0 0 / 2px 100% no-repeat,
+        linear-gradient(to left, rgba(242,132,130,0.75) 16px, transparent 16px) 100% 0 / 100% 2px no-repeat,
+        linear-gradient(to bottom, rgba(242,132,130,0.75) 16px, transparent 16px) 100% 0 / 2px 100% no-repeat,
         linear-gradient(to right, rgba(13,148,136,0.75) 16px, transparent 16px) 0 100% / 100% 2px no-repeat,
         linear-gradient(to top, rgba(13,148,136,0.75) 16px, transparent 16px) 0 100% / 2px 100% no-repeat,
-        linear-gradient(to left, rgba(112,26,117,0.7) 16px, transparent 16px) 100% 100% / 100% 2px no-repeat,
-        linear-gradient(to top, rgba(112,26,117,0.7) 16px, transparent 16px) 100% 100% / 2px 100% no-repeat;
+        linear-gradient(to left, rgba(2,132,199,0.7) 16px, transparent 16px) 100% 100% / 100% 2px no-repeat,
+        linear-gradient(to top, rgba(2,132,199,0.7) 16px, transparent 16px) 100% 100% / 2px 100% no-repeat;
     }
 
     /* Chapter Scrubber (desktop) */
     #chapterScrubber a.is-current {
-      background: #701A75;
+      background: #0F4C81;
       color: #fff;
       transform: scale(1.12);
     }
@@ -439,8 +686,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: conic-gradient(#EA580C var(--pct, 0%), rgba(112,26,117,0.16) 0);
-      box-shadow: 0 8px 20px rgba(112, 26, 117, 0.2);
+      background: conic-gradient(#0D9488 var(--pct, 0%), rgba(15,76,129,0.16) 0);
+      box-shadow: 0 8px 20px rgba(15, 76, 129, 0.2);
       opacity: 0;
       transform: translateY(10px) scale(0.92);
       pointer-events: none;
@@ -456,7 +703,7 @@
       height: 36px;
       border-radius: 9999px;
       background: rgba(255,255,255,0.96);
-      color: #701A75;
+      color: #0F4C81;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -466,133 +713,181 @@
 
     @media (prefers-reduced-motion: reduce) {
       .blob, .wow-card, .wow-btn, .wow-pop, .reveal-item, #orbitalTop,
-      .bg-bubble, .profile-tick-corner, .profile-tick-rail {
+      .aqua-fish, .aqua-kelp, .aqua-bubble, .seahorse-egg svg, .baby-seahorse,
+      .cursor-bubble, .profile-tick-corner, .profile-tick-rail,
+      .pearl-shell-lid, .pearl-shell-rim, .pearl-shimmer-beam, .pearl-spark {
         animation: none !important;
         transition: none !important;
       }
+      #causticRing { display: none !important; }
       .wow-card { transform: none !important; }
       .wow-card::after { display: none; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-berry-soft selection:text-berry-deep">
+<body class="antialiased selection:bg-ocean-soft selection:text-ocean-deep">
 
-  <!-- Vibrant Editorial Backdrop -->
+  <!-- Serene Aquarium Backdrop -->
   <div class="editorial-stage" aria-hidden="true"></div>
-  <div class="blob blob-magenta" aria-hidden="true"></div>
-  <div class="blob blob-tangerine" aria-hidden="true"></div>
+  <div class="blob blob-aqua" aria-hidden="true"></div>
   <div class="blob blob-teal" aria-hidden="true"></div>
+  <div class="blob blob-coral" aria-hidden="true"></div>
 
-  <!-- Background Bokeh Bubbles Only -->
-  <div class="bg-backdrop-fx" aria-hidden="true">
-    <!-- 1. Magenta + Tangerine (Hero depth) -->
-    <div class="bg-bubble h-24 w-24" data-bub="0"
-         style="--bs:1.05;--bo:0.78;--bblur:0px;background:radial-gradient(circle at 30% 28%, rgba(255,255,255,0.45), rgba(234,88,12,0.72) 52%, rgba(112,26,117,0.84));border:2px solid rgba(112,26,117,0.42);"></div>
+  <!-- Caustic Cursor Ripple -->
+  <div id="causticRing" aria-hidden="true"></div>
 
-    <!-- 2. Plum + Teal -->
-    <div class="bg-bubble h-20 w-20" data-bub="1"
-         style="--bs:0.95;--bo:0.74;--bblur:0.4px;background:radial-gradient(circle at 30% 28%, rgba(255,255,255,0.42), rgba(13,148,136,0.74) 55%, rgba(76,29,149,0.84));border:2px solid rgba(15,118,110,0.45);"></div>
+  <!-- Aquarium Background Layer: Minimalist Fish, Swaying Kelp & Micro-Bubbles -->
+  <div class="aquarium-fx" aria-hidden="true">
+    <!-- 3 Minimalist Translucent Fish (cursor avoidance) -->
+    <svg class="aqua-fish" data-fish="0" viewBox="0 0 120 56">
+      <path d="M12,28 C28,10 62,10 86,28 C62,46 28,46 12,28 Z" fill="rgba(2, 132, 199, 0.42)" />
+      <path d="M84,28 L112,12 L104,28 L112,44 Z" fill="rgba(20, 184, 166, 0.48)" />
+      <circle cx="30" cy="25" r="3" fill="rgba(255, 255, 255, 0.78)" />
+    </svg>
 
-    <!-- 3. Kecil & kabur di belakang (Depth layer) -->
-    <div class="bg-bubble h-14 w-14" data-bub="2"
-         style="--bs:0.75;--bo:0.56;--bblur:2.4px;background:radial-gradient(circle at 30% 28%, rgba(255,255,255,0.35), rgba(232,121,249,0.72) 55%, rgba(234,88,12,0.76));border:1.5px solid rgba(162,28,175,0.35);"></div>
+    <svg class="aqua-fish" data-fish="1" viewBox="0 0 120 56" style="width:62px;height:30px;opacity:0.32;">
+      <path d="M12,28 C28,12 62,12 86,28 C62,44 28,44 12,28 Z" fill="rgba(15, 118, 110, 0.45)" />
+      <path d="M84,28 L112,14 L104,28 L112,42 Z" fill="rgba(103, 232, 249, 0.55)" />
+      <circle cx="30" cy="25" r="2.8" fill="rgba(255, 255, 255, 0.75)" />
+    </svg>
 
-    <!-- 4. Tangerine + Berry -->
-    <div class="bg-bubble h-16 w-16" data-bub="3"
-         style="--bs:0.86;--bo:0.70;--bblur:0.8px;background:radial-gradient(circle at 30% 28%, rgba(255,255,255,0.45), rgba(251,146,60,0.78) 54%, rgba(157,23,77,0.82));border:2px solid rgba(194,65,12,0.45);"></div>
+    <svg class="aqua-fish" data-fish="2" viewBox="0 0 120 56" style="width:52px;height:26px;opacity:0.28;">
+      <path d="M12,28 C28,13 62,13 86,28 C62,43 28,43 12,28 Z" fill="rgba(15, 76, 129, 0.36)" />
+      <path d="M84,28 L112,15 L104,28 L112,41 Z" fill="rgba(242, 132, 130, 0.36)" />
+    </svg>
 
-    <!-- 5. Teal + Plum (Soft accent) -->
-    <div class="bg-bubble h-12 w-12" data-bub="4"
-         style="--bs:0.72;--bo:0.62;--bblur:1.5px;background:radial-gradient(circle at 30% 28%, rgba(255,255,255,0.4), rgba(45,212,191,0.75) 55%, rgba(76,29,149,0.78));border:1.5px solid rgba(76,29,149,0.35);"></div>
+    <!-- Swaying Kelp / Seaweed -->
+    <svg class="aqua-kelp aqua-kelp--a" viewBox="0 0 60 200">
+      <path d="M30,200 Q12,150 32,105 T26,12" fill="none" stroke="#0F766E" stroke-width="10" stroke-linecap="round" />
+    </svg>
+    <svg class="aqua-kelp aqua-kelp--b" viewBox="0 0 60 200">
+      <path d="M30,200 Q46,155 24,110 T34,26" fill="none" stroke="#0284C7" stroke-width="8" stroke-linecap="round" />
+    </svg>
+    <svg class="aqua-kelp aqua-kelp--c" viewBox="0 0 60 200">
+      <path d="M30,200 Q48,145 28,96 T32,16" fill="none" stroke="#0F766E" stroke-width="10" stroke-linecap="round" />
+    </svg>
+    <svg class="aqua-kelp aqua-kelp--d" viewBox="0 0 60 200">
+      <path d="M30,200 Q14,158 34,115 T24,34" fill="none" stroke="#0284C7" stroke-width="8" stroke-linecap="round" />
+    </svg>
+
+    <!-- Rising Micro-Bubbles -->
+    <span class="aqua-bubble h-3 w-3" style="left:14%;--dur:15s;--delay:0s;--drift:18px;"></span>
+    <span class="aqua-bubble h-2 w-2" style="left:28%;--dur:12s;--delay:3s;--drift:-14px;"></span>
+    <span class="aqua-bubble h-4 w-4" style="left:52%;--dur:18s;--delay:6s;--drift:20px;"></span>
+    <span class="aqua-bubble h-2.5 w-2.5" style="left:73%;--dur:13s;--delay:2s;--drift:-16px;"></span>
+    <span class="aqua-bubble h-3.5 w-3.5" style="left:86%;--dur:16s;--delay:8s;--drift:12px;"></span>
   </div>
 
+  <!-- Interactive Seahorse Easter Egg (Click to spawn baby seahorses) -->
+  <button
+    id="seahorseBtn"
+    type="button"
+    class="seahorse-egg"
+    title="Click seahorse to release baby seahorses"
+    aria-label="Interactive seahorse — click to spawn baby seahorses"
+  >
+    <svg viewBox="0 0 48 64" aria-hidden="true">
+      <path
+        d="M27,7 C33,7 37,11 37,16 C37,19 35,21 32,22 L39,24 L33,27 C37,31 39,37 35,43 C32,48 25,50 23,55 C22,58 26,60 29,58 C31,56 30,53 28,53"
+        fill="none"
+        stroke="#0F4C81"
+        stroke-width="3.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <circle cx="31" cy="14" r="1.8" fill="#F28482" />
+      <path d="M19,26 L12,23 L14,31 L19,32 Z" fill="rgba(20,184,166,0.55)" />
+    </svg>
+    <span class="font-mono text-[8px] font-bold tracking-wider text-ocean-deep">SPAWN</span>
+  </button>
+
   <!-- Desktop Chapter Scrubber -->
-  <aside id="chapterScrubber" aria-label="Section quick jump" class="fixed right-3 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-2 rounded-full border border-berry-petal/80 bg-white/85 p-1.5 shadow-lg backdrop-blur-md xl:flex">
-    <a href="#profile" data-scrubber="profile" title="Profile" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-berry-soft">01</a>
-    <a href="#journey" data-scrubber="journey" title="Learning Journey" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-plum-soft">02</a>
-    <a href="#artifacts" data-scrubber="artifacts" title="Work & Evidence" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-mint-soft">03</a>
-    <a href="#reflection" data-scrubber="reflection" title="Reflection" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-peach-soft">04</a>
-    <a href="#summary" data-scrubber="summary" title="Summary" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-sky-soft">05</a>
-    <a href="#sources" data-scrubber="sources" title="Sources" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-berry-soft">06</a>
+  <aside id="chapterScrubber" aria-label="Section quick jump" class="fixed right-3 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-2 rounded-full border border-ocean-petal/90 bg-white/85 p-1.5 shadow-lg backdrop-blur-md xl:flex">
+    <a href="#profile" data-scrubber="profile" title="Profile" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-ocean-soft">01</a>
+    <a href="#journey" data-scrubber="journey" title="Learning Journey" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-aqua-soft">02</a>
+    <a href="#artifacts" data-scrubber="artifacts" title="Work & Evidence" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-lagoon-soft">03</a>
+    <a href="#reflection" data-scrubber="reflection" title="Reflection" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-coral-soft">04</a>
+    <a href="#summary" data-scrubber="summary" title="Summary" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-ocean-soft">05</a>
+    <a href="#sources" data-scrubber="sources" title="Sources" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-aqua-soft">06</a>
   </aside>
 
   <!-- Telemetry corner badge -->
-  <div id="telemetryPill" class="pointer-events-none fixed bottom-4 right-4 z-30 hidden items-center gap-2 rounded-full border border-berry-petal bg-white/95 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-berry-deep shadow-md backdrop-blur-xs sm:flex">
-    <span class="h-2 w-2 rounded-full bg-berry-bright animate-pulse"></span>
+  <div id="telemetryPill" class="pointer-events-none fixed bottom-4 right-4 z-30 hidden items-center gap-2 rounded-full border border-ocean-petal bg-white/95 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-ocean-deep shadow-md backdrop-blur-xs sm:flex">
+    <span class="h-2 w-2 rounded-full bg-aqua-accent animate-pulse"></span>
     <span id="telemetryText">SEC: PROFILE · 0%</span>
   </div>
 
   <!-- Reading Progress Bar -->
-  <div class="fixed top-0 left-0 right-0 z-50 h-1.5 bg-berry-petal/50">
-    <div id="readingProgress" class="h-full w-0 bg-gradient-to-r from-berry-deep via-berry-bright to-teal-500 transition-[width] duration-100"></div>
+  <div class="fixed top-0 left-0 right-0 z-50 h-1.5 bg-ocean-petal/60">
+    <div id="readingProgress" class="h-full w-0 bg-gradient-to-r from-ocean-deep via-aqua-accent to-ocean-bright transition-[width] duration-100"></div>
   </div>
 
   <!-- Top Navigation -->
-  <header class="sticky top-1.5 z-40 border-b border-berry-petal/80 bg-white/85 backdrop-blur-md">
+  <header class="sticky top-1.5 z-40 border-b border-ocean-petal/90 bg-white/85 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
       <a href="#profile" class="wow-btn flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-ink">
         <span>E-Portfolio</span>
-        <span class="stamp-tilt wow-pop rounded-full bg-gradient-to-r from-berry-deep to-berry-bright px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white shadow-xs">
+        <span class="stamp-tilt wow-pop rounded-full bg-gradient-to-r from-ocean-deep to-aqua-accent px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white shadow-xs">
           SCST1133
         </span>
       </a>
 
       <nav class="hidden items-center gap-1.5 text-xs font-bold text-ink-muted lg:flex">
-        <a href="#profile" data-nav="profile" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-berry-soft hover:text-berry-deep">
+        <a href="#profile" data-nav="profile" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-ocean-soft hover:text-ocean-deep">
           <i data-lucide="user-round" class="h-3.5 w-3.5"></i>
           <span>Profile</span>
         </a>
-        <a href="#journey" data-nav="journey" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-plum-soft hover:text-plum-deep">
+        <a href="#journey" data-nav="journey" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-aqua-soft hover:text-aqua-deep">
           <i data-lucide="compass" class="h-3.5 w-3.5"></i>
           <span>Journey</span>
         </a>
-        <a href="#artifacts" data-nav="artifacts" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-mint-soft hover:text-mint-deep">
+        <a href="#artifacts" data-nav="artifacts" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-lagoon-soft hover:text-lagoon-deep">
           <i data-lucide="folder-kanban" class="h-3.5 w-3.5"></i>
           <span>Work &amp; Evidence</span>
         </a>
-        <a href="#reflection" data-nav="reflection" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-peach-soft hover:text-peach-deep">
+        <a href="#reflection" data-nav="reflection" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-coral-soft hover:text-coral-deep">
           <i data-lucide="message-square-heart" class="h-3.5 w-3.5"></i>
           <span>Reflection</span>
         </a>
-        <a href="#summary" data-nav="summary" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-sky-soft hover:text-sky-deep">
+        <a href="#summary" data-nav="summary" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-ocean-soft hover:text-ocean-deep">
           <i data-lucide="bar-chart-3" class="h-3.5 w-3.5"></i>
           <span>Summary</span>
         </a>
-        <a href="#sources" data-nav="sources" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-berry-soft hover:text-berry-deep">
+        <a href="#sources" data-nav="sources" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-aqua-soft hover:text-aqua-deep">
           <i data-lucide="bookmark-check" class="h-3.5 w-3.5"></i>
           <span>Sources</span>
         </a>
       </nav>
 
-      <button id="menuBtn" class="wow-btn rounded-full border border-berry-petal bg-berry-soft p-2 text-berry-deep hover:bg-berry-petal lg:hidden" aria-label="Toggle Menu">
+      <button id="menuBtn" class="wow-btn rounded-full border border-ocean-petal bg-ocean-soft p-2 text-ocean-deep hover:bg-ocean-petal lg:hidden" aria-label="Toggle Menu">
         <i data-lucide="menu" class="h-5 w-5"></i>
       </button>
     </div>
 
     <!-- Mobile Navigation -->
-    <div id="mobileNav" class="hidden border-t border-berry-petal bg-white px-6 py-4 lg:hidden">
+    <div id="mobileNav" class="hidden border-t border-ocean-petal bg-white px-6 py-4 lg:hidden">
       <div class="flex flex-col gap-2 text-sm font-bold text-ink-muted">
-        <a href="#profile" class="nav-item wow-btn flex items-center gap-2 rounded-full px-3 py-2 hover:bg-berry-soft hover:text-berry-deep">
+        <a href="#profile" class="nav-item wow-btn flex items-center gap-2 rounded-full px-3 py-2 hover:bg-ocean-soft hover:text-ocean-deep">
           <i data-lucide="user-round" class="h-4 w-4"></i>
           <span>Profile</span>
         </a>
-        <a href="#journey" class="nav-item wow-btn flex items-center gap-2 rounded-full px-3 py-2 hover:bg-plum-soft hover:text-plum-deep">
+        <a href="#journey" class="nav-item wow-btn flex items-center gap-2 rounded-full px-3 py-2 hover:bg-aqua-soft hover:text-aqua-deep">
           <i data-lucide="compass" class="h-4 w-4"></i>
           <span>Learning Journey</span>
         </a>
-        <a href="#artifacts" class="nav-item wow-btn flex items-center gap-2 rounded-full px-3 py-2 hover:bg-mint-soft hover:text-mint-deep">
+        <a href="#artifacts" class="nav-item wow-btn flex items-center gap-2 rounded-full px-3 py-2 hover:bg-lagoon-soft hover:text-lagoon-deep">
           <i data-lucide="folder-kanban" class="h-4 w-4"></i>
           <span>Work &amp; Evidence</span>
         </a>
-        <a href="#reflection" class="nav-item wow-btn flex items-center gap-2 rounded-full px-3 py-2 hover:bg-peach-soft hover:text-peach-deep">
+        <a href="#reflection" class="nav-item wow-btn flex items-center gap-2 rounded-full px-3 py-2 hover:bg-coral-soft hover:text-coral-deep">
           <i data-lucide="message-square-heart" class="h-4 w-4"></i>
           <span>Reflection on Artifacts</span>
         </a>
-        <a href="#summary" class="nav-item wow-btn flex items-center gap-2 rounded-full px-3 py-2 hover:bg-sky-soft hover:text-sky-deep">
+        <a href="#summary" class="nav-item wow-btn flex items-center gap-2 rounded-full px-3 py-2 hover:bg-ocean-soft hover:text-ocean-deep">
           <i data-lucide="bar-chart-3" class="h-4 w-4"></i>
           <span>Course Learning Summary</span>
         </a>
-        <a href="#sources" class="nav-item wow-btn flex items-center gap-2 rounded-full px-3 py-2 hover:bg-berry-soft hover:text-berry-deep">
+        <a href="#sources" class="nav-item wow-btn flex items-center gap-2 rounded-full px-3 py-2 hover:bg-aqua-soft hover:text-aqua-deep">
           <i data-lucide="bookmark-check" class="h-4 w-4"></i>
           <span>Sources &amp; Acknowledgements</span>
         </a>
@@ -606,12 +901,12 @@
       <div class="crop-frame mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-8">
           <div class="flex flex-wrap items-center gap-2.5">
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-berry-petal bg-berry-soft px-3.5 py-1 text-xs font-bold text-berry-deep">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-ocean-petal bg-ocean-soft px-3.5 py-1 text-xs font-bold text-ocean-deep">
               <i data-lucide="user-round" class="h-3.5 w-3.5"></i>
               <span>Computer Science (Data Engineering)</span>
             </span>
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-plum-soft px-3.5 py-1 text-xs font-bold text-plum-deep">
-              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-aqua-soft px-3.5 py-1 text-xs font-bold text-aqua-deep">
+              <i data-lucide="waves" class="h-3.5 w-3.5"></i>
               <span>SCST1133 · Data Engineering Ecosystem</span>
             </span>
           </div>
@@ -620,7 +915,7 @@
             <span class="title-highlight">NUR SYAMIMI BATRISYA BINTI SUPRIYAN</span>
           </h1>
 
-          <p class="mt-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-berry-bright sm:text-sm">
+          <p class="mt-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-coral-deep sm:text-sm">
             ASPIRING DATA ANALYST · FACULTY OF COMPUTING, UTM
           </p>
 
@@ -632,7 +927,7 @@
             <button
               id="utmLogoBtn"
               type="button"
-              class="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-berry-petal bg-white px-4 text-center shadow-sm transition-colors hover:border-berry-bright"
+              class="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-ocean-petal bg-white px-4 text-center shadow-sm transition-colors hover:border-ocean-DEFAULT"
               title="Universiti Teknologi Malaysia — Click for UTM Sanjungan Bangsa"
             >
               <img
@@ -649,7 +944,7 @@
               id="utmAnthemBanner"
               role="status"
               aria-live="polite"
-              class="hidden items-center gap-2 rounded-full border border-berry-deep bg-berry-soft px-4 py-2 text-xs font-extrabold tracking-wide text-berry-deep shadow-md"
+              class="hidden items-center gap-2 rounded-full border border-ocean-deep bg-ocean-soft px-4 py-2 text-xs font-extrabold tracking-wide text-ocean-deep shadow-md"
             >
               <span>✦</span>
               <span>Kerana Tuhan Untuk Manusia</span>
@@ -659,7 +954,7 @@
               href="https://github.com/nursyamimi99"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex h-11 min-w-[132px] items-center justify-center gap-2 rounded-full border border-berry-petal bg-white px-4 font-mono text-xs font-bold text-berry-deep transition-colors hover:bg-berry-deep hover:text-white"
+              class="inline-flex h-11 min-w-[132px] items-center justify-center gap-2 rounded-full border border-ocean-petal bg-white px-4 font-mono text-xs font-bold text-ocean-deep transition-colors hover:bg-ocean-deep hover:text-white"
             >
               <svg class="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.02c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
@@ -671,7 +966,7 @@
               href="https://linkedin.com/in/nur-syamimi-batrisya-supriyan"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex h-11 min-w-[132px] items-center justify-center gap-2 rounded-full border border-plum-accent/30 bg-plum-soft px-4 font-mono text-xs font-bold text-plum-deep transition-colors hover:bg-plum-deep hover:text-white"
+              class="inline-flex h-11 min-w-[132px] items-center justify-center gap-2 rounded-full border border-aqua-accent/40 bg-aqua-soft px-4 font-mono text-xs font-bold text-aqua-deep transition-colors hover:bg-aqua-deep hover:text-white"
             >
               <svg class="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M6.94 8.5H3.56V19.5h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.02c0-2.67-1.43-4.38-3.82-4.38-1.69 0-2.55.92-2.99 1.61V8.5h-3.38c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.88-1.35 1.9-1.35 1.34 0 1.88 1.02 1.88 2.52V19.5h3.38v-6.48h.93Z"/>
@@ -681,7 +976,7 @@
           </div>
         </div>
 
-        <!-- Arch Profile Snapshot + Editorial Crop Ticks -->
+        <!-- Arch Profile Snapshot + Editorial Crop Ticks + Interactive Scallop Pearl Shell -->
         <div class="profile-ticks-wrap lg:col-span-4">
           <div class="profile-crop-ticks" aria-hidden="true">
             <span class="profile-tick-corner profile-tick-corner--tl"></span>
@@ -690,40 +985,85 @@
             <span class="profile-tick-corner profile-tick-corner--br"></span>
             <span class="profile-tick-rail profile-tick-rail--top">
               <span class="profile-tick-dot"></span>
-              <span>ID · 2026</span>
+              <span>LAKE · 2026</span>
             </span>
             <span class="profile-tick-rail profile-tick-rail--bottom">
-              <span>DE · ECOSYSTEM</span>
+              <span>DE · STREAM</span>
             </span>
           </div>
 
           <div class="wow-card arch-frame lab-accent-bar overflow-hidden bg-white p-4">
-            <div class="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-t-[5.5rem] rounded-b-2xl bg-berry-soft/70">
+            <div
+              id="pearlShell"
+              role="button"
+              tabindex="0"
+              aria-pressed="false"
+              aria-label="Toggle scallop pearl shell cover on profile photo"
+              class="pearl-shell-stage is-closed aspect-[4/3] w-full"
+            >
               <img
                 src="images/COPY.jpg"
                 alt="Nur Syamimi profile photo"
-                class="h-full w-full object-cover"
+                class="pearl-shell-photo"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               />
-              <div class="hidden h-full w-full flex-col items-center justify-center p-4 text-center font-mono text-xs font-semibold text-berry-deep">
+              <div class="hidden h-full w-full flex-col items-center justify-center p-4 text-center font-mono text-xs font-semibold text-ocean-deep">
                 <i data-lucide="sparkles" class="mb-2 h-7 w-7"></i>
                 <span>MY PROFILE PHOTO</span>
                 <span class="mt-1 text-[11px] font-normal text-ink-muted">images/COPY.jpg</span>
               </div>
+
+              <!-- Soft Pearl Shimmer Sweep + Twinkles -->
+              <div class="pearl-shimmer-beam" aria-hidden="true"></div>
+              <span class="pearl-spark" style="top:18%;left:22%;animation-delay:0.05s;" aria-hidden="true"></span>
+              <span class="pearl-spark" style="top:28%;right:20%;animation-delay:0.22s;" aria-hidden="true"></span>
+              <span class="pearl-spark" style="top:54%;left:32%;animation-delay:0.35s;" aria-hidden="true"></span>
+              <span class="pearl-spark" style="bottom:26%;right:28%;animation-delay:0.15s;" aria-hidden="true"></span>
+
+              <!-- Scallop Shell Upper Lid (opens slowly on load or click) -->
+              <svg class="pearl-shell-lid" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="shellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+                    <stop offset="52%" stop-color="#E0F7FA" stop-opacity="0.96" />
+                    <stop offset="100%" stop-color="#99F6E4" stop-opacity="0.92" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M0,0 L400,0 L400,196 Q360,235 320,192 Q280,242 240,194 Q200,248 160,194 Q120,242 80,192 Q40,235 0,196 Z"
+                  fill="url(#shellGrad)"
+                  stroke="rgba(2, 132, 199, 0.35)"
+                  stroke-width="3"
+                />
+                <path d="M200,18 L60,196 M200,18 L130,196 M200,18 L200,204 M200,18 L270,196 M200,18 L340,196" stroke="rgba(15, 76, 129, 0.14)" stroke-width="2" fill="none" />
+              </svg>
+
+              <!-- Scallop Shell Lower Rim -->
+              <svg class="pearl-shell-rim" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true">
+                <path
+                  d="M0,26 Q50,0 100,28 Q150,0 200,28 Q250,0 300,28 Q350,0 400,26 L400,110 L0,110 Z"
+                  fill="rgba(224, 247, 250, 0.92)"
+                  stroke="rgba(20, 184, 166, 0.4)"
+                  stroke-width="2.5"
+                />
+              </svg>
+
+              <!-- Prompt Label Before / After Opening -->
+              <span id="pearlHint" class="pearl-hint-pill">Click to open ✦</span>
             </div>
 
             <dl class="mt-4 space-y-2 px-2 pb-1 text-xs">
-              <div class="flex items-center justify-between gap-3 border-b border-berry-petal/60 pb-1.5">
+              <div class="flex items-center justify-between gap-3 border-b border-ocean-petal/70 pb-1.5">
                 <dt class="text-ink-muted">Cohort</dt>
                 <dd class="font-mono font-semibold text-ink">Year 1 · 2026/2027</dd>
               </div>
-              <div class="flex items-center justify-between gap-3 border-b border-berry-petal/60 pb-1.5">
+              <div class="flex items-center justify-between gap-3 border-b border-ocean-petal/70 pb-1.5">
                 <dt class="text-ink-muted">Focus</dt>
                 <dd class="font-semibold text-ink">Data Analytics &amp; ETL</dd>
               </div>
               <div class="flex items-center justify-between gap-3">
                 <dt class="text-ink-muted">Tools</dt>
-                <dd class="font-mono font-semibold text-berry-deep">C++ · Sheets · Git</dd>
+                <dd class="font-mono font-semibold text-ocean-deep">C++ · Sheets · Git</dd>
               </div>
             </dl>
           </div>
@@ -741,72 +1081,72 @@
             class="wow-card capsule-card cursor-pointer p-6 sm:p-7"
           >
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-berry-soft px-3.5 py-1 font-mono text-xs font-semibold text-berry-deep">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-ocean-soft px-3.5 py-1 font-mono text-xs font-semibold text-ocean-deep">
                 <i data-lucide="graduation-cap" class="h-3.5 w-3.5"></i>
                 <span>Education</span>
               </span>
-              <span class="font-mono text-xs font-semibold text-berry-deep">
+              <span class="font-mono text-xs font-semibold text-ocean-deep">
                 Click for details &amp; photos →
               </span>
             </div>
 
             <div class="mt-5 flex flex-col items-stretch gap-3 md:flex-row md:items-center md:gap-2">
-              <div class="flex flex-1 items-start gap-3.5 rounded-full border border-berry-petal bg-white p-3.5 md:rounded-3xl">
-                <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-berry-petal bg-berry-soft/50">
+              <div class="flex flex-1 items-start gap-3.5 rounded-full border border-ocean-petal bg-white p-3.5 md:rounded-3xl">
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-ocean-petal bg-ocean-soft/60">
                   <img
                     src="images/photo_2026-12-13_23-47-54.jpg"
                     alt="SMK Pengkalan Permatang"
                     class="h-full w-full object-cover"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                   />
-                  <span class="hidden font-mono text-xs font-bold text-berry-deep">SPM</span>
+                  <span class="hidden font-mono text-xs font-bold text-ocean-deep">SPM</span>
                 </div>
                 <div>
-                  <span class="inline-block rounded-full bg-berry-soft px-2 py-0.5 font-mono text-[10px] font-bold text-berry-deep">2024</span>
+                  <span class="inline-block rounded-full bg-ocean-soft px-2 py-0.5 font-mono text-[10px] font-bold text-ocean-deep">2024</span>
                   <p class="mt-1 font-display text-sm font-bold leading-snug text-ink">Sijil Pelajaran Malaysia (SPM)</p>
                   <p class="mt-0.5 font-sans text-xs font-medium text-ink-muted">SMK Pengkalan Permatang (SMEPP), Kuala Selangor</p>
                 </div>
               </div>
 
-              <div class="flex items-center justify-center px-1 text-xs font-bold text-berry-deep">
+              <div class="flex items-center justify-center px-1 text-xs font-bold text-ocean-deep">
                 <span class="md:hidden">✦ ↓ ✦</span>
                 <span class="hidden md:inline">✦ → ✦</span>
               </div>
 
-              <div class="flex flex-1 items-start gap-3.5 rounded-full border border-berry-petal bg-white p-3.5 md:rounded-3xl">
-                <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-berry-petal bg-plum-soft/60">
+              <div class="flex flex-1 items-start gap-3.5 rounded-full border border-ocean-petal bg-white p-3.5 md:rounded-3xl">
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-ocean-petal bg-aqua-soft/70">
                   <img
                     src="images/photo_2026-12-13_23-06-56.jpg"
                     alt="Kolej Matrikulasi Pahang"
                     class="h-full w-full object-cover"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                   />
-                  <span class="hidden font-mono text-xs font-bold text-plum-deep">KMPh</span>
+                  <span class="hidden font-mono text-xs font-bold text-aqua-deep">KMPh</span>
                 </div>
                 <div>
-                  <span class="inline-block rounded-full bg-plum-soft px-2 py-0.5 font-mono text-[10px] font-bold text-plum-deep">2025 - 2026</span>
+                  <span class="inline-block rounded-full bg-aqua-soft px-2 py-0.5 font-mono text-[10px] font-bold text-aqua-deep">2025 - 2026</span>
                   <p class="mt-1 font-display text-sm font-bold leading-snug text-ink">Matriculation Programme (Physical Science)</p>
                   <p class="mt-0.5 font-sans text-xs font-medium text-ink-muted">Kolej Matrikulasi Pahang (KMPh), Gambang</p>
                 </div>
               </div>
 
-              <div class="flex items-center justify-center px-1 text-xs font-bold text-berry-bright">
+              <div class="flex items-center justify-center px-1 text-xs font-bold text-coral-deep">
                 <span class="md:hidden">✦ ↓ ✦</span>
                 <span class="hidden md:inline">✦ → ✦</span>
               </div>
 
-              <div class="flex flex-1 items-start gap-3.5 rounded-full border-2 border-berry-deep bg-berry-soft/40 p-3.5 md:rounded-3xl">
-                <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-berry-petal bg-white">
+              <div class="flex flex-1 items-start gap-3.5 rounded-full border-2 border-ocean-deep bg-ocean-soft/45 p-3.5 md:rounded-3xl">
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-ocean-petal bg-white">
                   <img
                     src="images/photo_2026-12-14_08-51-12.jpg"
                     alt="UTM Johor Bahru"
                     class="h-full w-full object-cover"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                   />
-                  <span class="hidden font-mono text-xs font-bold text-berry-deep">UTM</span>
+                  <span class="hidden font-mono text-xs font-bold text-ocean-deep">UTM</span>
                 </div>
                 <div>
-                  <span class="inline-block rounded-full bg-berry-deep px-2 py-0.5 font-mono text-[10px] font-bold text-white">2026 - PRESENT</span>
+                  <span class="inline-block rounded-full bg-ocean-deep px-2 py-0.5 font-mono text-[10px] font-bold text-white">2026 - PRESENT</span>
                   <p class="mt-1 font-display text-sm font-bold leading-snug text-ink">Bachelor of Computer Science (Data Engineering)</p>
                   <p class="mt-0.5 font-sans text-xs font-semibold text-ink-muted">Universiti Teknologi Malaysia (UTM), Johor Bahru</p>
                 </div>
@@ -815,28 +1155,28 @@
           </div>
 
           <div class="wow-card rounded-[2.25rem] p-6 sm:p-7">
-            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-plum-soft px-3.5 py-1 font-mono text-xs font-semibold text-plum-deep">
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-aqua-soft px-3.5 py-1 font-mono text-xs font-semibold text-aqua-deep">
               <i data-lucide="wrench" class="h-3.5 w-3.5"></i>
               <span>Skills</span>
             </span>
             <p class="mt-4 font-display text-base font-bold text-ink">SKILLS</p>
             <div class="mt-4 space-y-4">
               <div>
-                <p class="mb-2 font-mono text-xs uppercase tracking-wider text-stone-500">Programming &amp; Tools</p>
+                <p class="mb-2 font-mono text-xs uppercase tracking-wider text-ink-subtle">Programming &amp; Tools</p>
                 <div class="flex flex-wrap gap-2">
-                  <span class="rounded-full border border-purple-200 bg-purple-50 px-3.5 py-1 font-mono text-xs text-purple-800">C++</span>
-                  <span class="rounded-full border border-purple-200 bg-purple-50 px-3.5 py-1 font-mono text-xs text-purple-800">Git &amp; GitHub</span>
-                  <span class="rounded-full border border-purple-200 bg-purple-50 px-3.5 py-1 font-mono text-xs text-purple-800">VS Code</span>
+                  <span class="rounded-full border border-ocean-petal bg-ocean-soft px-3.5 py-1 font-mono text-xs text-ocean-deep">C++</span>
+                  <span class="rounded-full border border-ocean-petal bg-ocean-soft px-3.5 py-1 font-mono text-xs text-ocean-deep">Git &amp; GitHub</span>
+                  <span class="rounded-full border border-ocean-petal bg-ocean-soft px-3.5 py-1 font-mono text-xs text-ocean-deep">VS Code</span>
                 </div>
               </div>
 
               <div>
-                <p class="mb-2 font-mono text-xs uppercase tracking-wider text-stone-500">Data &amp; Design</p>
+                <p class="mb-2 font-mono text-xs uppercase tracking-wider text-ink-subtle">Data &amp; Design</p>
                 <div class="flex flex-wrap gap-2">
-                  <span class="rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 font-mono text-xs text-emerald-800">Microsoft Excel</span>
-                  <span class="rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 font-mono text-xs text-emerald-800">Google Sheets</span>
-                  <span class="rounded-full border border-sky-200 bg-sky-50 px-3.5 py-1 font-mono text-xs text-sky-800">Figma</span>
-                  <span class="rounded-full border border-sky-200 bg-sky-50 px-3.5 py-1 font-mono text-xs text-sky-800">Canva</span>
+                  <span class="rounded-full border border-teal-200 bg-aqua-soft px-3.5 py-1 font-mono text-xs text-aqua-deep">Microsoft Excel</span>
+                  <span class="rounded-full border border-teal-200 bg-aqua-soft px-3.5 py-1 font-mono text-xs text-aqua-deep">Google Sheets</span>
+                  <span class="rounded-full border border-sky-200 bg-lagoon-soft px-3.5 py-1 font-mono text-xs text-lagoon-deep">Figma</span>
+                  <span class="rounded-full border border-sky-200 bg-lagoon-soft px-3.5 py-1 font-mono text-xs text-lagoon-deep">Canva</span>
                 </div>
               </div>
             </div>
@@ -849,7 +1189,7 @@
     <section id="journey" class="reveal-item py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-6">
         <div>
-          <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-plum-soft px-3.5 py-1 font-mono text-xs font-semibold text-plum-deep">
+          <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-aqua-soft px-3.5 py-1 font-mono text-xs font-semibold text-aqua-deep">
             <i data-lucide="compass" class="h-3.5 w-3.5"></i>
             <span>LEARNING JOURNEY</span>
           </span>
@@ -863,7 +1203,7 @@
 
         <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <div class="wow-card rounded-[2rem] p-6">
-            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-ocean-soft px-3 py-1 font-mono text-xs font-semibold text-ocean-deep">
               <i data-lucide="cpu" class="h-3.5 w-3.5"></i>
               <span>01 · FOUNDATIONS</span>
             </span>
@@ -874,14 +1214,14 @@
           </div>
 
           <div class="wow-card rounded-tr-[3rem] rounded-bl-[3rem] rounded-tl-xl rounded-br-xl p-6">
-            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-plum-soft px-3 py-1 font-mono text-xs font-semibold text-plum-deep">
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-aqua-soft px-3 py-1 font-mono text-xs font-semibold text-aqua-deep">
               <i data-lucide="git-branch" class="h-3.5 w-3.5"></i>
               <span>02 · LIFECYCLE</span>
             </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Engineering Lifecycle</h3>
             <div class="mt-2 flex flex-wrap gap-1.5">
-              <span class="rounded-full border border-berry-petal bg-berry-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-berry-deep">ROLE: RESEARCH</span>
-              <span class="rounded-full border border-plum-accent/25 bg-plum-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-plum-deep">ROLE: SLIDES</span>
+              <span class="rounded-full border border-ocean-petal bg-ocean-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-ocean-deep">ROLE: RESEARCH</span>
+              <span class="rounded-full border border-teal-300/60 bg-aqua-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-aqua-deep">ROLE: SLIDES</span>
             </div>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Connected data pipeline stages from generation, storage, ingestion, transformation and serving. Learned how each stage turn raw data into high-quality and consistent information for downstream uses such as analysis and machine learning.
@@ -889,14 +1229,14 @@
           </div>
 
           <div class="wow-card rounded-[2rem] p-6">
-            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-lagoon-soft px-3 py-1 font-mono text-xs font-semibold text-lagoon-deep">
               <i data-lucide="database" class="h-3.5 w-3.5"></i>
               <span>03 · ACQUISITION</span>
             </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Acquisition &amp; Quality</h3>
             <div class="mt-2 flex flex-wrap gap-1.5">
-              <span class="rounded-full border border-berry-petal bg-berry-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-berry-deep">ROLE: RESEARCH</span>
-              <span class="rounded-full border border-plum-accent/25 bg-plum-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-plum-deep">ROLE: SLIDES</span>
+              <span class="rounded-full border border-ocean-petal bg-ocean-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-ocean-deep">ROLE: RESEARCH</span>
+              <span class="rounded-full border border-teal-300/60 bg-aqua-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-aqua-deep">ROLE: SLIDES</span>
             </div>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Learned how datasets are sourced, validated and cleaned before analysis, emphasizing accuracy, completeness and consistency so data decisions are trustworthy.
@@ -904,14 +1244,14 @@
           </div>
 
           <div class="wow-card rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-xl rounded-bl-xl p-6">
-            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-peach-soft px-3 py-1 font-mono text-xs font-semibold text-peach-deep">
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-coral-soft px-3 py-1 font-mono text-xs font-semibold text-coral-deep">
               <i data-lucide="building-2" class="h-3.5 w-3.5"></i>
               <span>04 · INDUSTRY</span>
             </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Industry Talks &amp; Visit</h3>
             <div class="mt-2 flex flex-wrap gap-1.5">
-              <span class="rounded-full border border-berry-petal bg-berry-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-berry-deep">ROLE: RESEARCH</span>
-              <span class="rounded-full border border-plum-accent/25 bg-plum-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-plum-deep">ROLE: SLIDES</span>
+              <span class="rounded-full border border-ocean-petal bg-ocean-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-ocean-deep">ROLE: RESEARCH</span>
+              <span class="rounded-full border border-teal-300/60 bg-aqua-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-aqua-deep">ROLE: SLIDES</span>
             </div>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Linked classroom concepts on creative thinking, analytics engineering and real organizational workflows to practical expectations faced by data professionals in the industry.
@@ -919,14 +1259,14 @@
           </div>
 
           <div class="wow-card rounded-[2rem] p-6">
-            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-sky-soft px-3 py-1 font-mono text-xs font-semibold text-sky-deep">
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-ocean-soft px-3 py-1 font-mono text-xs font-semibold text-ocean-deep">
               <i data-lucide="shield-check" class="h-3.5 w-3.5"></i>
               <span>05 · GOVERNANCE &amp; ETHICS</span>
             </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Governance, Privacy &amp; Ethics</h3>
             <div class="mt-2 flex flex-wrap gap-1.5">
-              <span class="rounded-full border border-berry-petal bg-berry-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-berry-deep">ROLE: RESEARCH</span>
-              <span class="rounded-full border border-plum-accent/25 bg-plum-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-plum-deep">ROLE: SLIDES</span>
+              <span class="rounded-full border border-ocean-petal bg-ocean-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-ocean-deep">ROLE: RESEARCH</span>
+              <span class="rounded-full border border-teal-300/60 bg-aqua-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-aqua-deep">ROLE: SLIDES</span>
             </div>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Understood the importance of data security, privacy protection, governance rules and ethical responsibility when collecting, storing and using data.
@@ -934,14 +1274,14 @@
           </div>
 
           <div class="wow-card rounded-tr-[3rem] rounded-bl-[3rem] rounded-tl-xl rounded-br-xl p-6">
-            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-aqua-soft px-3 py-1 font-mono text-xs font-semibold text-aqua-deep">
               <i data-lucide="lightbulb" class="h-3.5 w-3.5"></i>
               <span>06 · DESIGN &amp; EMERGING</span>
             </span>
             <h3 class="mt-3 font-display text-xl font-bold text-ink">Design Thinking &amp; Emerging Trends</h3>
             <div class="mt-2 flex flex-wrap gap-1.5">
-              <span class="rounded-full border border-berry-petal bg-berry-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-berry-deep">ROLE: RESEARCH</span>
-              <span class="rounded-full border border-plum-accent/25 bg-plum-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-plum-deep">ROLE: SLIDES</span>
+              <span class="rounded-full border border-ocean-petal bg-ocean-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-ocean-deep">ROLE: RESEARCH</span>
+              <span class="rounded-full border border-teal-300/60 bg-aqua-soft/60 px-2.5 py-0.5 font-mono text-[10px] font-bold text-aqua-deep">ROLE: SLIDES</span>
             </div>
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Connected human-centered Design Thinking and Figma prototyping with modern cloud and data trends, focusing on solutions that are both technically sound and practical for users.
@@ -956,7 +1296,7 @@
       <div class="mx-auto max-w-6xl px-6">
         <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3.5 py-1 font-mono text-xs font-semibold text-mint-deep">
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-lagoon-soft px-3.5 py-1 font-mono text-xs font-semibold text-lagoon-deep">
               <i data-lucide="folder-kanban" class="h-3.5 w-3.5"></i>
               <span>SELECTED WORK &amp; EVIDENCE</span>
             </span>
@@ -964,68 +1304,68 @@
               Course Artifacts &amp; Deliverables
             </h2>
             <p class="mt-1.5 text-sm font-semibold text-ink-muted">
-              Click any card to open its <span class="text-berry-deep underline decoration-berry-petal decoration-2">PDF report/poster/slides, video, links &amp; reflection</span>, or click any image to zoom.
+              Click any card to open its <span class="text-ocean-deep underline decoration-ocean-petal decoration-2">PDF report/poster/slides, video, links &amp; reflection</span>, or click any image to zoom.
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2" id="filters">
-            <button id="deckToggleBtn" type="button" class="wow-btn inline-flex items-center gap-1.5 rounded-full border border-berry-deep bg-berry-soft px-3.5 py-2 font-mono text-xs font-bold text-berry-deep">
+            <button id="deckToggleBtn" type="button" class="wow-btn inline-flex items-center gap-1.5 rounded-full border border-ocean-deep bg-ocean-soft px-3.5 py-2 font-mono text-xs font-bold text-ocean-deep">
               <i data-lucide="layers" class="h-3.5 w-3.5"></i>
               <span>Deck Mode</span>
             </button>
-            <button data-filter="all" class="filter-btn wow-btn rounded-full bg-berry-deep px-4 py-2 font-mono text-xs font-semibold text-white">All</button>
-            <button data-filter="project" class="filter-btn wow-btn rounded-full border border-berry-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-berry-soft hover:text-berry-deep">Design &amp; Figma</button>
-            <button data-filter="talks" class="filter-btn wow-btn rounded-full border border-berry-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-plum-soft hover:text-plum-deep">Industry Talks</button>
-            <button data-filter="visit" class="filter-btn wow-btn rounded-full border border-berry-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-peach-soft hover:text-peach-deep">Industry Visit</button>
-            <button data-filter="lifecycle" class="filter-btn wow-btn rounded-full border border-berry-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-mint-soft hover:text-mint-deep">Lifecycle Video</button>
-            <button data-filter="data" class="filter-btn wow-btn rounded-full border border-berry-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-sky-soft hover:text-sky-deep">Data &amp; Coursework</button>
+            <button data-filter="all" class="filter-btn wow-btn rounded-full bg-ocean-deep px-4 py-2 font-mono text-xs font-semibold text-white">All</button>
+            <button data-filter="project" class="filter-btn wow-btn rounded-full border border-ocean-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-ocean-soft hover:text-ocean-deep">Design &amp; Figma</button>
+            <button data-filter="talks" class="filter-btn wow-btn rounded-full border border-ocean-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-aqua-soft hover:text-aqua-deep">Industry Talks</button>
+            <button data-filter="visit" class="filter-btn wow-btn rounded-full border border-ocean-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-coral-soft hover:text-coral-deep">Industry Visit</button>
+            <button data-filter="lifecycle" class="filter-btn wow-btn rounded-full border border-ocean-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-lagoon-soft hover:text-lagoon-deep">Lifecycle Video</button>
+            <button data-filter="data" class="filter-btn wow-btn rounded-full border border-ocean-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-ocean-soft hover:text-ocean-deep">Data &amp; Coursework</button>
           </div>
         </div>
 
         <div id="artifactsGrid" class="artifacts-grid mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           <article role="button" tabindex="0" data-artifact-id="figma_proj" data-cat="project" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-[2.25rem]">
             <div>
-              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-berry-soft/60">
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-ocean-petal/70 bg-ocean-soft/60">
                 <img src="images/figma-screenshot.webp" alt="Design Thinking and Figma Project" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-berry-deep">
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-ocean-deep">
                   <i data-lucide="layout" class="mb-1.5 h-6 w-6"></i>
                   <span>[FIGMA / DESIGN THINKING IMAGE]</span>
                 </div>
               </div>
               <div class="p-6 pb-0">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="rounded-full bg-berry-soft px-3 py-0.5 font-mono text-xs font-semibold text-berry-deep">DESIGN &amp; FIGMA</span>
+                  <span class="rounded-full bg-ocean-soft px-3 py-0.5 font-mono text-xs font-semibold text-ocean-deep">DESIGN &amp; FIGMA</span>
                   <span class="font-mono text-[11px] font-semibold text-ink-subtle">PDF · FIGMA · VIDEO</span>
                 </div>
                 <h3 class="mt-3 font-display text-xl font-bold text-ink">Design Thinking &amp; Figma Project</h3>
-                <p class="mt-2 mb-3 text-sm leading-relaxed text-stone-600">
+                <p class="mt-2 mb-3 text-sm leading-relaxed text-ink-muted">
                   Translated user pain points into structured flows, wireframes, and interactive Figma prototypes for stakeholder review.
                 </p>
                 <div class="mb-4 flex flex-wrap gap-1.5">
-                  <span class="rounded-full border border-stone-200/70 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-700">Figma</span>
-                  <span class="rounded-full border border-stone-200/70 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-700">Design Thinking</span>
-                  <span class="rounded-full border border-stone-200/70 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-700">Prototyping</span>
+                  <span class="rounded-full border border-ocean-petal/70 bg-ocean-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-ocean-deep">Figma</span>
+                  <span class="rounded-full border border-ocean-petal/70 bg-ocean-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-ocean-deep">Design Thinking</span>
+                  <span class="rounded-full border border-ocean-petal/70 bg-ocean-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-ocean-deep">Prototyping</span>
                 </div>
               </div>
             </div>
-            <div class="mx-6 mt-5 flex items-center justify-between border-t border-berry-petal/70 py-3.5 font-mono text-xs font-semibold">
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-ocean-petal/70 py-3.5 font-mono text-xs font-semibold">
               <span class="text-ink-subtle">[CLO / DESIGN]</span>
-              <span class="text-berry-deep">Open PDF &amp; Media →</span>
+              <span class="text-ocean-deep">Open PDF &amp; Media →</span>
             </div>
           </article>
 
           <article role="button" tabindex="0" data-artifact-id="industry_talks" data-cat="talks" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-[2.25rem]">
             <div>
-              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-plum-soft/60">
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-ocean-petal/70 bg-aqua-soft/60">
                 <img src="images/industry-talk.webp" alt="Industry Talks" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-plum-deep">
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-aqua-deep">
                   <i data-lucide="mic" class="mb-1.5 h-6 w-6"></i>
                   <span>[INDUSTRY TALKS IMAGE]</span>
                 </div>
               </div>
               <div class="p-6 pb-0">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="rounded-full bg-plum-soft px-3 py-0.5 font-mono text-xs font-semibold text-plum-deep">INDUSTRY TALKS</span>
+                  <span class="rounded-full bg-aqua-soft px-3 py-0.5 font-mono text-xs font-semibold text-aqua-deep">INDUSTRY TALKS</span>
                   <span class="font-mono text-[11px] font-semibold text-ink-subtle">TALK 1 · TALK 2 · TALK 3</span>
                 </div>
                 <h3 class="mt-3 font-display text-xl font-bold text-ink">Industry Talks</h3>
@@ -1033,30 +1373,30 @@
                   Click to open Industry Talk 1, Industry Talk 2, and Industry Talk 3 with each talk's poster and report in PDF format.
                 </p>
                 <div class="mb-4 mt-3 flex flex-wrap gap-1.5">
-                  <span class="rounded-full border border-stone-200/70 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-700">Industry Insights</span>
-                  <span class="rounded-full border border-stone-200/70 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-700">Analytics</span>
-                  <span class="rounded-full border border-stone-200/70 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-700">Technical Report</span>
+                  <span class="rounded-full border border-teal-200 bg-aqua-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-aqua-deep">Industry Insights</span>
+                  <span class="rounded-full border border-teal-200 bg-aqua-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-aqua-deep">Analytics</span>
+                  <span class="rounded-full border border-teal-200 bg-aqua-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-aqua-deep">Technical Report</span>
                 </div>
               </div>
             </div>
-            <div class="mx-6 mt-5 flex items-center justify-between border-t border-berry-petal/70 py-3.5 font-mono text-xs font-semibold">
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-ocean-petal/70 py-3.5 font-mono text-xs font-semibold">
               <span class="text-ink-subtle">[TALK 1 · 2 · 3]</span>
-              <span class="text-plum-deep">Open Talks →</span>
+              <span class="text-aqua-deep">Open Talks →</span>
             </div>
           </article>
 
           <article role="button" tabindex="0" data-artifact-id="industry_visit" data-cat="visit" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-[2.25rem]">
             <div>
-              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-peach-soft/60">
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-ocean-petal/70 bg-coral-soft/60">
                 <img src="images/industry-visit.webp" alt="Industry Visit News and Photos" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-peach-deep">
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-coral-deep">
                   <i data-lucide="building-2" class="mb-1.5 h-6 w-6"></i>
                   <span>[INDUSTRY VISIT IMAGE]</span>
                 </div>
               </div>
               <div class="p-6 pb-0">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="rounded-full bg-peach-soft px-3 py-0.5 font-mono text-xs font-semibold text-peach-deep">INDUSTRY VISIT</span>
+                  <span class="rounded-full bg-coral-soft px-3 py-0.5 font-mono text-xs font-semibold text-coral-deep">INDUSTRY VISIT</span>
                   <span class="font-mono text-[11px] font-semibold text-ink-subtle">NEWS · PHOTOS · PDF</span>
                 </div>
                 <h3 class="mt-3 font-display text-xl font-bold text-ink">Industry Visit (News &amp; Evidence)</h3>
@@ -1064,30 +1404,30 @@
                   [Approved visit photographs, news report, observations, and professional insights.]
                 </p>
                 <div class="mb-4 mt-3 flex flex-wrap gap-1.5">
-                  <span class="rounded-full border border-stone-200/70 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-700">Field Observation</span>
-                  <span class="rounded-full border border-stone-200/70 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-700">Enterprise Workflow</span>
-                  <span class="rounded-full border border-stone-200/70 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-700">Documentation</span>
+                  <span class="rounded-full border border-rose-200 bg-coral-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-coral-deep">Field Observation</span>
+                  <span class="rounded-full border border-rose-200 bg-coral-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-coral-deep">Enterprise Workflow</span>
+                  <span class="rounded-full border border-rose-200 bg-coral-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-coral-deep">Documentation</span>
                 </div>
               </div>
             </div>
-            <div class="mx-6 mt-5 flex items-center justify-between border-t border-berry-petal/70 py-3.5 font-mono text-xs font-semibold">
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-ocean-petal/70 py-3.5 font-mono text-xs font-semibold">
               <span class="text-ink-subtle">[CLO / SKILLS]</span>
-              <span class="text-peach-deep">Open PDF &amp; Media →</span>
+              <span class="text-coral-deep">Open PDF &amp; Media →</span>
             </div>
           </article>
 
           <article role="button" tabindex="0" data-artifact-id="lifecycle_video" data-cat="lifecycle" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-[2.25rem]">
             <div>
-              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-mint-soft/60">
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-ocean-petal/70 bg-lagoon-soft/60">
                 <img src="images/Screenshot 2026-12-14 080615.png" alt="Data Engineering Lifecycle Video" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-mint-deep">
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-lagoon-deep">
                   <i data-lucide="video" class="mb-1.5 h-6 w-6"></i>
                   <span>images/Screenshot 2026-12-14 080615.png</span>
                 </div>
               </div>
               <div class="p-6 pb-0">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="rounded-full bg-mint-soft px-3 py-0.5 font-mono text-xs font-semibold text-mint-deep">LIFECYCLE VIDEO</span>
+                  <span class="rounded-full bg-lagoon-soft px-3 py-0.5 font-mono text-xs font-semibold text-lagoon-deep">LIFECYCLE VIDEO</span>
                   <span class="font-mono text-[11px] font-semibold text-ink-subtle">VIDEO · PDF</span>
                 </div>
                 <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Engineering Lifecycle Video</h3>
@@ -1095,30 +1435,30 @@
                   Explained how data moves across ingestion, storage, transformation and serving using a case study and presentation slides to show how raw data becomes actionable insight.
                 </p>
                 <div class="mb-4 mt-3 flex flex-wrap gap-1.5">
-                  <span class="rounded-full border border-stone-200/70 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-700">Shopee Case Study</span>
-                  <span class="rounded-full border border-stone-200/70 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-700">Data Pipeline</span>
-                  <span class="rounded-full border border-stone-200/70 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-700">Canva</span>
+                  <span class="rounded-full border border-sky-200 bg-lagoon-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-lagoon-deep">Shopee Case Study</span>
+                  <span class="rounded-full border border-sky-200 bg-lagoon-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-lagoon-deep">Data Pipeline</span>
+                  <span class="rounded-full border border-sky-200 bg-lagoon-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-lagoon-deep">Canva</span>
                 </div>
               </div>
             </div>
-            <div class="mx-6 mt-5 flex items-center justify-between border-t border-berry-petal/70 py-3.5 font-mono text-xs font-semibold">
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-ocean-petal/70 py-3.5 font-mono text-xs font-semibold">
               <span class="text-ink-subtle">[CLO2 / LIFECYCLE]</span>
-              <span class="text-mint-deep">Watch &amp; Read →</span>
+              <span class="text-lagoon-deep">Watch &amp; Read →</span>
             </div>
           </article>
 
           <article role="button" tabindex="0" data-artifact-id="data_acq" data-cat="data" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-[2.25rem]">
             <div>
-              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-sky-soft/60">
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-ocean-petal/70 bg-ocean-soft/60">
                 <img src="images/data-acquisition.webp" alt="Data Acquisition Work" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-sky-deep">
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-ocean-deep">
                   <i data-lucide="database" class="mb-1.5 h-6 w-6"></i>
                   <span>[DATA ACQUISITION IMAGE]</span>
                 </div>
               </div>
               <div class="p-6 pb-0">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="rounded-full bg-sky-soft px-3 py-0.5 font-mono text-xs font-semibold text-sky-deep">DATA ACQUISITION</span>
+                  <span class="rounded-full bg-ocean-soft px-3 py-0.5 font-mono text-xs font-semibold text-ocean-deep">DATA ACQUISITION</span>
                   <span class="font-mono text-[11px] font-semibold text-ink-subtle">DATASET · CLEANING · PDF</span>
                 </div>
                 <h3 class="mt-3 font-display text-xl font-bold text-ink">Data Acquisition &amp; Quality Lab</h3>
@@ -1126,30 +1466,30 @@
                   Practiced sourcing datasets, checking for missing or inconsistent entries, applying validation rules and evaluating overall data quality.
                 </p>
                 <div class="mb-4 mt-3 flex flex-wrap gap-1.5">
-                  <span class="rounded-full border border-stone-200/70 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-700">Google Sheets</span>
-                  <span class="rounded-full border border-stone-200/70 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-700">Excel</span>
-                  <span class="rounded-full border border-stone-200/70 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-700">Data Validation</span>
+                  <span class="rounded-full border border-ocean-petal/70 bg-ocean-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-ocean-deep">Google Sheets</span>
+                  <span class="rounded-full border border-ocean-petal/70 bg-ocean-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-ocean-deep">Excel</span>
+                  <span class="rounded-full border border-ocean-petal/70 bg-ocean-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-ocean-deep">Data Validation</span>
                 </div>
               </div>
             </div>
-            <div class="mx-6 mt-5 flex items-center justify-between border-t border-berry-petal/70 py-3.5 font-mono text-xs font-semibold">
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-ocean-petal/70 py-3.5 font-mono text-xs font-semibold">
               <span class="text-ink-subtle">[CLO / DATA]</span>
-              <span class="text-sky-deep">Open PDF &amp; Media →</span>
+              <span class="text-ocean-deep">Open PDF &amp; Media →</span>
             </div>
           </article>
 
           <article role="button" tabindex="0" data-artifact-id="other_work" data-cat="data" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-[2.25rem]">
             <div>
-              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-berry-petal/70 bg-berry-soft/60">
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-ocean-petal/70 bg-aqua-soft/60">
                 <img src="images/coursework-evidence.webp" alt="Selected Coursework Evidence" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-berry-deep">
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-aqua-deep">
                   <i data-lucide="folder-check" class="mb-1.5 h-6 w-6"></i>
                   <span>[COURSEWORK EVIDENCE IMAGE]</span>
                 </div>
               </div>
               <div class="p-6 pb-0">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="rounded-full bg-berry-soft px-3 py-0.5 font-mono text-xs font-semibold text-berry-deep">COURSEWORK</span>
+                  <span class="rounded-full bg-aqua-soft px-3 py-0.5 font-mono text-xs font-semibold text-aqua-deep">COURSEWORK</span>
                   <span class="font-mono text-[11px] font-semibold text-ink-subtle">EXERCISES · PDF</span>
                 </div>
                 <h3 class="mt-3 font-display text-xl font-bold text-ink">Selected Coursework &amp; Case Study</h3>
@@ -1157,15 +1497,15 @@
                   Showcases supporting coursework exercises, reflections and analytical case study work completed throughout SCST1133.
                 </p>
                 <div class="mb-4 mt-3 flex flex-wrap gap-1.5">
-                  <span class="rounded-full border border-stone-200/70 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-700">C++</span>
-                  <span class="rounded-full border border-stone-200/70 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-700">Problem Solving</span>
-                  <span class="rounded-full border border-stone-200/70 bg-stone-100 px-2.5 py-0.5 font-mono text-[11px] text-stone-700">Case Study</span>
+                  <span class="rounded-full border border-teal-200 bg-aqua-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-aqua-deep">C++</span>
+                  <span class="rounded-full border border-teal-200 bg-aqua-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-aqua-deep">Problem Solving</span>
+                  <span class="rounded-full border border-teal-200 bg-aqua-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-aqua-deep">Case Study</span>
                 </div>
               </div>
             </div>
-            <div class="mx-6 mt-5 flex items-center justify-between border-t border-berry-petal/70 py-3.5 font-mono text-xs font-semibold">
+            <div class="mx-6 mt-5 flex items-center justify-between border-t border-ocean-petal/70 py-3.5 font-mono text-xs font-semibold">
               <span class="text-ink-subtle">[CLO / EVIDENCE]</span>
-              <span class="text-berry-deep">Open PDF &amp; Media →</span>
+              <span class="text-aqua-deep">Open PDF &amp; Media →</span>
             </div>
           </article>
         </div>
@@ -1176,7 +1516,7 @@
     <section id="reflection" class="reveal-item py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-6">
         <div>
-          <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-peach-soft px-3.5 py-1 font-mono text-xs font-semibold text-peach-deep">
+          <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-coral-soft px-3.5 py-1 font-mono text-xs font-semibold text-coral-deep">
             <i data-lucide="message-square-heart" class="h-3.5 w-3.5"></i>
             <span>REFLECTION ON ARTIFACTS</span>
           </span>
@@ -1190,7 +1530,7 @@
 
         <div class="mt-8 grid gap-5 md:grid-cols-2">
           <div class="wow-card rounded-tl-[2.75rem] rounded-br-[2.75rem] rounded-tr-xl rounded-bl-xl p-6">
-            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-ocean-soft px-3 py-1 font-mono text-xs font-semibold text-ocean-deep">
               <i data-lucide="layout" class="h-3.5 w-3.5"></i>
               <span>REFLECTION 01</span>
             </span>
@@ -1198,16 +1538,16 @@
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Working on user-centered prototyping taught me to frame problems clearly before jumping into solutions. Structuring flows and iterating wireframes in Figma also strengthened how I present data workflows to stakeholders.
             </p>
-            <div class="mt-4 rounded-2xl border border-stone-200/80 bg-[#FFFBF5] p-3">
-              <p class="text-xs leading-relaxed text-stone-700">
-                <span class="mr-1 font-mono font-semibold uppercase text-purple-700">Key Impact:</span>
+            <div class="mt-4 rounded-2xl border border-ocean-petal/80 bg-[#F4FBFC] p-3">
+              <p class="text-xs leading-relaxed text-ink-muted">
+                <span class="mr-1 font-mono font-semibold uppercase text-ocean-deep">Key Impact:</span>
                 Translated user pain points into a structured, testable Figma wireframe ready for stakeholder presentation.
               </p>
             </div>
           </div>
 
           <div class="wow-card rounded-tr-[2.75rem] rounded-bl-[2.75rem] rounded-tl-xl rounded-br-xl p-6">
-            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-plum-soft px-3 py-1 font-mono text-xs font-semibold text-plum-deep">
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-aqua-soft px-3 py-1 font-mono text-xs font-semibold text-aqua-deep">
               <i data-lucide="mic" class="h-3.5 w-3.5"></i>
               <span>REFLECTION 02</span>
             </span>
@@ -1215,16 +1555,16 @@
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Hearing directly from speakers and observing industry practices showed me how technical skills must pair with adaptability, structured thinking and clear communication. It gave me a clearer picture of what data analysts and data engineers do in real teams.
             </p>
-            <div class="mt-4 rounded-2xl border border-stone-200/80 bg-[#FFFBF5] p-3">
-              <p class="text-xs leading-relaxed text-stone-700">
-                <span class="mr-1 font-mono font-semibold uppercase text-sky-700">Key Impact:</span>
+            <div class="mt-4 rounded-2xl border border-ocean-petal/80 bg-[#F4FBFC] p-3">
+              <p class="text-xs leading-relaxed text-ink-muted">
+                <span class="mr-1 font-mono font-semibold uppercase text-aqua-deep">Key Impact:</span>
                 Benchmarked classroom data concepts against real industry workflows to align my Year 1 learning roadmap.
               </p>
             </div>
           </div>
 
           <div class="wow-card rounded-tr-[2.75rem] rounded-bl-[2.75rem] rounded-tl-xl rounded-br-xl p-6">
-            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-lagoon-soft px-3 py-1 font-mono text-xs font-semibold text-lagoon-deep">
               <i data-lucide="video" class="h-3.5 w-3.5"></i>
               <span>REFLECTION 03</span>
             </span>
@@ -1232,16 +1572,16 @@
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Breaking down data pipeline stages which is generation, ingestion, storage, transformation and serving into a clear narrative helped me see how each step depends on the previous one. Simplifying technical concepts without losing accuracy was a key challenge and learning point.
             </p>
-            <div class="mt-4 rounded-2xl border border-stone-200/80 bg-[#FFFBF5] p-3">
-              <p class="text-xs leading-relaxed text-stone-700">
-                <span class="mr-1 font-mono font-semibold uppercase text-emerald-700">Key Impact:</span>
+            <div class="mt-4 rounded-2xl border border-ocean-petal/80 bg-[#F4FBFC] p-3">
+              <p class="text-xs leading-relaxed text-ink-muted">
+                <span class="mr-1 font-mono font-semibold uppercase text-lagoon-deep">Key Impact:</span>
                 Distilled Shopee's 5-stages data pipeline and undercurrents into a clear visual walkthrough accessible to non-technical audiences.
               </p>
             </div>
           </div>
 
           <div class="wow-card rounded-tl-[2.75rem] rounded-br-[2.75rem] rounded-tr-xl rounded-bl-xl p-6">
-            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-sky-soft px-3 py-1 font-mono text-xs font-semibold text-sky-deep">
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-coral-soft px-3 py-1 font-mono text-xs font-semibold text-coral-deep">
               <i data-lucide="database" class="h-3.5 w-3.5"></i>
               <span>REFLECTION 04</span>
             </span>
@@ -1249,9 +1589,9 @@
             <p class="mt-2 text-sm font-medium leading-relaxed text-ink-muted">
               Working with raw data and structured assignments reinforced that bad inputs lead to misleading outputs. Checking data quality early and keeping documentation organized saved time and improved reliability.
             </p>
-            <div class="mt-4 rounded-2xl border border-stone-200/80 bg-[#FFFBF5] p-3">
-              <p class="text-xs leading-relaxed text-stone-700">
-                <span class="mr-1 font-mono font-semibold uppercase text-amber-700">Key Impact:</span>
+            <div class="mt-4 rounded-2xl border border-ocean-petal/80 bg-[#F4FBFC] p-3">
+              <p class="text-xs leading-relaxed text-ink-muted">
+                <span class="mr-1 font-mono font-semibold uppercase text-coral-deep">Key Impact:</span>
                 Prevented downstream analysis errors by catching missing entries and standardizing raw datasets early.
               </p>
             </div>
@@ -1264,7 +1604,7 @@
     <section id="summary" class="reveal-item py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-6">
         <div>
-          <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-sky-soft px-3.5 py-1 font-mono text-xs font-semibold text-sky-deep">
+          <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-ocean-soft px-3.5 py-1 font-mono text-xs font-semibold text-ocean-deep">
             <i data-lucide="bar-chart-3" class="h-3.5 w-3.5"></i>
             <span>COURSE LEARNING SUMMARY</span>
           </span>
@@ -1275,7 +1615,7 @@
 
         <div class="mt-8 grid gap-5 md:grid-cols-3">
           <div class="wow-card rounded-[2.25rem] p-6">
-            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-ocean-soft px-3 py-1 font-mono text-xs font-semibold text-ocean-deep">
               <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
               <span>TAKEAWAYS</span>
             </span>
@@ -1286,7 +1626,7 @@
           </div>
 
           <div class="wow-card rounded-[2.25rem] p-6">
-            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-plum-soft px-3 py-1 font-mono text-xs font-semibold text-plum-deep">
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-aqua-soft px-3 py-1 font-mono text-xs font-semibold text-aqua-deep">
               <i data-lucide="trending-up" class="h-3.5 w-3.5"></i>
               <span>SKILL GROWTH</span>
             </span>
@@ -1297,7 +1637,7 @@
           </div>
 
           <div class="wow-card rounded-[2.25rem] p-6">
-            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 font-mono text-xs font-semibold text-mint-deep">
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-lagoon-soft px-3 py-1 font-mono text-xs font-semibold text-lagoon-deep">
               <i data-lucide="target" class="h-3.5 w-3.5"></i>
               <span>FUTURE GOALS</span>
             </span>
@@ -1314,7 +1654,7 @@
     <section id="sources" class="reveal-item py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-6">
         <div>
-          <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-berry-soft px-3.5 py-1 font-mono text-xs font-semibold text-berry-deep">
+          <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-aqua-soft px-3.5 py-1 font-mono text-xs font-semibold text-aqua-deep">
             <i data-lucide="bookmark-check" class="h-3.5 w-3.5"></i>
             <span>SOURCES &amp; ACKNOWLEDGEMENTS</span>
           </span>
@@ -1335,53 +1675,53 @@
   </main>
 
   <!-- Footer -->
-  <footer class="relative z-10 border-t border-berry-petal/80 bg-white/85 py-8 text-center text-xs font-semibold text-ink-muted">
+  <footer class="relative z-10 border-t border-ocean-petal/90 bg-white/85 py-8 text-center text-xs font-semibold text-ink-muted">
     <p>© 2026 Nur Syamimi Batrisya binti Supriyan · SCST1133 Data Engineering Ecosystem E-Portfolio · UTM</p>
   </footer>
 
   <!-- Education Modal -->
   <div id="eduModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 p-4 backdrop-blur-xs">
-    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[2.25rem] border border-berry-petal bg-white p-6 shadow-2xl sm:p-8">
-      <button id="closeEduModal" class="wow-btn absolute right-5 top-5 rounded-full border border-berry-petal bg-berry-soft p-2 text-berry-deep hover:bg-berry-petal" aria-label="Close education modal">
+    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[2.25rem] border border-ocean-petal bg-white p-6 shadow-2xl sm:p-8">
+      <button id="closeEduModal" class="wow-btn absolute right-5 top-5 rounded-full border border-ocean-petal bg-ocean-soft p-2 text-ocean-deep hover:bg-ocean-petal" aria-label="Close education modal">
         <i data-lucide="x" class="h-4 w-4"></i>
       </button>
-      <span class="inline-block rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">✦ EDUCATION DETAILS</span>
+      <span class="inline-block rounded-full bg-ocean-soft px-3 py-1 font-mono text-xs font-semibold text-ocean-deep">✦ EDUCATION DETAILS</span>
       <h3 class="mt-3 font-display text-2xl font-bold text-ink">Academic Background &amp; Gallery</h3>
       <p class="mt-1 text-xs font-semibold text-ink-muted">Click any education image to view full size.</p>
 
       <div class="mt-5 space-y-4">
-        <div class="flex flex-col gap-4 rounded-3xl border border-berry-petal/80 bg-berry-soft/30 p-4 sm:flex-row sm:items-center">
-          <button type="button" data-img-src="images/photo_2026-12-13_23-47-54.jpg" data-img-title="SMK Pengkalan Permatang" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-berry-petal bg-white sm:w-40">
+        <div class="flex flex-col gap-4 rounded-3xl border border-ocean-petal/80 bg-ocean-soft/35 p-4 sm:flex-row sm:items-center">
+          <button type="button" data-img-src="images/photo_2026-12-13_23-47-54.jpg" data-img-title="SMK Pengkalan Permatang" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-ocean-petal bg-white sm:w-40">
             <img src="images/photo_2026-12-13_23-47-54.jpg" alt="SMK Pengkalan Permatang" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <span class="hidden font-mono text-xs font-bold text-berry-deep">SPM</span>
+            <span class="hidden font-mono text-xs font-bold text-ocean-deep">SPM</span>
           </button>
           <div>
             <h4 class="font-display text-base font-bold text-ink">Sijil Pelajaran Malaysia (SPM)</h4>
-            <p class="text-xs font-bold text-berry-deep">SMK Pengkalan Permatang · 2024</p>
+            <p class="text-xs font-bold text-ocean-deep">SMK Pengkalan Permatang · 2024</p>
             <p class="mt-1 text-xs font-medium text-ink-muted">Graduated from SMK Pengkalan Permatang in science stream with 5A.</p>
           </div>
         </div>
 
-        <div class="flex flex-col gap-4 rounded-3xl border border-berry-petal/80 bg-plum-soft/35 p-4 sm:flex-row sm:items-center">
-          <button type="button" data-img-src="images/photo_2026-12-13_23-06-56.jpg" data-img-title="Kolej Matrikulasi Pahang" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-berry-petal bg-white sm:w-40">
+        <div class="flex flex-col gap-4 rounded-3xl border border-ocean-petal/80 bg-aqua-soft/40 p-4 sm:flex-row sm:items-center">
+          <button type="button" data-img-src="images/photo_2026-12-13_23-06-56.jpg" data-img-title="Kolej Matrikulasi Pahang" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-ocean-petal bg-white sm:w-40">
             <img src="images/photo_2026-12-13_23-06-56.jpg" alt="Kolej Matrikulasi Pahang" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <span class="hidden font-mono text-xs font-bold text-plum-deep">KMPh</span>
+            <span class="hidden font-mono text-xs font-bold text-aqua-deep">KMPh</span>
           </button>
           <div>
             <h4 class="font-display text-base font-bold text-ink">Matriculation Programme (Physical Science)</h4>
-            <p class="text-xs font-bold text-plum-deep">Kolej Matrikulasi Pahang (KMPh) · 2025 - 2026</p>
+            <p class="text-xs font-bold text-aqua-deep">Kolej Matrikulasi Pahang (KMPh) · 2025 - 2026</p>
             <p class="mt-1 text-xs font-medium text-ink-muted">Completed Physical Science matriculation programme at Kolej Matrikulasi Pahang with CGPA 4.00.</p>
           </div>
         </div>
 
-        <div class="flex flex-col gap-4 rounded-3xl border-2 border-berry-deep bg-berry-soft/35 p-4 sm:flex-row sm:items-center">
-          <button type="button" data-img-src="images/photo_2026-12-14_08-51-12.jpg" data-img-title="UTM Johor Bahru" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-berry-petal bg-white sm:w-40">
+        <div class="flex flex-col gap-4 rounded-3xl border-2 border-ocean-deep bg-ocean-soft/40 p-4 sm:flex-row sm:items-center">
+          <button type="button" data-img-src="images/photo_2026-12-14_08-51-12.jpg" data-img-title="UTM Johor Bahru" class="edu-img-btn wow-btn flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-ocean-petal bg-white sm:w-40">
             <img src="images/photo_2026-12-14_08-51-12.jpg" alt="UTM Johor Bahru" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <span class="hidden font-mono text-xs font-bold text-berry-deep">UTM</span>
+            <span class="hidden font-mono text-xs font-bold text-ocean-deep">UTM</span>
           </button>
           <div>
             <h4 class="font-display text-base font-bold text-ink">Bachelor of Computer Science (Data Engineering)</h4>
-            <p class="text-xs font-bold text-berry-deep">Universiti Teknologi Malaysia (UTM), Johor Bahru · 2026 - Present</p>
+            <p class="text-xs font-bold text-ocean-deep">Universiti Teknologi Malaysia (UTM), Johor Bahru · 2026 - Present</p>
             <p class="mt-1 text-xs font-medium text-ink-muted">First year undergraduate in Bachelor of Computer Science (Data Engineering) with Honours at the Faculty of Computing, Universiti Teknologi Malaysia (UTM), Skudai.</p>
           </div>
         </div>
@@ -1391,21 +1731,21 @@
 
   <!-- Artifact Modal -->
   <div id="artModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 p-4 backdrop-blur-xs">
-    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[2.25rem] border border-berry-petal bg-white p-6 shadow-2xl sm:p-8">
-      <button id="closeModal" class="wow-btn absolute right-5 top-5 rounded-full border border-berry-petal bg-berry-soft p-2 text-berry-deep hover:bg-berry-petal" aria-label="Close modal">
+    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[2.25rem] border border-ocean-petal bg-white p-6 shadow-2xl sm:p-8">
+      <button id="closeModal" class="wow-btn absolute right-5 top-5 rounded-full border border-ocean-petal bg-ocean-soft p-2 text-ocean-deep hover:bg-ocean-petal" aria-label="Close modal">
         <i data-lucide="x" class="h-4 w-4"></i>
       </button>
 
-      <span id="modalBadge" class="inline-block rounded-full bg-berry-soft px-3 py-1 font-mono text-xs font-semibold text-berry-deep">ARTIFACT</span>
+      <span id="modalBadge" class="inline-block rounded-full bg-ocean-soft px-3 py-1 font-mono text-xs font-semibold text-ocean-deep">ARTIFACT</span>
       <h3 id="modalTitle" class="mt-3 font-display text-2xl font-bold text-ink">Artifact Title</h3>
 
       <div id="talkTabs" class="mt-4 hidden flex-wrap gap-2">
-        <button type="button" data-talk="talk1" class="talk-tab-btn wow-btn rounded-full bg-plum-deep px-4 py-1.5 font-mono text-xs font-semibold text-white">Industry Talk 1</button>
-        <button type="button" data-talk="talk2" class="talk-tab-btn wow-btn rounded-full border border-plum-accent/30 bg-plum-soft px-4 py-1.5 font-mono text-xs font-semibold text-plum-deep">Industry Talk 2</button>
-        <button type="button" data-talk="talk3" class="talk-tab-btn wow-btn rounded-full border border-plum-accent/30 bg-plum-soft px-4 py-1.5 font-mono text-xs font-semibold text-plum-deep">Industry Talk 3</button>
+        <button type="button" data-talk="talk1" class="talk-tab-btn wow-btn rounded-full bg-ocean-deep px-4 py-1.5 font-mono text-xs font-semibold text-white">Industry Talk 1</button>
+        <button type="button" data-talk="talk2" class="talk-tab-btn wow-btn rounded-full border border-teal-300 bg-aqua-soft px-4 py-1.5 font-mono text-xs font-semibold text-aqua-deep">Industry Talk 2</button>
+        <button type="button" data-talk="talk3" class="talk-tab-btn wow-btn rounded-full border border-teal-300 bg-aqua-soft px-4 py-1.5 font-mono text-xs font-semibold text-aqua-deep">Industry Talk 3</button>
       </div>
 
-      <div id="talkPosterWrap" class="mt-4 hidden overflow-hidden rounded-3xl border border-plum-accent/25 bg-plum-soft/30 p-3">
+      <div id="talkPosterWrap" class="mt-4 hidden overflow-hidden rounded-3xl border border-ocean-petal bg-ocean-soft/35 p-3">
         <button type="button" id="talkPosterBtn" class="wow-btn block w-full overflow-hidden rounded-2xl bg-white">
           <img
             id="talkPosterImg"
@@ -1414,7 +1754,7 @@
             class="max-h-64 w-full object-contain"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
-          <div class="hidden h-40 w-full flex-col items-center justify-center p-4 text-center font-mono text-xs font-semibold text-plum-deep">
+          <div class="hidden h-40 w-full flex-col items-center justify-center p-4 text-center font-mono text-xs font-semibold text-ocean-deep">
             <i data-lucide="image" class="mb-1.5 h-6 w-6"></i>
             <span id="talkPosterFallback">[POSTER IMAGE]</span>
           </div>
@@ -1429,14 +1769,14 @@
 
   <!-- Image Zoom Lightbox Modal -->
   <div id="imgZoomModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-ink/75 p-4 backdrop-blur-xs">
-    <div class="relative max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-[2.25rem] border border-berry-petal bg-white p-5 shadow-2xl">
+    <div class="relative max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-[2.25rem] border border-ocean-petal bg-white p-5 shadow-2xl">
       <div class="mb-3 flex items-center justify-between">
         <span id="zoomTitle" class="font-display text-base font-bold text-ink">Image Preview</span>
-        <button id="closeZoomModal" class="wow-btn rounded-full border border-berry-petal bg-berry-soft p-2 text-berry-deep hover:bg-berry-petal" aria-label="Close image preview">
+        <button id="closeZoomModal" class="wow-btn rounded-full border border-ocean-petal bg-ocean-soft p-2 text-ocean-deep hover:bg-ocean-petal" aria-label="Close image preview">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
-      <div class="flex max-h-[72vh] items-center justify-center overflow-hidden rounded-2xl bg-berry-soft/30">
+      <div class="flex max-h-[72vh] items-center justify-center overflow-hidden rounded-2xl bg-ocean-soft/30">
         <img id="zoomImg" src="" alt="Expanded view" class="max-h-[70vh] w-auto object-contain" />
       </div>
     </div>
@@ -1450,26 +1790,73 @@
   <script>
     if (window.lucide) lucide.createIcons();
 
-    // Background Bokeh Bubbles: slow drift + gentle cursor avoidance
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    // Interactive Scallop Pearl Shell (slow open on load + click toggle + pearl shimmer)
     (() => {
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      const els = Array.from(document.querySelectorAll('.bg-bubble[data-bub]'));
-      if (!els.length) return;
+      const shell = document.getElementById('pearlShell');
+      const hint = document.getElementById('pearlHint');
+      if (!shell) return;
+
+      let shimmerTimer = null;
+
+      function triggerShimmer() {
+        shell.classList.remove('is-shimmering');
+        void shell.offsetWidth;
+        shell.classList.add('is-shimmering');
+        clearTimeout(shimmerTimer);
+        shimmerTimer = setTimeout(() => shell.classList.remove('is-shimmering'), 1600);
+      }
+
+      function setOpen(open, withShimmer = true) {
+        shell.classList.toggle('is-closed', !open);
+        shell.setAttribute('aria-pressed', String(open));
+        if (hint) {
+          hint.textContent = open ? 'Click to close · Replay ✦' : 'Click to open ✦';
+        }
+        if (open && withShimmer) triggerShimmer();
+      }
+
+      // Slow initial reveal so evaluators clearly see the profile photo
+      if (!reducedMotion) {
+        setTimeout(() => setOpen(true, true), 650);
+      } else {
+        setOpen(true, false);
+      }
+
+      shell.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const currentlyClosed = shell.classList.contains('is-closed');
+        setOpen(currentlyClosed, true);
+      });
+
+      shell.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const currentlyClosed = shell.classList.contains('is-closed');
+          setOpen(currentlyClosed, true);
+        }
+      });
+    })();
+
+    // Background Fish: slow swimming + gentle cursor avoidance
+    (() => {
+      const fishEls = Array.from(document.querySelectorAll('.aqua-fish[data-fish]'));
+      if (!fishEls.length) return;
 
       const vw = () => window.innerWidth || 1200;
       const vh = () => window.innerHeight || 800;
 
-      const state = els.map((el, i) => ({
+      const state = fishEls.map((el, i) => ({
         el,
-        x: vw() * (0.12 + i * 0.19),
-        y: vh() * (0.20 + (i % 3) * 0.24),
-        vx: 0,
+        x: vw() * (0.18 + i * 0.28),
+        y: vh() * (0.24 + (i % 3) * 0.21),
+        vx: (i % 2 === 0 ? 1 : -1) * 0.35,
         vy: 0,
-        phase: i * 1.35,
-        speed: 0.00010 + i * 0.00002,
-        ampX: 46 + i * 12,
-        ampY: 30 + (i % 2) * 18
+        phase: i * 1.9,
+        repX: 0,
+        repY: 0
       }));
 
       const pointer = { x: -9999, y: -9999, active: false };
@@ -1488,39 +1875,35 @@
         t0 = now;
 
         for (const s of state) {
-          const baseX = (vw() * (0.12 + s.phase * 0.15)) % Math.max(260, vw() - 140);
-          const baseY = vh() * (0.20 + ((Math.floor(s.phase) % 3) * 0.24));
-          const targetX = baseX + Math.cos(now * s.speed + s.phase) * s.ampX;
-          const targetY = baseY + Math.sin(now * s.speed * 1.15 + s.phase) * s.ampY;
-
-          let repX = 0;
-          let repY = 0;
-          if (pointer.active && !reducedMotion) {
-            const dx = s.x - pointer.x;
-            const dy = s.y - pointer.y;
-            const dist = Math.hypot(dx, dy);
-            const radius = 135;
-            if (dist > 0.001 && dist < radius) {
-              const force = Math.pow((radius - dist) / radius, 1.7) * 0.15;
-              repX = (dx / dist) * force * dt;
-              repY = (dy / dist) * force * dt;
-            }
-          }
-
           if (!reducedMotion) {
-            s.vx = (s.vx + (targetX - s.x) * 0.00016 * dt + repX) * 0.96;
-            s.vy = (s.vy + (targetY - s.y) * 0.00016 * dt + repY) * 0.96;
-            s.x += s.vx;
-            s.y += s.vy;
-          } else {
-            s.x = baseX;
-            s.y = baseY;
+            s.x += s.vx * (dt * 0.06);
+            s.y += Math.sin(now * 0.0014 + s.phase) * 0.22;
+
+            if (s.x > vw() - 90) s.vx = -Math.abs(s.vx);
+            if (s.x < 16) s.vx = Math.abs(s.vx);
+
+            if (pointer.active) {
+              const dx = s.x - pointer.x;
+              const dy = s.y - pointer.y;
+              const dist = Math.hypot(dx, dy);
+              const radius = 140;
+              if (dist > 0.001 && dist < radius) {
+                const force = Math.pow((radius - dist) / radius, 1.6) * 0.28;
+                s.repX += (dx / dist) * force;
+                s.repY += (dy / dist) * force;
+              }
+            }
+
+            s.repX *= 0.92;
+            s.repY *= 0.92;
+            s.x = Math.min(Math.max(12, s.x + s.repX), vw() - 90);
+            s.y = Math.min(Math.max(76, s.y + s.repY), vh() - 120);
           }
 
-          const clampedX = Math.min(Math.max(12, s.x), vw() - 110);
-          const clampedY = Math.min(Math.max(68, s.y), vh() - 110);
-          s.el.style.setProperty('--bx', `${clampedX.toFixed(1)}px`);
-          s.el.style.setProperty('--by', `${clampedY.toFixed(1)}px`);
+          const dir = (s.vx + s.repX) >= 0 ? -1 : 1;
+          s.el.style.setProperty('--fx', `${s.x.toFixed(1)}px`);
+          s.el.style.setProperty('--fy', `${s.y.toFixed(1)}px`);
+          s.el.style.setProperty('--fdir', String(dir));
         }
 
         requestAnimationFrame(tick);
@@ -1529,15 +1912,94 @@
       requestAnimationFrame(tick);
     })();
 
-    // Cursor spotlight (desktop)
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    // Interactive Seahorse Easter Egg: spawns small swimming baby seahorses
+    (() => {
+      const btn = document.getElementById('seahorseBtn');
+      if (!btn) return;
+
+      let activeBabies = 0;
+      const MAX_BABIES = 8;
+
+      btn.addEventListener('click', () => {
+        if (reducedMotion) return;
+        const rect = btn.getBoundingClientRect();
+        const count = 2;
+
+        for (let i = 0; i < count; i++) {
+          if (activeBabies >= MAX_BABIES) break;
+          activeBabies++;
+
+          const baby = document.createElement('div');
+          baby.className = 'baby-seahorse';
+          baby.style.left = `${rect.left + 8 + i * 10}px`;
+          baby.style.top = `${rect.top - 4}px`;
+          baby.style.setProperty('--bx', `${(i === 0 ? -24 : 18)}px`);
+          baby.style.setProperty('--bx2', `${(i === 0 ? -8 : 28)}px`);
+          baby.innerHTML = `
+            <svg viewBox="0 0 48 64" aria-hidden="true">
+              <path
+                d="M27,7 C33,7 37,11 37,16 C37,19 35,21 32,22 L39,24 L33,27 C37,31 39,37 35,43 C32,48 25,50 23,55"
+                fill="none"
+                stroke="#0284C7"
+                stroke-width="3.6"
+                stroke-linecap="round"
+              />
+              <circle cx="31" cy="14" r="2.2" fill="#F28482" />
+            </svg>
+          `;
+          document.body.appendChild(baby);
+
+          setTimeout(() => {
+            baby.remove();
+            activeBabies = Math.max(0, activeBabies - 1);
+          }, 3250);
+        }
+      });
+    })();
+
+    // Cursor Caustic Ripple + Micro-Bubble Trail (throttled & motion-safe)
+    (() => {
+      const ring = document.getElementById('causticRing');
+      if (!finePointer || reducedMotion || !ring) return;
+
+      let lastBubbleAt = 0;
+      let activeTrailBubbles = 0;
+
       window.addEventListener('pointermove', (e) => {
-        const x = ((e.clientX / window.innerWidth) * 100).toFixed(1) + '%';
-        const y = ((e.clientY / window.innerHeight) * 100).toFixed(1) + '%';
-        document.documentElement.style.setProperty('--spot-x', x);
-        document.documentElement.style.setProperty('--spot-y', y);
+        const xPct = ((e.clientX / window.innerWidth) * 100).toFixed(1) + '%';
+        const yPct = ((e.clientY / window.innerHeight) * 100).toFixed(1) + '%';
+        document.documentElement.style.setProperty('--spot-x', xPct);
+        document.documentElement.style.setProperty('--spot-y', yPct);
+
+        ring.style.opacity = '1';
+        ring.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) scale(1)`;
+
+        const now = performance.now();
+        if (now - lastBubbleAt > 170 && activeTrailBubbles < 10) {
+          lastBubbleAt = now;
+          activeTrailBubbles++;
+
+          const b = document.createElement('span');
+          const size = 5 + Math.random() * 5;
+          b.className = 'cursor-bubble';
+          b.style.width = `${size}px`;
+          b.style.height = `${size}px`;
+          b.style.left = `${e.clientX + (Math.random() * 14 - 7)}px`;
+          b.style.top = `${e.clientY + (Math.random() * 10 - 5)}px`;
+          b.style.setProperty('--tx', `${(Math.random() * 24 - 12).toFixed(1)}px`);
+          document.body.appendChild(b);
+
+          setTimeout(() => {
+            b.remove();
+            activeTrailBubbles = Math.max(0, activeTrailBubbles - 1);
+          }, 1080);
+        }
       }, { passive: true });
-    }
+
+      window.addEventListener('pointerleave', () => {
+        ring.style.opacity = '0';
+      });
+    })();
 
     // Deck / Grid toggle for Artifacts
     const deckToggleBtn = document.getElementById('deckToggleBtn');
@@ -1548,7 +2010,7 @@
         artifactsGrid.classList.toggle('grid', !isDeck);
         artifactsGrid.classList.toggle('md:grid-cols-2', !isDeck);
         artifactsGrid.classList.toggle('lg:grid-cols-3', !isDeck);
-        deckToggleBtn.classList.toggle('bg-berry-deep', isDeck);
+        deckToggleBtn.classList.toggle('bg-ocean-deep', isDeck);
         deckToggleBtn.classList.toggle('text-white', isDeck);
       });
     }
@@ -1623,11 +2085,11 @@
       btn.addEventListener('click', () => {
         const filter = btn.dataset.filter;
         filterBtns.forEach(b => {
-          b.classList.remove('bg-berry-deep', 'text-white');
-          b.classList.add('bg-white', 'text-ink-muted', 'border', 'border-berry-petal');
+          b.classList.remove('bg-ocean-deep', 'text-white');
+          b.classList.add('bg-white', 'text-ink-muted', 'border', 'border-ocean-petal');
         });
-        btn.classList.add('bg-berry-deep', 'text-white');
-        btn.classList.remove('bg-white', 'text-ink-muted', 'border', 'border-berry-petal');
+        btn.classList.add('bg-ocean-deep', 'text-white');
+        btn.classList.remove('bg-white', 'text-ink-muted', 'border', 'border-ocean-petal');
 
         artItems.forEach(item => {
           item.classList.toggle('hidden', !(filter === 'all' || item.dataset.cat === filter));
@@ -1788,7 +2250,7 @@
 
     function renderModalLinks(links) {
       modalLinks.innerHTML = links.map(l =>
-        `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="wow-btn inline-flex items-center justify-center gap-2 rounded-full bg-berry-deep px-5 py-2.5 text-center text-xs font-bold text-white hover:bg-berry-bright">${l.label}</a>`
+        `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="wow-btn inline-flex items-center justify-center gap-2 rounded-full bg-ocean-deep px-5 py-2.5 text-center text-xs font-bold text-white hover:bg-aqua-deep">${l.label}</a>`
       ).join('');
     }
 
@@ -1813,12 +2275,12 @@
 
       talkTabBtns.forEach(b => {
         const active = b.dataset.talk === sessionKey;
-        b.classList.toggle('bg-plum-deep', active);
+        b.classList.toggle('bg-ocean-deep', active);
         b.classList.toggle('text-white', active);
         b.classList.toggle('border', !active);
-        b.classList.toggle('border-plum-accent/30', !active);
-        b.classList.toggle('bg-plum-soft', !active);
-        b.classList.toggle('text-plum-deep', !active);
+        b.classList.toggle('border-teal-300', !active);
+        b.classList.toggle('bg-aqua-soft', !active);
+        b.classList.toggle('text-aqua-deep', !active);
       });
     }
 
@@ -1869,9 +2331,9 @@
       });
     }
 
-    // Zoom untuk semua gambar dalam <main>
+    // Zoom untuk semua gambar dalam <main> (kecuali dalam kad edu & pearl shell toggle)
     document.querySelectorAll('main img').forEach(img => {
-      if (img.closest('#eduCard')) return;
+      if (img.closest('#eduCard') || img.closest('#pearlShell')) return;
       img.style.cursor = 'zoom-in';
       img.addEventListener('click', (e) => {
         const src = img.currentSrc || img.getAttribute('src');
@@ -1950,7 +2412,7 @@
     updateOrbitalTop();
 
     // Subtle 3D Tilt (desktop)
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (finePointer && !reducedMotion) {
       document.querySelectorAll('.wow-card').forEach(card => {
         card.addEventListener('mousemove', e => {
           const r = card.getBoundingClientRect();
