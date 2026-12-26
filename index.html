@@ -33,16 +33,16 @@
               petal: '#B2EBF2',
               DEFAULT: '#0284C7',
               deep: '#0F4C81',
-              bright: '#F28482'
+              bright: '#06B6D4'
             },
             aqua: {
               soft: '#CCFBF1',
               deep: '#0F766E',
               accent: '#14B8A6'
             },
-            coral: {
-              soft: '#FFE5D9',
-              deep: '#C05640'
+            sand: {
+              soft: '#FEF3C7',
+              deep: '#B45309'
             },
             lagoon: {
               soft: '#E0F2FE',
@@ -66,15 +66,15 @@
       overflow-x: clip;
     }
 
-    /* Serene Aquarium Ambient Stage + Caustic Spotlight */
+    /* Serene Aquarium Ambient Stage + Sunlight Caustic Spotlight */
     .editorial-stage {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: -2;
       background:
-        radial-gradient(circle 540px at var(--spot-x) var(--spot-y), rgba(45, 212, 191, 0.22), transparent 65%),
-        radial-gradient(circle 320px at var(--spot-x) var(--spot-y), rgba(255, 255, 255, 0.45), transparent 55%),
+        radial-gradient(circle 560px at var(--spot-x) var(--spot-y), rgba(6, 182, 212, 0.2), transparent 65%),
+        radial-gradient(circle 340px at var(--spot-x) var(--spot-y), rgba(254, 243, 199, 0.35), transparent 55%),
         linear-gradient(180deg, #F4FBFC 0%, #E6F6FA 52%, #DCF2F5 100%);
     }
 
@@ -115,17 +115,17 @@
       animation: blobDriftB 21s ease-in-out infinite;
     }
 
-    .blob-coral {
+    .blob-amber {
       width: 320px;
       height: 320px;
       bottom: -95px;
       left: 20%;
-      background: radial-gradient(circle, #FECACA, #F28482);
-      opacity: 0.34;
+      background: radial-gradient(circle, #FDE68A, #D97706);
+      opacity: 0.28;
       animation: blobDriftA 24s ease-in-out infinite reverse;
     }
 
-    /* Aquarium Background Layer: Translucent Fish, Kelp, Micro-Bubbles & Interactive Seahorse */
+    /* Aquarium Background Layer: Larger Deeper Fish, Kelp & Micro-Bubbles */
     .aquarium-fx {
       position: fixed;
       inset: 0;
@@ -138,11 +138,8 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 78px;
-      height: 38px;
-      opacity: 0.38;
       transform: translate3d(var(--fx, 15vw), var(--fy, 28vh), 0) scaleX(var(--fdir, 1));
-      filter: drop-shadow(0 6px 12px rgba(15, 76, 129, 0.12));
+      filter: drop-shadow(0 10px 18px rgba(11, 37, 69, 0.16));
       will-change: transform;
     }
 
@@ -186,74 +183,9 @@
       will-change: transform, opacity;
     }
 
-    /* Interactive Seahorse Easter Egg */
-    .seahorse-egg {
-      position: fixed;
-      right: 1.25rem;
-      bottom: 7.75rem;
-      z-index: 28;
-      pointer-events: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(8px);
-      border: 1.5px solid rgba(2, 132, 199, 0.35);
-      border-radius: 9999px;
-      padding: 8px 10px;
-      box-shadow: 0 10px 24px rgba(15, 76, 129, 0.14);
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .seahorse-egg:hover {
-      transform: translateY(-3px) scale(1.04);
-      border-color: #F28482;
-    }
-
-    @keyframes seahorseBob {
-      0%, 100% { transform: translateY(0) rotate(-3deg); }
-      50% { transform: translateY(-4px) rotate(4deg); }
-    }
-
-    .seahorse-egg svg {
-      width: 28px;
-      height: 36px;
-      animation: seahorseBob 4.2s ease-in-out infinite;
-    }
-
-    @keyframes babySwimUp {
-      0% {
-        transform: translate3d(0, 0, 0) scale(0.45) rotate(-8deg);
-        opacity: 0;
-      }
-      18% {
-        opacity: 0.92;
-      }
-      65% {
-        transform: translate3d(var(--bx, -26px), -95px, 0) scale(0.85) rotate(10deg);
-        opacity: 0.75;
-      }
-      100% {
-        transform: translate3d(var(--bx2, 12px), -180px, 0) scale(0.6) rotate(-6deg);
-        opacity: 0;
-      }
-    }
-
-    .baby-seahorse {
-      position: fixed;
-      z-index: 32;
-      pointer-events: none;
-      width: 22px;
-      height: 28px;
-      animation: babySwimUp 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      filter: drop-shadow(0 6px 10px rgba(2, 132, 199, 0.22));
-    }
-
     @keyframes trailBubblePop {
-      0% { transform: translate3d(0, 0, 0) scale(0.5); opacity: 0.85; }
-      100% { transform: translate3d(var(--tx, 6px), -44px, 0) scale(1.15); opacity: 0; }
+      0% { transform: translate3d(0, 0, 0) scale(0.5); opacity: 0.9; }
+      100% { transform: translate3d(var(--tx, 6px), -54px, 0) scale(1.2); opacity: 0; }
     }
 
     .cursor-bubble {
@@ -261,9 +193,9 @@
       border-radius: 9999px;
       pointer-events: none;
       z-index: 22;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), rgba(45, 212, 191, 0.28));
-      animation: trailBubblePop 1.05s ease-out forwards;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(6, 182, 212, 0.34));
+      animation: trailBubblePop 0.85s ease-out forwards;
     }
 
     /* Editorial Crop Brackets & Telemetry Ticks around Profile Card */
@@ -305,8 +237,8 @@
 
     .profile-tick-corner--tr {
       top: 0; right: 0;
-      border-top: 2.5px solid #F28482;
-      border-right: 2.5px solid #F28482;
+      border-top: 2.5px solid #D97706;
+      border-right: 2.5px solid #D97706;
       border-top-right-radius: 18px;
       animation-delay: -1.8s;
     }
@@ -353,143 +285,11 @@
 
     .profile-tick-dot {
       height: 5px; width: 5px; border-radius: 9999px;
-      background: #F28482;
-    }
-
-    /* Interactive Scallop Pearl Shell Profile Frame */
-    .pearl-shell-stage {
-      position: relative;
-      cursor: pointer;
-      user-select: none;
-      border-radius: 6.5rem 6.5rem 1.75rem 1.75rem;
-      overflow: hidden;
-      background: linear-gradient(180deg, #E0F7FA 0%, #FFFFFF 55%, #CCFBF1 100%);
-      border: 1.5px solid rgba(2, 132, 199, 0.28);
-    }
-
-    .pearl-shell-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease;
-    }
-
-    .pearl-shell-stage.is-closed .pearl-shell-photo {
-      transform: scale(1.06);
-      filter: blur(2px) brightness(0.92);
-    }
-
-    .pearl-shell-lid {
-      position: absolute;
-      inset: 0;
-      z-index: 6;
-      pointer-events: none;
-      transform-origin: top center;
-      transform: rotateX(0deg);
-      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
-    }
-
-    .pearl-shell-stage:not(.is-closed) .pearl-shell-lid {
-      transform: perspective(700px) rotateX(118deg) translateY(-16%);
-      opacity: 0.22;
-    }
-
-    .pearl-shell-rim {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 36%;
-      z-index: 5;
-      pointer-events: none;
-      transform-origin: bottom center;
-      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
-    }
-
-    .pearl-shell-stage:not(.is-closed) .pearl-shell-rim {
-      transform: translateY(68%);
-      opacity: 0.35;
-    }
-
-    @keyframes pearlShimmerSweep {
-      0% { transform: translateX(-120%) skewX(-20deg); opacity: 0; }
-      35% { opacity: 0.95; }
-      100% { transform: translateX(180%) skewX(-20deg); opacity: 0; }
-    }
-
-    .pearl-shimmer-beam {
-      position: absolute;
-      inset: 0;
-      z-index: 8;
-      pointer-events: none;
-      opacity: 0;
-      background: linear-gradient(
-        105deg,
-        transparent 20%,
-        rgba(255, 255, 255, 0.15) 38%,
-        rgba(224, 247, 250, 0.85) 50%,
-        rgba(254, 202, 202, 0.35) 58%,
-        transparent 75%
-      );
-    }
-
-    .pearl-shell-stage.is-shimmering .pearl-shimmer-beam {
-      animation: pearlShimmerSweep 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes twinkleSpark {
-      0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
-      50% { transform: scale(1.25) rotate(45deg); opacity: 1; }
-    }
-
-    .pearl-spark {
-      position: absolute;
-      z-index: 9;
-      pointer-events: none;
-      width: 12px;
-      height: 12px;
-      opacity: 0;
-    }
-
-    .pearl-spark::before,
-    .pearl-spark::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: #FFFFFF;
-      border-radius: 9999px;
-      box-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 18px rgba(103, 232, 249, 0.85);
-    }
-    .pearl-spark::before { transform: scaleX(0.22); }
-    .pearl-spark::after { transform: scaleY(0.22); }
-
-    .pearl-shell-stage.is-shimmering .pearl-spark {
-      animation: twinkleSpark 1.35s ease-out forwards;
-    }
-
-    .pearl-hint-pill {
-      position: absolute;
-      left: 50%;
-      bottom: 12px;
-      transform: translateX(-50%);
-      z-index: 12;
-      pointer-events: none;
-      white-space: nowrap;
-      border-radius: 9999px;
-      border: 1px solid rgba(2, 132, 199, 0.3);
-      background: rgba(255, 255, 255, 0.94);
-      padding: 4px 12px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #0F4C81;
-      box-shadow: 0 6px 16px rgba(15, 76, 129, 0.14);
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      background: #D97706;
     }
 
     .title-highlight {
-      background-image: linear-gradient(110deg, rgba(2, 132, 199, 0.2) 0%, rgba(20, 184, 166, 0.26) 58%, rgba(242, 132, 130, 0.28) 100%);
+      background-image: linear-gradient(110deg, rgba(2, 132, 199, 0.22) 0%, rgba(20, 184, 166, 0.26) 58%, rgba(245, 158, 11, 0.28) 100%);
       background-repeat: no-repeat;
       background-size: 100% 42%;
       background-position: 0 90%;
@@ -504,10 +304,6 @@
 
     .capsule-card {
       border-radius: 2.5rem 1.25rem 2.5rem 1.25rem;
-    }
-
-    .stamp-tilt {
-      transform: rotate(-2.5deg);
     }
 
     .wow-card {
@@ -628,8 +424,8 @@
       background:
         linear-gradient(to right, rgba(15,76,129,0.65) 16px, transparent 16px) 0 0 / 100% 2px no-repeat,
         linear-gradient(to bottom, rgba(15,76,129,0.65) 16px, transparent 16px) 0 0 / 2px 100% no-repeat,
-        linear-gradient(to left, rgba(242,132,130,0.75) 16px, transparent 16px) 100% 0 / 100% 2px no-repeat,
-        linear-gradient(to bottom, rgba(242,132,130,0.75) 16px, transparent 16px) 100% 0 / 2px 100% no-repeat,
+        linear-gradient(to left, rgba(217,119,6,0.75) 16px, transparent 16px) 100% 0 / 100% 2px no-repeat,
+        linear-gradient(to bottom, rgba(217,119,6,0.75) 16px, transparent 16px) 100% 0 / 2px 100% no-repeat,
         linear-gradient(to right, rgba(13,148,136,0.75) 16px, transparent 16px) 0 100% / 100% 2px no-repeat,
         linear-gradient(to top, rgba(13,148,136,0.75) 16px, transparent 16px) 0 100% / 2px 100% no-repeat,
         linear-gradient(to left, rgba(2,132,199,0.7) 16px, transparent 16px) 100% 100% / 100% 2px no-repeat,
@@ -694,13 +490,11 @@
 
     @media (prefers-reduced-motion: reduce) {
       .blob, .wow-card, .wow-btn, .wow-pop, .reveal-item, #orbitalTop,
-      .aqua-fish, .aqua-kelp, .aqua-bubble, .seahorse-egg svg, .baby-seahorse,
-      .cursor-bubble, .profile-tick-corner, .profile-tick-rail,
-      .pearl-shell-lid, .pearl-shell-rim, .pearl-shimmer-beam, .pearl-spark {
+      .aqua-fish, .aqua-kelp, .aqua-bubble, .cursor-bubble,
+      .profile-tick-corner, .profile-tick-rail {
         animation: none !important;
         transition: none !important;
       }
-      #causticRing { display: none !important; }
       .wow-card { transform: none !important; }
       .wow-card::after { display: none; }
     }
@@ -708,33 +502,31 @@
 </head>
 <body class="antialiased selection:bg-ocean-soft selection:text-ocean-deep">
 
-  <!-- Serene Aquarium Backdrop -->
+  <!-- Serene Aquarium Backdrop (Ocean + Teal + Warm Sand Gold) -->
   <div class="editorial-stage" aria-hidden="true"></div>
   <div class="blob blob-aqua" aria-hidden="true"></div>
   <div class="blob blob-teal" aria-hidden="true"></div>
-  <div class="blob blob-coral" aria-hidden="true"></div>
+  <div class="blob blob-amber" aria-hidden="true"></div>
 
-  <!-- Caustic Cursor Ripple -->
-  <div id="causticRing" aria-hidden="true"></div>
-
-  <!-- Aquarium Background Layer: Minimalist Fish, Swaying Kelp & Micro-Bubbles -->
+  <!-- Aquarium Background Layer: Larger Deeper Fish, Swaying Kelp & Micro-Bubbles -->
   <div class="aquarium-fx" aria-hidden="true">
-    <!-- 3 Minimalist Translucent Fish (cursor avoidance) -->
-    <svg class="aqua-fish" data-fish="0" viewBox="0 0 120 56">
-      <path d="M12,28 C28,10 62,10 86,28 C62,46 28,46 12,28 Z" fill="rgba(2, 132, 199, 0.42)" />
-      <path d="M84,28 L112,12 L104,28 L112,44 Z" fill="rgba(20, 184, 166, 0.48)" />
-      <circle cx="30" cy="25" r="3" fill="rgba(255, 255, 255, 0.78)" />
+    <!-- 1 Larger Deeper Fish + 2 Smaller Companion Fish -->
+    <svg class="aqua-fish" data-fish="0" viewBox="0 0 160 72" style="width:152px;height:68px;opacity:0.62;">
+      <path d="M16,36 C38,11 86,11 118,36 C86,61 38,61 16,36 Z" fill="rgba(15, 76, 129, 0.72)" />
+      <path d="M115,36 L152,14 L140,36 L152,58 Z" fill="rgba(15, 118, 110, 0.75)" />
+      <path d="M64,21 L82,8 L90,22 Z" fill="rgba(2, 132, 199, 0.65)" />
+      <circle cx="38" cy="32" r="4" fill="rgba(254, 243, 199, 0.92)" />
     </svg>
 
-    <svg class="aqua-fish" data-fish="1" viewBox="0 0 120 56" style="width:62px;height:30px;opacity:0.32;">
-      <path d="M12,28 C28,12 62,12 86,28 C62,44 28,44 12,28 Z" fill="rgba(15, 118, 110, 0.45)" />
-      <path d="M84,28 L112,14 L104,28 L112,42 Z" fill="rgba(103, 232, 249, 0.55)" />
-      <circle cx="30" cy="25" r="2.8" fill="rgba(255, 255, 255, 0.75)" />
+    <svg class="aqua-fish" data-fish="1" viewBox="0 0 120 56" style="width:74px;height:35px;opacity:0.54;">
+      <path d="M12,28 C28,12 62,12 86,28 C62,44 28,44 12,28 Z" fill="rgba(15, 118, 110, 0.68)" />
+      <path d="M84,28 L112,14 L104,28 L112,42 Z" fill="rgba(6, 182, 212, 0.72)" />
+      <circle cx="30" cy="25" r="2.8" fill="rgba(255, 255, 255, 0.85)" />
     </svg>
 
-    <svg class="aqua-fish" data-fish="2" viewBox="0 0 120 56" style="width:52px;height:26px;opacity:0.28;">
-      <path d="M12,28 C28,13 62,13 86,28 C62,43 28,43 12,28 Z" fill="rgba(15, 76, 129, 0.36)" />
-      <path d="M84,28 L112,15 L104,28 L112,41 Z" fill="rgba(242, 132, 130, 0.36)" />
+    <svg class="aqua-fish" data-fish="2" viewBox="0 0 120 56" style="width:60px;height:28px;opacity:0.48;">
+      <path d="M12,28 C28,13 62,13 86,28 C62,43 28,43 12,28 Z" fill="rgba(2, 132, 199, 0.64)" />
+      <path d="M84,28 L112,15 L104,28 L112,41 Z" fill="rgba(217, 119, 6, 0.55)" />
     </svg>
 
     <!-- Swaying Kelp / Seaweed -->
@@ -759,35 +551,12 @@
     <span class="aqua-bubble h-3.5 w-3.5" style="left:86%;--dur:16s;--delay:8s;--drift:12px;"></span>
   </div>
 
-  <!-- Interactive Seahorse Easter Egg (Click to spawn baby seahorses) -->
-  <button
-    id="seahorseBtn"
-    type="button"
-    class="seahorse-egg"
-    title="Click seahorse to release baby seahorses"
-    aria-label="Interactive seahorse — click to spawn baby seahorses"
-  >
-    <svg viewBox="0 0 48 64" aria-hidden="true">
-      <path
-        d="M27,7 C33,7 37,11 37,16 C37,19 35,21 32,22 L39,24 L33,27 C37,31 39,37 35,43 C32,48 25,50 23,55 C22,58 26,60 29,58 C31,56 30,53 28,53"
-        fill="none"
-        stroke="#0F4C81"
-        stroke-width="3.2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      />
-      <circle cx="31" cy="14" r="1.8" fill="#F28482" />
-      <path d="M19,26 L12,23 L14,31 L19,32 Z" fill="rgba(20,184,166,0.55)" />
-    </svg>
-    <span class="font-mono text-[8px] font-bold tracking-wider text-ocean-deep">SPAWN</span>
-  </button>
-
   <!-- Desktop Chapter Scrubber -->
   <aside id="chapterScrubber" aria-label="Section quick jump" class="fixed right-3 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-2 rounded-full border border-ocean-petal/90 bg-white/85 p-1.5 shadow-lg backdrop-blur-md xl:flex">
     <a href="#profile" data-scrubber="profile" title="Profile" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-ocean-soft">01</a>
     <a href="#journey" data-scrubber="journey" title="Learning Journey" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-aqua-soft">02</a>
     <a href="#artifacts" data-scrubber="artifacts" title="Work & Evidence" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-lagoon-soft">03</a>
-    <a href="#reflection" data-scrubber="reflection" title="Reflection" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-coral-soft">04</a>
+    <a href="#reflection" data-scrubber="reflection" title="Reflection" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-sand-soft">04</a>
     <a href="#summary" data-scrubber="summary" title="Summary" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-ocean-soft">05</a>
     <a href="#sources" data-scrubber="sources" title="Sources" class="flex h-7 w-7 items-center justify-center rounded-full font-mono text-[10px] font-bold text-ink-muted transition hover:bg-aqua-soft">06</a>
   </aside>
@@ -800,7 +569,7 @@
 
   <!-- Reading Progress Bar -->
   <div class="fixed top-0 left-0 right-0 z-50 h-1.5 bg-ocean-petal/60">
-    <div id="readingProgress" class="h-full w-0 bg-gradient-to-r from-ocean-deep via-aqua-accent to-ocean-bright transition-[width] duration-100"></div>
+    <div id="readingProgress" class="h-full w-0 bg-gradient-to-r from-ocean-deep via-aqua-accent to-amber-500 transition-[width] duration-100"></div>
   </div>
 
   <!-- Top Navigation -->
@@ -808,7 +577,7 @@
     <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
       <a href="#profile" class="wow-btn flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-ink">
         <span>E-Portfolio</span>
-        <span class="stamp-tilt wow-pop rounded-full bg-gradient-to-r from-ocean-deep to-aqua-accent px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white shadow-xs">
+        <span class="wow-pop rounded-full bg-gradient-to-r from-ocean-deep to-aqua-accent px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white shadow-xs">
           SCST1133
         </span>
       </a>
@@ -826,7 +595,7 @@
           <i data-lucide="folder-kanban" class="h-3.5 w-3.5"></i>
           <span>Work &amp; Evidence</span>
         </a>
-        <a href="#reflection" data-nav="reflection" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-coral-soft hover:text-coral-deep">
+        <a href="#reflection" data-nav="reflection" class="nav-link wow-btn inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 hover:bg-sand-soft hover:text-sand-deep">
           <i data-lucide="message-square-heart" class="h-3.5 w-3.5"></i>
           <span>Reflection</span>
         </a>
@@ -860,7 +629,7 @@
           <i data-lucide="folder-kanban" class="h-4 w-4"></i>
           <span>Work &amp; Evidence</span>
         </a>
-        <a href="#reflection" class="nav-item wow-btn flex items-center gap-2 rounded-full px-3 py-2 hover:bg-coral-soft hover:text-coral-deep">
+        <a href="#reflection" class="nav-item wow-btn flex items-center gap-2 rounded-full px-3 py-2 hover:bg-sand-soft hover:text-sand-deep">
           <i data-lucide="message-square-heart" class="h-4 w-4"></i>
           <span>Reflection on Artifacts</span>
         </a>
@@ -896,7 +665,7 @@
             <span class="title-highlight">NUR SYAMIMI BATRISYA BINTI SUPRIYAN</span>
           </h1>
 
-          <p class="mt-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-coral-deep sm:text-sm">
+          <p class="mt-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-sand-deep sm:text-sm">
             ASPIRING DATA ANALYST · FACULTY OF COMPUTING, UTM
           </p>
 
@@ -957,7 +726,7 @@
           </div>
         </div>
 
-        <!-- Arch Profile Snapshot + Editorial Crop Ticks + Interactive Scallop Pearl Shell -->
+        <!-- Arch Profile Snapshot + Editorial Crop Ticks -->
         <div class="profile-ticks-wrap lg:col-span-4">
           <div class="profile-crop-ticks" aria-hidden="true">
             <span class="profile-tick-corner profile-tick-corner--tl"></span>
@@ -974,18 +743,11 @@
           </div>
 
           <div class="wow-card arch-frame lab-accent-bar overflow-hidden bg-white p-4">
-            <div
-              id="pearlShell"
-              role="button"
-              tabindex="0"
-              aria-pressed="false"
-              aria-label="Toggle scallop pearl shell cover on profile photo"
-              class="pearl-shell-stage is-closed aspect-[4/3] w-full"
-            >
+            <div class="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-t-[5.5rem] rounded-b-2xl bg-ocean-soft/70">
               <img
                 src="images/COPY.jpg"
                 alt="Nur Syamimi profile photo"
-                class="pearl-shell-photo"
+                class="h-full w-full object-cover"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               />
               <div class="hidden h-full w-full flex-col items-center justify-center p-4 text-center font-mono text-xs font-semibold text-ocean-deep">
@@ -993,44 +755,6 @@
                 <span>MY PROFILE PHOTO</span>
                 <span class="mt-1 text-[11px] font-normal text-ink-muted">images/COPY.jpg</span>
               </div>
-
-              <!-- Soft Pearl Shimmer Sweep + Twinkles -->
-              <div class="pearl-shimmer-beam" aria-hidden="true"></div>
-              <span class="pearl-spark" style="top:18%;left:22%;animation-delay:0.05s;" aria-hidden="true"></span>
-              <span class="pearl-spark" style="top:28%;right:20%;animation-delay:0.22s;" aria-hidden="true"></span>
-              <span class="pearl-spark" style="top:54%;left:32%;animation-delay:0.35s;" aria-hidden="true"></span>
-              <span class="pearl-spark" style="bottom:26%;right:28%;animation-delay:0.15s;" aria-hidden="true"></span>
-
-              <!-- Scallop Shell Upper Lid (opens slowly on load or click) -->
-              <svg class="pearl-shell-lid" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="shellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
-                    <stop offset="52%" stop-color="#E0F7FA" stop-opacity="0.96" />
-                    <stop offset="100%" stop-color="#99F6E4" stop-opacity="0.92" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M0,0 L400,0 L400,196 Q360,235 320,192 Q280,242 240,194 Q200,248 160,194 Q120,242 80,192 Q40,235 0,196 Z"
-                  fill="url(#shellGrad)"
-                  stroke="rgba(2, 132, 199, 0.35)"
-                  stroke-width="3"
-                />
-                <path d="M200,18 L60,196 M200,18 L130,196 M200,18 L200,204 M200,18 L270,196 M200,18 L340,196" stroke="rgba(15, 76, 129, 0.14)" stroke-width="2" fill="none" />
-              </svg>
-
-              <!-- Scallop Shell Lower Rim -->
-              <svg class="pearl-shell-rim" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true">
-                <path
-                  d="M0,26 Q50,0 100,28 Q150,0 200,28 Q250,0 300,28 Q350,0 400,26 L400,110 L0,110 Z"
-                  fill="rgba(224, 247, 250, 0.92)"
-                  stroke="rgba(20, 184, 166, 0.4)"
-                  stroke-width="2.5"
-                />
-              </svg>
-
-              <!-- Prompt Label Before / After Opening -->
-              <span id="pearlHint" class="pearl-hint-pill">Click to open ✦</span>
             </div>
 
             <dl class="mt-4 space-y-2 px-2 pb-1 text-xs">
@@ -1111,7 +835,7 @@
                 </div>
               </div>
 
-              <div class="flex items-center justify-center px-1 text-xs font-bold text-coral-deep">
+              <div class="flex items-center justify-center px-1 text-xs font-bold text-sand-deep">
                 <span class="md:hidden">✦ ↓ ✦</span>
                 <span class="hidden md:inline">✦ → ✦</span>
               </div>
@@ -1225,7 +949,7 @@
           </div>
 
           <div class="wow-card rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-xl rounded-bl-xl p-6">
-            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-coral-soft px-3 py-1 font-mono text-xs font-semibold text-coral-deep">
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-sand-soft px-3 py-1 font-mono text-xs font-semibold text-sand-deep">
               <i data-lucide="building-2" class="h-3.5 w-3.5"></i>
               <span>04 · INDUSTRY</span>
             </span>
@@ -1297,7 +1021,7 @@
             <button data-filter="all" class="filter-btn wow-btn rounded-full bg-ocean-deep px-4 py-2 font-mono text-xs font-semibold text-white">All</button>
             <button data-filter="project" class="filter-btn wow-btn rounded-full border border-ocean-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-ocean-soft hover:text-ocean-deep">Design &amp; Figma</button>
             <button data-filter="talks" class="filter-btn wow-btn rounded-full border border-ocean-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-aqua-soft hover:text-aqua-deep">Industry Talks</button>
-            <button data-filter="visit" class="filter-btn wow-btn rounded-full border border-ocean-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-coral-soft hover:text-coral-deep">Industry Visit</button>
+            <button data-filter="visit" class="filter-btn wow-btn rounded-full border border-ocean-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-sand-soft hover:text-sand-deep">Industry Visit</button>
             <button data-filter="lifecycle" class="filter-btn wow-btn rounded-full border border-ocean-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-lagoon-soft hover:text-lagoon-deep">Lifecycle Video</button>
             <button data-filter="data" class="filter-btn wow-btn rounded-full border border-ocean-petal bg-white px-4 py-2 font-mono text-xs font-semibold text-ink-muted hover:bg-ocean-soft hover:text-ocean-deep">Data &amp; Coursework</button>
           </div>
@@ -1368,16 +1092,16 @@
 
           <article role="button" tabindex="0" data-artifact-id="industry_visit" data-cat="visit" class="wow-card art-item flex cursor-pointer flex-col justify-between overflow-hidden rounded-[2.25rem]">
             <div>
-              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-ocean-petal/70 bg-coral-soft/60">
+              <div class="flex h-44 w-full items-center justify-center overflow-hidden border-b border-ocean-petal/70 bg-sand-soft/60">
                 <img src="images/industry-visit.webp" alt="Industry Visit News and Photos" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-coral-deep">
+                <div class="hidden flex-col items-center justify-center font-mono text-xs font-semibold text-sand-deep">
                   <i data-lucide="building-2" class="mb-1.5 h-6 w-6"></i>
                   <span>[INDUSTRY VISIT IMAGE]</span>
                 </div>
               </div>
               <div class="p-6 pb-0">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="rounded-full bg-coral-soft px-3 py-0.5 font-mono text-xs font-semibold text-coral-deep">INDUSTRY VISIT</span>
+                  <span class="rounded-full bg-sand-soft px-3 py-0.5 font-mono text-xs font-semibold text-sand-deep">INDUSTRY VISIT</span>
                   <span class="font-mono text-[11px] font-semibold text-ink-subtle">NEWS · PHOTOS · PDF</span>
                 </div>
                 <h3 class="mt-3 font-display text-xl font-bold text-ink">Industry Visit (News &amp; Evidence)</h3>
@@ -1385,15 +1109,15 @@
                   [Approved visit photographs, news report, observations, and professional insights.]
                 </p>
                 <div class="mb-4 mt-3 flex flex-wrap gap-1.5">
-                  <span class="rounded-full border border-rose-200 bg-coral-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-coral-deep">Field Observation</span>
-                  <span class="rounded-full border border-rose-200 bg-coral-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-coral-deep">Enterprise Workflow</span>
-                  <span class="rounded-full border border-rose-200 bg-coral-soft/50 px-2.5 py-0.5 font-mono text-[11px] text-coral-deep">Documentation</span>
+                  <span class="rounded-full border border-amber-200 bg-sand-soft/60 px-2.5 py-0.5 font-mono text-[11px] text-sand-deep">Field Observation</span>
+                  <span class="rounded-full border border-amber-200 bg-sand-soft/60 px-2.5 py-0.5 font-mono text-[11px] text-sand-deep">Enterprise Workflow</span>
+                  <span class="rounded-full border border-amber-200 bg-sand-soft/60 px-2.5 py-0.5 font-mono text-[11px] text-sand-deep">Documentation</span>
                 </div>
               </div>
             </div>
             <div class="mx-6 mt-5 flex items-center justify-between border-t border-ocean-petal/70 py-3.5 font-mono text-xs font-semibold">
               <span class="text-ink-subtle">[CLO / SKILLS]</span>
-              <span class="text-coral-deep">Open PDF &amp; Media →</span>
+              <span class="text-sand-deep">Open PDF &amp; Media →</span>
             </div>
           </article>
 
@@ -1497,7 +1221,7 @@
     <section id="reflection" class="reveal-item py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-6">
         <div>
-          <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-coral-soft px-3.5 py-1 font-mono text-xs font-semibold text-coral-deep">
+          <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-sand-soft px-3.5 py-1 font-mono text-xs font-semibold text-sand-deep">
             <i data-lucide="message-square-heart" class="h-3.5 w-3.5"></i>
             <span>REFLECTION ON ARTIFACTS</span>
           </span>
@@ -1562,7 +1286,7 @@
           </div>
 
           <div class="wow-card rounded-tl-[2.75rem] rounded-br-[2.75rem] rounded-tr-xl rounded-bl-xl p-6">
-            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-coral-soft px-3 py-1 font-mono text-xs font-semibold text-coral-deep">
+            <span class="wow-pop inline-flex items-center gap-1.5 rounded-full bg-sand-soft px-3 py-1 font-mono text-xs font-semibold text-sand-deep">
               <i data-lucide="database" class="h-3.5 w-3.5"></i>
               <span>REFLECTION 04</span>
             </span>
@@ -1572,7 +1296,7 @@
             </p>
             <div class="mt-4 rounded-2xl border border-ocean-petal/80 bg-[#F4FBFC] p-3">
               <p class="text-xs leading-relaxed text-ink-muted">
-                <span class="mr-1 font-mono font-semibold uppercase text-coral-deep">Key Impact:</span>
+                <span class="mr-1 font-mono font-semibold uppercase text-sand-deep">Key Impact:</span>
                 Prevented downstream analysis errors by catching missing entries and standardizing raw datasets early.
               </p>
             </div>
@@ -1774,53 +1498,6 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    // Interactive Scallop Pearl Shell (slow open on load + click toggle + pearl shimmer)
-    (() => {
-      const shell = document.getElementById('pearlShell');
-      const hint = document.getElementById('pearlHint');
-      if (!shell) return;
-
-      let shimmerTimer = null;
-
-      function triggerShimmer() {
-        shell.classList.remove('is-shimmering');
-        void shell.offsetWidth;
-        shell.classList.add('is-shimmering');
-        clearTimeout(shimmerTimer);
-        shimmerTimer = setTimeout(() => shell.classList.remove('is-shimmering'), 1600);
-      }
-
-      function setOpen(open, withShimmer = true) {
-        shell.classList.toggle('is-closed', !open);
-        shell.setAttribute('aria-pressed', String(open));
-        if (hint) {
-          hint.textContent = open ? 'Click to close · Replay ✦' : 'Click to open ✦';
-        }
-        if (open && withShimmer) triggerShimmer();
-      }
-
-      // Slow initial reveal so evaluators clearly see the profile photo
-      if (!reducedMotion) {
-        setTimeout(() => setOpen(true, true), 650);
-      } else {
-        setOpen(true, false);
-      }
-
-      shell.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const currentlyClosed = shell.classList.contains('is-closed');
-        setOpen(currentlyClosed, true);
-      });
-
-      shell.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          const currentlyClosed = shell.classList.contains('is-closed');
-          setOpen(currentlyClosed, true);
-        }
-      });
-    })();
-
     // Background Fish: slow swimming + gentle cursor avoidance
     (() => {
       const fishEls = Array.from(document.querySelectorAll('.aqua-fish[data-fish]'));
@@ -1831,9 +1508,9 @@
 
       const state = fishEls.map((el, i) => ({
         el,
-        x: vw() * (0.18 + i * 0.28),
-        y: vh() * (0.24 + (i % 3) * 0.21),
-        vx: (i % 2 === 0 ? 1 : -1) * 0.35,
+        x: vw() * (0.16 + i * 0.28),
+        y: vh() * (0.24 + (i % 3) * 0.22),
+        vx: (i % 2 === 0 ? 1 : -1) * (i === 0 ? 0.26 : 0.38),
         vy: 0,
         phase: i * 1.9,
         repX: 0,
@@ -1856,18 +1533,19 @@
         t0 = now;
 
         for (const s of state) {
+          const w = s.el.getBoundingClientRect().width || 80;
           if (!reducedMotion) {
             s.x += s.vx * (dt * 0.06);
             s.y += Math.sin(now * 0.0014 + s.phase) * 0.22;
 
-            if (s.x > vw() - 90) s.vx = -Math.abs(s.vx);
+            if (s.x > vw() - w - 12) s.vx = -Math.abs(s.vx);
             if (s.x < 16) s.vx = Math.abs(s.vx);
 
             if (pointer.active) {
               const dx = s.x - pointer.x;
               const dy = s.y - pointer.y;
               const dist = Math.hypot(dx, dy);
-              const radius = 140;
+              const radius = 150;
               if (dist > 0.001 && dist < radius) {
                 const force = Math.pow((radius - dist) / radius, 1.6) * 0.28;
                 s.repX += (dx / dist) * force;
@@ -1877,7 +1555,7 @@
 
             s.repX *= 0.92;
             s.repY *= 0.92;
-            s.x = Math.min(Math.max(12, s.x + s.repX), vw() - 90);
+            s.x = Math.min(Math.max(12, s.x + s.repX), vw() - w - 12);
             s.y = Math.min(Math.max(76, s.y + s.repY), vh() - 120);
           }
 
@@ -1893,55 +1571,9 @@
       requestAnimationFrame(tick);
     })();
 
-    // Interactive Seahorse Easter Egg: spawns small swimming baby seahorses
+    // Cursor Sunlight Spotlight + Richer Micro-Bubble Trail (no ring outline)
     (() => {
-      const btn = document.getElementById('seahorseBtn');
-      if (!btn) return;
-
-      let activeBabies = 0;
-      const MAX_BABIES = 8;
-
-      btn.addEventListener('click', () => {
-        if (reducedMotion) return;
-        const rect = btn.getBoundingClientRect();
-        const count = 2;
-
-        for (let i = 0; i < count; i++) {
-          if (activeBabies >= MAX_BABIES) break;
-          activeBabies++;
-
-          const baby = document.createElement('div');
-          baby.className = 'baby-seahorse';
-          baby.style.left = `${rect.left + 8 + i * 10}px`;
-          baby.style.top = `${rect.top - 4}px`;
-          baby.style.setProperty('--bx', `${(i === 0 ? -24 : 18)}px`);
-          baby.style.setProperty('--bx2', `${(i === 0 ? -8 : 28)}px`);
-          baby.innerHTML = `
-            <svg viewBox="0 0 48 64" aria-hidden="true">
-              <path
-                d="M27,7 C33,7 37,11 37,16 C37,19 35,21 32,22 L39,24 L33,27 C37,31 39,37 35,43 C32,48 25,50 23,55"
-                fill="none"
-                stroke="#0284C7"
-                stroke-width="3.6"
-                stroke-linecap="round"
-              />
-              <circle cx="31" cy="14" r="2.2" fill="#F28482" />
-            </svg>
-          `;
-          document.body.appendChild(baby);
-
-          setTimeout(() => {
-            baby.remove();
-            activeBabies = Math.max(0, activeBabies - 1);
-          }, 3250);
-        }
-      });
-    })();
-
-    // Cursor Caustic Ripple + Micro-Bubble Trail (throttled & motion-safe)
-    (() => {
-      const ring = document.getElementById('causticRing');
-      if (!finePointer || reducedMotion || !ring) return;
+      if (!finePointer || reducedMotion) return;
 
       let lastBubbleAt = 0;
       let activeTrailBubbles = 0;
@@ -1952,34 +1584,30 @@
         document.documentElement.style.setProperty('--spot-x', xPct);
         document.documentElement.style.setProperty('--spot-y', yPct);
 
-        ring.style.opacity = '1';
-        ring.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) scale(1)`;
-
         const now = performance.now();
-        if (now - lastBubbleAt > 170 && activeTrailBubbles < 10) {
+        if (now - lastBubbleAt > 90 && activeTrailBubbles < 20) {
           lastBubbleAt = now;
-          activeTrailBubbles++;
+          const burst = Math.random() > 0.65 ? 2 : 1;
 
-          const b = document.createElement('span');
-          const size = 5 + Math.random() * 5;
-          b.className = 'cursor-bubble';
-          b.style.width = `${size}px`;
-          b.style.height = `${size}px`;
-          b.style.left = `${e.clientX + (Math.random() * 14 - 7)}px`;
-          b.style.top = `${e.clientY + (Math.random() * 10 - 5)}px`;
-          b.style.setProperty('--tx', `${(Math.random() * 24 - 12).toFixed(1)}px`);
-          document.body.appendChild(b);
+          for (let i = 0; i < burst && activeTrailBubbles < 20; i++) {
+            activeTrailBubbles++;
+            const b = document.createElement('span');
+            const size = 3.5 + Math.random() * 6;
+            b.className = 'cursor-bubble';
+            b.style.width = `${size}px`;
+            b.style.height = `${size}px`;
+            b.style.left = `${e.clientX + (Math.random() * 20 - 10)}px`;
+            b.style.top = `${e.clientY + (Math.random() * 14 - 7)}px`;
+            b.style.setProperty('--tx', `${(Math.random() * 30 - 15).toFixed(1)}px`);
+            document.body.appendChild(b);
 
-          setTimeout(() => {
-            b.remove();
-            activeTrailBubbles = Math.max(0, activeTrailBubbles - 1);
-          }, 1080);
+            setTimeout(() => {
+              b.remove();
+              activeTrailBubbles = Math.max(0, activeTrailBubbles - 1);
+            }, 880);
+          }
         }
       }, { passive: true });
-
-      window.addEventListener('pointerleave', () => {
-        ring.style.opacity = '0';
-      });
     })();
 
     // Deck / Grid toggle for Artifacts
@@ -2312,9 +1940,9 @@
       });
     }
 
-    // Zoom untuk semua gambar dalam <main> (kecuali dalam kad edu & pearl shell toggle)
+    // Zoom untuk semua gambar dalam <main> (kecuali dalam kad edu)
     document.querySelectorAll('main img').forEach(img => {
-      if (img.closest('#eduCard') || img.closest('#pearlShell')) return;
+      if (img.closest('#eduCard')) return;
       img.style.cursor = 'zoom-in';
       img.addEventListener('click', (e) => {
         const src = img.currentSrc || img.getAttribute('src');
